@@ -120,8 +120,24 @@ export interface ProjectProcedureStage {
 }
 
 /* 2. Giai đoạn Giải phóng mặt bằng */
+export interface ProjectLandTypeDetail {
+  agriculturalLand: number; // Đất nông nghiệp (ha)
+  residentialLand: number; // Đất ở (ha)
+  publicLand: number; // Đất công điền / đất công ích (ha)
+}
+
+export interface LandClearanceStep {
+  name: string; // Tên bước
+  stepOrder: number; // 1: Kiểm đếm & nguồn gốc đất, 2: Lập phương án, 3: Chi trả, 4: Cưỡng chế
+  completedQuantity: string; // Khối lượng hoàn thành (ha hoặc số hộ)
+  percent: number; // Tỷ lệ %
+  status: 'HOAN_THANH' | 'DANG_THUC_HIEN' | 'CHUA_THUC_HIEN' | 'VUONG_MAC' | 'KHONG_AP_DUNG';
+  note?: string;
+}
+
 export interface ProjectCompensationPlan {
-  totalCompensationAmount: number; // Tỷ VNĐ (Tổng phương án bồi thường)
+  totalCompensationAmount?: number; // Tỷ VNĐ (Tổng phương án bồi thường)
+  totalAmount?: number; // Alias
   paidAmount: number; // Tỷ VNĐ đã chi trả
   paidPercent: number; // %
   totalHouseholds: number; // Tổng số hộ ảnh hưởng
@@ -139,6 +155,9 @@ export interface ProjectLandClearanceStage {
   totalPlots?: number; // Tổng số thửa đất
   surveyedPlots?: number; // Số thửa đã kiểm đếm
   handedOverPlots?: number; // Số thửa đã bàn giao
+  landTypes?: ProjectLandTypeDetail; // Chi tiết diện tích: Đất nông nghiệp, Đất ở, Đất công điền
+  landTypeDetail?: ProjectLandTypeDetail; // Alias
+  steps?: LandClearanceStep[]; // Quá trình GPMB 4 bước
   compensationPlan: ProjectCompensationPlan;
   clearanceStatus: 'HOAN_THANH' | 'DANG_THUC_HIEN' | 'CHAM_TIEN_DO' | 'NGUY_CO_CHAM';
   clearanceNotes: string;
@@ -153,16 +172,79 @@ export interface ConstructionItem {
   actualProgress: number; // % Tiến độ thực tế
   status: 'DUNG_TIEN_DO' | 'CHAM_TIEN_DO' | 'HOAN_THANH';
   note?: string;
+  // Bổ sung giải ngân các hạng mục công trình
+  allocatedCapital?: number; // Kế hoạch vốn giao (Tỷ VNĐ)
+  disbursedCapital?: number; // Đã giải ngân thực tế (Tỷ VNĐ)
+  disbursementRate?: number; // Tỷ lệ giải ngân %
 }
 
 export interface ProjectConstructionStage {
   constructionProgress: number; // % tiến độ thi công tổng thể
   constructionPlanNotes: string;
   items: ConstructionItem[];
-  constructionStatus: 'DUNG_TIEN_DO' | 'CHAM_TIEN_DO' | 'NGUY_CO_CHAM' | 'HOAN_THANH' | 'CHUA_KHOI_CONG';
+  constructionStatus?: 'DUNG_TIEN_DO' | 'CHAM_TIEN_DO' | 'NGUY_CO_CHAM' | 'HOAN_THANH' | 'CHUA_KHOI_CONG';
 }
 
-/* 4. Theo dõi đôn đốc dự án chậm hạn / có nguy cơ */
+/* 4. Giai đoạn Hoàn thành & Nghiệm thu quyết toán theo các gói thầu, hợp đồng */
+export interface ContractSettlementItem {
+  id: string;
+  contractNo?: string; // Số hợp đồng
+  packageName?: string; // Tên gói thầu / hợp đồng
+  contractName?: string; // Alias
+  contractor: string; // Nhà thầu thi công / tư vấn
+  contractValue: number; // Giá trị hợp đồng (Tỷ VNĐ)
+  acceptedValue: number; // Giá trị nghiệm thu (Tỷ VNĐ)
+  settledValue?: number; // Giá trị quyết toán đã phê duyệt (Tỷ VNĐ)
+  settlementValue?: number; // Alias
+  settlementStatus: 'DA_QUYET_TOAN' | 'DANG_QUYET_TOAN' | 'DA_NGHIEM_THU' | 'DANG_NGHIEM_THU' | 'CHUA_NGHIEM_THU' | 'DANG_THUC_HIEN';
+  notes?: string;
+}
+
+export interface ProjectSettlementStage {
+  settlementProgress: number; // % hoàn thành nghiệm thu quyết toán
+  totalContractValue?: number; // Tổng giá trị hợp đồng (Tỷ)
+  totalAcceptedValue?: number; // Tổng giá trị nghiệm thu (Tỷ)
+  totalSettledValue?: number; // Tổng giá trị quyết toán (Tỷ)
+  approvedSettlementValue?: number; // Alias
+  totalInvestmentSettlement?: number; // Alias
+  settlementStatus: 'HOAN_THANH' | 'DANG_THUC_HIEN' | 'CHUA_THUC_HIEN' | 'VUONG_MAC';
+  items?: ContractSettlementItem[];
+  contractSettlements?: ContractSettlementItem[]; // Alias
+  settlementNotes?: string;
+  acceptanceNotes?: string; // Alias
+}
+
+/* 5. Phân bổ Tổng mức đầu tư theo 4 nguồn vốn */
+export interface ProjectCapitalBreakdown {
+  centralBudget: number; // Vốn NSTW (Tỷ VNĐ)
+  localBudget: number; // Vốn NS Địa phương (Tỷ VNĐ)
+  odaBudget: number; // Vốn ODA (Tỷ VNĐ)
+  socialBudget: number; // Vốn xã hội hóa (Tỷ VNĐ)
+}
+
+/* 6. Dự án nhỏ / hợp phần thành phần (như Thủy lợi Bắc Hưng Hải) */
+export interface SubProjectItem {
+  id: string;
+  code: string;
+  name: string;
+  totalInvestment: number; // Tỷ VNĐ
+  progress: number; // %
+  stage: string;
+  status: 'DANG_TRIEN_KHAI' | 'CHAM_TIEN_DO' | 'HOAN_THANH' | 'CHUAN_BI_DAU_TU';
+  note?: string;
+}
+
+/* 7. Nhận xét, đánh giá của Lãnh đạo và Tổ công tác */
+export interface ProjectEvaluation {
+  generalAssessment: string; // Đánh giá chung
+  strengths?: string; // Ưu điểm nổi bật
+  drawbacks?: string; // Tồn tại, hạn chế
+  direction: string; // Kết luận & Phương hướng chỉ đạo xử lý
+  evaluatedBy?: string; // Người / Cơ quan đánh giá
+  evaluationDate?: string; // Ngày đánh giá
+}
+
+/* 8. Theo dõi đôn đốc dự án chậm hạn / có nguy cơ */
 export interface ProjectExpediteRecord {
   id: string;
   docNumber?: string; // Số văn bản đôn đốc
@@ -196,9 +278,10 @@ export interface ProjectItem {
   name: string;
   sector: ProjectSector;
   capitalSource: CapitalSource;
+  capitalBreakdown?: ProjectCapitalBreakdown; // Cơ cấu 4 nguồn vốn (NSTW, NS Địa phương, ODA, Xã hội hóa)
   investor: string; // Chủ đầu tư / Nhà đầu tư
   managingDept: string;
-  district: string; // Địa bàn cấp xã/phường (P. Phố Hiến, Xã Văn Giang, P. Mỹ Hào, etc.)
+  district: string; // Địa bàn cấp xã/phường
   totalInvestment: number; // Tỷ VNĐ
   disbursedAmount: number; // Tỷ VNĐ
   progress: number; // %
@@ -216,11 +299,18 @@ export interface ProjectItem {
   legalDocs: string[];
   coordinates: [number, number]; // Lat, Lng for interactive demo map
 
-  // Thông tin chuyên sâu theo các giai đoạn
+  // Thông tin chuyên sâu theo toàn bộ 4 giai đoạn
   procedureStage: ProjectProcedureStage;
   landClearanceStage: ProjectLandClearanceStage;
   constructionStage: ProjectConstructionStage;
+  settlementStage?: ProjectSettlementStage; // Giai đoạn hoàn thành, nghiệm thu quyết toán
   expediteInfo: ProjectExpediteInfo;
+
+  // Hợp phần nhỏ (cho dự án cụm/hệ thống như Thủy lợi Bắc Hưng Hải)
+  subProjects?: SubProjectItem[];
+
+  // Mục nhận xét đánh giá của lãnh đạo
+  evaluation?: ProjectEvaluation;
 }
 
 /* ==================== DISBURSEMENT ==================== */

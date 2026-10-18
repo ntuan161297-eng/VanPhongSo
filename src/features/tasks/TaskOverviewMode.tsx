@@ -1,5 +1,5 @@
-import React from 'react';
-import { Row, Col, Table, Progress, Tag, Button, Select, Space } from 'antd';
+import React, { useState } from 'react';
+import { Row, Col, Table, Progress, Tag, Button, Select, Space, Tabs, Card } from 'antd';
 import { 
   ResponsiveContainer, 
   PieChart, 
@@ -22,7 +22,9 @@ import {
   FolderCheck,
   ChevronRight,
   Eye,
-  MoreHorizontal
+  MoreHorizontal,
+  Building2,
+  Landmark
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { TaskItem } from '../../types';
@@ -248,6 +250,196 @@ export const TaskOverviewMode: React.FC<TaskOverviewModeProps> = ({
           </Button>
           <Button size="small" icon={<MoreHorizontal size={12} />} />
         </Space>
+      )
+    }
+  ];
+
+  // Bảng thống kê theo dõi nhiệm vụ: 1 Tab Sở & 1 Tab Phường
+  const departmentStats = [
+    { key: 'dept-1', unitName: 'Sở Kế hoạch và Đầu tư', totalAssigned: 18, completed: 6, completedLate: 1, inProgress: 8, overdue: 3, completionRate: 39 },
+    { key: 'dept-2', unitName: 'Sở Tài chính', totalAssigned: 16, completed: 5, completedLate: 1, inProgress: 8, overdue: 2, completionRate: 38 },
+    { key: 'dept-3', unitName: 'Sở Xây dựng', totalAssigned: 15, completed: 4, completedLate: 1, inProgress: 8, overdue: 2, completionRate: 33 },
+    { key: 'dept-4', unitName: 'Sở Nông nghiệp và Môi trường', totalAssigned: 19, completed: 5, completedLate: 2, inProgress: 8, overdue: 4, completionRate: 37 },
+    { key: 'dept-5', unitName: 'Sở Giao thông Vận tải', totalAssigned: 14, completed: 4, completedLate: 1, inProgress: 7, overdue: 2, completionRate: 36 },
+    { key: 'dept-6', unitName: 'Sở Công Thương', totalAssigned: 10, completed: 4, completedLate: 0, inProgress: 5, overdue: 1, completionRate: 40 },
+    { key: 'dept-7', unitName: 'Ban Quản lý các KCN tỉnh', totalAssigned: 12, completed: 4, completedLate: 1, inProgress: 5, overdue: 2, completionRate: 42 },
+    { key: 'dept-8', unitName: 'Sở Y tế', totalAssigned: 8, completed: 3, completedLate: 0, inProgress: 4, overdue: 1, completionRate: 38 },
+    { key: 'dept-9', unitName: 'Sở Giáo dục và Đào tạo', totalAssigned: 7, completed: 3, completedLate: 0, inProgress: 3, overdue: 1, completionRate: 43 },
+    { key: 'dept-10', unitName: 'Văn phòng UBND Tỉnh', totalAssigned: 9, completed: 3, completedLate: 0, inProgress: 5, overdue: 1, completionRate: 33 }
+  ];
+
+  const wardStats = [
+    { key: 'ward-1', unitName: 'Phường Hiến Nam', totalAssigned: 7, completed: 3, completedLate: 1, inProgress: 2, overdue: 1, completionRate: 57 },
+    { key: 'ward-2', unitName: 'Phường Lam Sơn', totalAssigned: 6, completed: 3, completedLate: 0, inProgress: 2, overdue: 1, completionRate: 50 },
+    { key: 'ward-3', unitName: 'Phường An Tảo', totalAssigned: 6, completed: 2, completedLate: 1, inProgress: 2, overdue: 1, completionRate: 50 },
+    { key: 'ward-4', unitName: 'Phường Lê Lợi', totalAssigned: 5, completed: 2, completedLate: 0, inProgress: 2, overdue: 1, completionRate: 40 },
+    { key: 'ward-5', unitName: 'Phường Phố Hiến', totalAssigned: 6, completed: 3, completedLate: 0, inProgress: 2, overdue: 1, completionRate: 50 },
+    { key: 'ward-6', unitName: 'Phường Bần Yên Nhân', totalAssigned: 8, completed: 3, completedLate: 1, inProgress: 3, overdue: 1, completionRate: 50 },
+    { key: 'ward-7', unitName: 'Phường Nhân Hòa', totalAssigned: 5, completed: 2, completedLate: 0, inProgress: 2, overdue: 1, completionRate: 40 },
+    { key: 'ward-8', unitName: 'Phường Phan Đình Phùng', totalAssigned: 6, completed: 2, completedLate: 1, inProgress: 2, overdue: 1, completionRate: 50 },
+    { key: 'ward-9', unitName: 'Phường Dị Sử', totalAssigned: 7, completed: 3, completedLate: 0, inProgress: 3, overdue: 1, completionRate: 43 },
+    { key: 'ward-10', unitName: 'Phường Minh Khai', totalAssigned: 5, completed: 2, completedLate: 0, inProgress: 2, overdue: 1, completionRate: 40 },
+    { key: 'ward-11', unitName: 'Phường Hồng Châu', totalAssigned: 5, completed: 2, completedLate: 0, inProgress: 2, overdue: 1, completionRate: 40 },
+    { key: 'ward-12', unitName: 'UBND Xã Văn Giang', totalAssigned: 9, completed: 3, completedLate: 1, inProgress: 3, overdue: 2, completionRate: 44 },
+    { key: 'ward-13', unitName: 'UBND Xã Nghĩa Trụ', totalAssigned: 8, completed: 3, completedLate: 1, inProgress: 3, overdue: 1, completionRate: 50 },
+    { key: 'ward-14', unitName: 'UBND Xã Phụng Công', totalAssigned: 5, completed: 2, completedLate: 0, inProgress: 2, overdue: 1, completionRate: 40 },
+    { key: 'ward-15', unitName: 'UBND Xã Yên Mỹ', totalAssigned: 6, completed: 2, completedLate: 0, inProgress: 3, overdue: 1, completionRate: 33 },
+    { key: 'ward-16', unitName: 'UBND Xã Khoái Châu', totalAssigned: 6, completed: 2, completedLate: 0, inProgress: 3, overdue: 1, completionRate: 33 }
+  ];
+
+  const unitColumns = (isDepartment: boolean) => [
+    {
+      title: 'STT',
+      key: 'stt',
+      width: 50,
+      align: 'center' as const,
+      render: (_: any, __: any, index: number) => index + 1
+    },
+    {
+      title: isDepartment ? 'Sở / Ban ngành chuyên môn' : 'Phường / Xã cơ sở',
+      dataIndex: 'unitName',
+      key: 'unitName',
+      render: (name: string) => (
+        <a 
+          onClick={() => onSelectDepartmentFilter(name)}
+          style={{ fontWeight: 700, color: '#0369a1', fontSize: 13 }}
+        >
+          {name}
+        </a>
+      )
+    },
+    {
+      title: 'Tổng số nhiệm vụ giao',
+      dataIndex: 'totalAssigned',
+      key: 'totalAssigned',
+      width: 150,
+      align: 'center' as const,
+      sorter: (a: any, b: any) => a.totalAssigned - b.totalAssigned,
+      render: (v: number) => <strong style={{ fontSize: 13, color: '#0f172a' }}>{v}</strong>
+    },
+    {
+      title: 'Nhiệm vụ hoàn thành',
+      dataIndex: 'completed',
+      key: 'completed',
+      width: 155,
+      align: 'center' as const,
+      sorter: (a: any, b: any) => a.completed - b.completed,
+      render: (v: number) => (
+        <Tag color="success" style={{ fontWeight: 700, fontSize: 12, padding: '2px 10px', borderRadius: 4 }}>
+          {v}
+        </Tag>
+      )
+    },
+    {
+      title: 'Nhiệm vụ hoàn thành quá hạn',
+      dataIndex: 'completedLate',
+      key: 'completedLate',
+      width: 185,
+      align: 'center' as const,
+      sorter: (a: any, b: any) => a.completedLate - b.completedLate,
+      render: (v: number) => (
+        <Tag color="warning" style={{ fontWeight: 700, fontSize: 12, padding: '2px 8px', borderRadius: 4 }}>
+          {v}
+        </Tag>
+      )
+    },
+    {
+      title: 'Nhiệm vụ đang thực hiện',
+      dataIndex: 'inProgress',
+      key: 'inProgress',
+      width: 165,
+      align: 'center' as const,
+      sorter: (a: any, b: any) => a.inProgress - b.inProgress,
+      render: (v: number) => (
+        <Tag color="processing" style={{ fontWeight: 700, fontSize: 12, padding: '2px 8px', borderRadius: 4 }}>
+          {v}
+        </Tag>
+      )
+    },
+    {
+      title: 'Nhiệm vụ quá hạn',
+      dataIndex: 'overdue',
+      key: 'overdue',
+      width: 140,
+      align: 'center' as const,
+      sorter: (a: any, b: any) => a.overdue - b.overdue,
+      render: (v: number) => (
+        <Tag color="error" style={{ fontWeight: 700, fontSize: 12, padding: '2px 10px', borderRadius: 4 }}>
+          {v}
+        </Tag>
+      )
+    },
+    {
+      title: 'Tỷ lệ %',
+      dataIndex: 'completionRate',
+      key: 'completionRate',
+      width: 130,
+      align: 'center' as const,
+      sorter: (a: any, b: any) => a.completionRate - b.completionRate,
+      render: (rate: number) => (
+        <Progress 
+          percent={rate} 
+          size="small" 
+          strokeColor={rate >= 50 ? '#10b981' : rate >= 35 ? '#0284c7' : '#f59e0b'}
+          style={{ margin: 0 }}
+        />
+      )
+    },
+    {
+      title: 'Thao tác',
+      key: 'action',
+      width: 110,
+      align: 'center' as const,
+      render: (_: any, r: any) => (
+        <Button 
+          size="small" 
+          type="link" 
+          onClick={() => onSelectDepartmentFilter(r.unitName)}
+          style={{ fontSize: 12, color: '#0284c7', padding: 0 }}
+        >
+          Xem việc
+        </Button>
+      )
+    }
+  ];
+
+  const dashboardTabs = [
+    {
+      key: 'so',
+      label: (
+        <span style={{ fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13 }}>
+          <Landmark size={15} color="#0284c7" /> 1. Theo dõi Sở & Ban ngành cấp tỉnh (10 đơn vị)
+        </span>
+      ),
+      children: (
+        <Table
+          dataSource={departmentStats}
+          columns={unitColumns(true)}
+          rowKey="key"
+          pagination={false}
+          size="small"
+          bordered
+          scroll={{ x: 950 }}
+        />
+      )
+    },
+    {
+      key: 'phuong',
+      label: (
+        <span style={{ fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13 }}>
+          <Building2 size={15} color="#059669" /> 2. Theo dõi Phường & Xã (Chính quyền cơ sở)
+        </span>
+      ),
+      children: (
+        <Table
+          dataSource={wardStats}
+          columns={unitColumns(false)}
+          rowKey="key"
+          pagination={{ pageSize: 8, showSizeChanger: false, size: 'small' }}
+          size="small"
+          bordered
+          scroll={{ x: 950 }}
+        />
       )
     }
   ];
@@ -514,6 +706,24 @@ export const TaskOverviewMode: React.FC<TaskOverviewModeProps> = ({
           </div>
         </Col>
       </Row>
+      {/* KHỐI BỔ SUNG THEO YÊU CẦU: Bảng Dashboard theo dõi tiến độ: 1 Tab Sở, 1 Tab Phường */}
+      <div className="gov-card" style={{ marginBottom: 16 }}>
+        <div className="gov-card-header">
+          <div>
+            <span className="gov-card-title">Theo dõi tiến độ thực hiện nhiệm vụ theo đơn vị</span>
+            <div style={{ fontSize: 12, color: '#64748b', marginTop: 2 }}>
+              Thống kê 5 chỉ tiêu cốt lõi: Tổng số nhiệm vụ giao; Nhiệm vụ hoàn thành; Hoàn thành quá hạn; Đang thực hiện; Quá hạn
+            </div>
+          </div>
+        </div>
+
+        <Tabs 
+          items={dashboardTabs} 
+          defaultActiveKey="so" 
+          type="card"
+          style={{ marginTop: 4 }}
+        />
+      </div>
 
       {/* Bottom Section: Danh sách nhiệm vụ nổi bật cần quan tâm */}
       <div className="gov-card">

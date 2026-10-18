@@ -88,7 +88,46 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         "resettlementArrangement": "Bố trí 3 khu tái định cư tại Xã Văn Giang, Xã Nghĩa Trụ và Xã Yên Mỹ. Đã giao đất 85/112 lô tái định cư."
       },
       "clearanceStatus": "CHAM_TIEN_DO",
-      "clearanceNotes": "78 hộ dân tại Xã Văn Giang chưa nhận tiền do kiến nghị về đơn giá bồi thường đất ở và chậm giao đất tái định cư."
+      "clearanceNotes": "78 hộ dân tại Xã Văn Giang chưa nhận tiền do kiến nghị về đơn giá bồi thường đất ở và chậm giao đất tái định cư.",
+      "landTypes": {
+        "agriculturalLand": 167,
+        "residentialLand": 41.8,
+        "publicLand": 23.2
+      },
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "232/232 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "213.4/232 ha",
+          "percent": 92,
+          "status": "VUONG_MAC",
+          "note": "Vướng mắc một số thửa đất chưa đồng thuận đơn giá đất ở."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "1257/1420 hộ (205.4 ha)",
+          "percent": 89,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đã chi trả 1890.5 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Đã bảo vệ thi công 3/5 vị trí",
+          "percent": 60,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đang hoàn thiện hồ sơ cưỡng chế thu hồi đất theo đúng quy định pháp luật."
+        }
+      ]
     },
     "constructionStage": {
       "constructionProgress": 68,
@@ -101,7 +140,10 @@ export const PROJECTS_MOCK: ProjectItem[] = [
           "plannedProgress": 75,
           "actualProgress": 65,
           "status": "CHAM_TIEN_DO",
-          "note": "Thiếu cát đắp nền"
+          "note": "Thiếu cát đắp nền",
+          "allocatedCapital": 1748.2,
+          "disbursedCapital": 1136.3,
+          "disbursementRate": 65
         },
         {
           "id": "c1-2",
@@ -109,7 +151,10 @@ export const PROJECTS_MOCK: ProjectItem[] = [
           "contractor": "Công ty Phương Thành",
           "plannedProgress": 80,
           "actualProgress": 78,
-          "status": "DUNG_TIEN_DO"
+          "status": "DUNG_TIEN_DO",
+          "allocatedCapital": 1748.2,
+          "disbursedCapital": 1363.6,
+          "disbursementRate": 78
         },
         {
           "id": "c1-3",
@@ -118,7 +163,10 @@ export const PROJECTS_MOCK: ProjectItem[] = [
           "plannedProgress": 70,
           "actualProgress": 62,
           "status": "CHAM_TIEN_DO",
-          "note": "Chờ bàn giao mặt bằng cục bộ"
+          "note": "Chờ bàn giao mặt bằng cục bộ",
+          "allocatedCapital": 1748.2,
+          "disbursedCapital": 1083.9,
+          "disbursementRate": 62
         }
       ],
       "constructionStatus": "DUNG_TIEN_DO"
@@ -158,7 +206,64 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         }
       ]
     },
-    "unresolvedIssues": "Vướng GPMB 78 hộ tại Xã Văn Giang chưa nhận tiền; chậm di dời 3 vị trí cột điện 220kV Xã Yên Mỹ; thiếu cát đắp nền."
+    "unresolvedIssues": "Vướng GPMB 78 hộ tại Xã Văn Giang chưa nhận tiền; chậm di dời 3 vị trí cột điện 220kV Xã Yên Mỹ; thiếu cát đắp nền.",
+    "capitalBreakdown": {
+      "centralBudget": 1573.4,
+      "localBudget": 1311.1,
+      "odaBudget": 2360,
+      "socialBudget": 0
+    },
+    "settlementStage": {
+      "settlementProgress": 10,
+      "totalContractValue": 4824.9,
+      "totalAcceptedValue": 3495.4,
+      "totalSettledValue": 0,
+      "settlementStatus": "CHUA_THUC_HIEN",
+      "items": [
+        {
+          "id": "cnt-proj-1-1",
+          "contractNo": "HĐ-XL-01/DA-GT-01",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Vinaconex",
+          "contractValue": 3408.9,
+          "acceptedValue": 2522.6,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đang nghiệm thu thanh toán theo từng đợt khối lượng hoàn thành."
+        },
+        {
+          "id": "cnt-proj-1-2",
+          "contractNo": "HĐ-TB-02/DA-GT-01",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 1153.8,
+          "acceptedValue": 778.8,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-1-3",
+          "contractNo": "HĐ-TV-03/DA-GT-01",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 262.2,
+          "acceptedValue": 194,
+          "settledValue": 0,
+          "settlementStatus": "DANG_THUC_HIEN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Đang kiểm tra hồ sơ hoàn công từng đợt để chuẩn bị quyết toán tổng thể dự án."
+    },
+    "evaluation": {
+      "generalAssessment": "Tiến độ thực hiện dự án bị chậm so với kế hoạch ban đầu do vướng mắc kéo dài trong công tác GPMB và hoàn thiện thủ tục. Cần sự vào cuộc quyết liệt của các cấp ngành.",
+      "strengths": "Chủ đầu tư đã chủ động huy động nguồn vốn; đã hoàn thành phê duyệt thiết kế bản vẽ thi công và các thủ tục pháp lý cơ bản.",
+      "drawbacks": "78 hộ dân tại Xã Văn Giang chưa nhận tiền do so sánh giá bồi thường đất ở giáp ranh Hà Nội; Hạ tầng kỹ thuật khu tái định cư Xã Văn Giang thi công chậm so với kế hoạch; Việc thỏa thuận lịch cắt điện thi công di dời đường điện 220kV kéo dài.",
+      "direction": "Đề nghị UBND tỉnh tổ chức đối thoại trực tiếp với các hộ dân; chỉ đạo UBND Xã Văn Giang khẩn trương hoàn thành hạ tầng tái định cư trong tháng 11/2026; giao Sở Xây dựng phối hợp Sở Nông nghiệp và Môi trường rà soát cơ chế hỗ trợ khác theo đúng Luật Đất đai mới.",
+      "evaluatedBy": "Tổ công tác đôn đốc, chỉ đạo dự án trọng điểm UBND tỉnh Hưng Yên",
+      "evaluationDate": "16/10/2026"
+    }
   },
   {
     "id": "proj-2",
@@ -236,7 +341,46 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         "resettlementArrangement": "Bố trí 25 lô đất tái định cư tại Xã Ân Thi, các hộ đã nhận đất xây nhà."
       },
       "clearanceStatus": "DANG_THUC_HIEN",
-      "clearanceNotes": "Còn 6ha đất nông nghiệp đang hoàn tất hồ sơ chi trả đợt cuối."
+      "clearanceNotes": "Còn 6ha đất nông nghiệp đang hoàn tất hồ sơ chi trả đợt cuối.",
+      "landTypes": {
+        "agriculturalLand": 108.7,
+        "residentialLand": 27.2,
+        "publicLand": 15.1
+      },
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "151/151 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "151/151 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã niêm yết công khai lấy ý kiến nhân dân."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "854/890 hộ (145 ha)",
+          "percent": 96,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đã chi trả 820 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Không phát sinh cưỡng chế (vận động đồng thuận)",
+          "percent": 100,
+          "status": "KHONG_AP_DUNG",
+          "note": "Ưu tiên vận động, tuyên truyền, không cần cưỡng chế."
+        }
+      ]
     },
     "constructionStage": {
       "constructionProgress": 72,
@@ -248,7 +392,10 @@ export const PROJECTS_MOCK: ProjectItem[] = [
           "contractor": "Công ty TNHH Xây dựng Hưng Long",
           "plannedProgress": 70,
           "actualProgress": 72,
-          "status": "DUNG_TIEN_DO"
+          "status": "DUNG_TIEN_DO",
+          "allocatedCapital": 1493,
+          "disbursedCapital": 1075,
+          "disbursementRate": 72
         },
         {
           "id": "c2-2",
@@ -256,7 +403,10 @@ export const PROJECTS_MOCK: ProjectItem[] = [
           "contractor": "Công ty CP Đầu tư XD Hải Phát",
           "plannedProgress": 75,
           "actualProgress": 72,
-          "status": "DUNG_TIEN_DO"
+          "status": "DUNG_TIEN_DO",
+          "allocatedCapital": 1493,
+          "disbursedCapital": 1075,
+          "disbursementRate": 72
         }
       ],
       "constructionStatus": "DUNG_TIEN_DO"
@@ -277,7 +427,64 @@ export const PROJECTS_MOCK: ProjectItem[] = [
       "proposalsAndRecommendations": "Tiếp tục duy trì tiến độ, đôn đốc nhà thầu thảm bê tông nhựa đúng thời hạn.",
       "expediteHistory": []
     },
-    "unresolvedIssues": "Không có vướng mắc lớn; thi công đúng tiến độ"
+    "unresolvedIssues": "Không có vướng mắc lớn; thi công đúng tiến độ",
+    "capitalBreakdown": {
+      "centralBudget": 1642.3,
+      "localBudget": 1343.7,
+      "odaBudget": 0,
+      "socialBudget": 0
+    },
+    "settlementStage": {
+      "settlementProgress": 58,
+      "totalContractValue": 2747.1,
+      "totalAcceptedValue": 1931.9,
+      "totalSettledValue": 0,
+      "settlementStatus": "DANG_THUC_HIEN",
+      "items": [
+        {
+          "id": "cnt-proj-2-1",
+          "contractNo": "HĐ-XL-01/DA-GT-02",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Công ty TNHH Xây dựng Hưng Long",
+          "contractValue": 1940.9,
+          "acceptedValue": 1397.4,
+          "settledValue": 0,
+          "settlementStatus": "DANG_NGHIEM_THU",
+          "notes": "Đang nghiệm thu thanh toán theo từng đợt khối lượng hoàn thành."
+        },
+        {
+          "id": "cnt-proj-2-2",
+          "contractNo": "HĐ-TB-02/DA-GT-02",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 656.9,
+          "acceptedValue": 427,
+          "settledValue": 0,
+          "settlementStatus": "DANG_NGHIEM_THU",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-2-3",
+          "contractNo": "HĐ-TV-03/DA-GT-02",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 149.3,
+          "acceptedValue": 107.5,
+          "settledValue": 0,
+          "settlementStatus": "DANG_THUC_HIEN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Đang kiểm tra hồ sơ hoàn công từng đợt để chuẩn bị quyết toán tổng thể dự án."
+    },
+    "evaluation": {
+      "generalAssessment": "Dự án được triển khai cơ bản bám sát kế hoạch tiến độ; công tác phối hợp giữa Chủ đầu tư và chính quyền địa phương diễn ra đồng bộ, hiệu quả.",
+      "strengths": "Mặt bằng sạch bàn giao đúng mốc thời gian cam kết; nhà thầu tập trung tối đa nhân lực, máy móc thi công 3 ca liên tục, đảm bảo an toàn lao động và chất lượng công trình.",
+      "drawbacks": "Thời tiết mưa bão cục bộ làm ảnh hưởng một phần đến công tác đào đắp nền, cần tiếp tục đẩy nhanh giải ngân vốn.",
+      "direction": "Tiếp tục duy trì nhịp độ thi công; thực hiện nghiệm thu cuốn chiếu từng hạng mục để đẩy nhanh tỷ lệ giải ngân vốn năm 2026.",
+      "evaluatedBy": "Tổ công tác đôn đốc, chỉ đạo dự án trọng điểm UBND tỉnh Hưng Yên",
+      "evaluationDate": "16/10/2026"
+    }
   },
   {
     "id": "proj-3",
@@ -354,7 +561,46 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         "resettlementArrangement": "Khu tái định cư Xã Yên Mỹ đang hoàn thiện hạ tầng kỹ thuật."
       },
       "clearanceStatus": "CHAM_TIEN_DO",
-      "clearanceNotes": "42 hộ mặt tiền kinh doanh kiến nghị giá bồi thường đất ở chưa thỏa đáng."
+      "clearanceNotes": "42 hộ mặt tiền kinh doanh kiến nghị giá bồi thường đất ở chưa thỏa đáng.",
+      "landTypes": {
+        "agriculturalLand": 79.2,
+        "residentialLand": 19.8,
+        "publicLand": 11
+      },
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "110/110 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "101.2/110 ha",
+          "percent": 92,
+          "status": "VUONG_MAC",
+          "note": "Vướng mắc một số thửa đất chưa đồng thuận đơn giá đất ở."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "426/520 hộ (90.2 ha)",
+          "percent": 82,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đã chi trả 580 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Đã bảo vệ thi công 3/5 vị trí",
+          "percent": 60,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đang hoàn thiện hồ sơ cưỡng chế thu hồi đất theo đúng quy định pháp luật."
+        }
+      ]
     },
     "constructionStage": {
       "constructionProgress": 45,
@@ -367,7 +613,10 @@ export const PROJECTS_MOCK: ProjectItem[] = [
           "plannedProgress": 60,
           "actualProgress": 48,
           "status": "CHAM_TIEN_DO",
-          "note": "Vướng mặt bằng"
+          "note": "Vướng mặt bằng",
+          "allocatedCapital": 1448.5,
+          "disbursedCapital": 695.3,
+          "disbursementRate": 48
         },
         {
           "id": "c3-2",
@@ -376,7 +625,10 @@ export const PROJECTS_MOCK: ProjectItem[] = [
           "plannedProgress": 55,
           "actualProgress": 42,
           "status": "CHAM_TIEN_DO",
-          "note": "Thiếu vật liệu"
+          "note": "Thiếu vật liệu",
+          "allocatedCapital": 1448.5,
+          "disbursedCapital": 608.4,
+          "disbursementRate": 42
         }
       ],
       "constructionStatus": "CHAM_TIEN_DO"
@@ -407,7 +659,64 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         }
       ]
     },
-    "unresolvedIssues": "Chậm thi công do thiếu cát đắp nền; 42 hộ dân Xã Yên Mỹ chưa bàn giao mặt bằng; vướng di dời ống nước D400."
+    "unresolvedIssues": "Chậm thi công do thiếu cát đắp nền; 42 hộ dân Xã Yên Mỹ chưa bàn giao mặt bằng; vướng di dời ống nước D400.",
+    "capitalBreakdown": {
+      "centralBudget": 1593.4,
+      "localBudget": 1303.6,
+      "odaBudget": 0,
+      "socialBudget": 0
+    },
+    "settlementStage": {
+      "settlementProgress": 39,
+      "totalContractValue": 2665.2,
+      "totalAcceptedValue": 1224.7,
+      "totalSettledValue": 0,
+      "settlementStatus": "DANG_THUC_HIEN",
+      "items": [
+        {
+          "id": "cnt-proj-3-1",
+          "contractNo": "HĐ-XL-01/DA-GT-03",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Công ty CP Cầu đường Hưng Yên",
+          "contractValue": 1883.1,
+          "acceptedValue": 922.7,
+          "settledValue": 0,
+          "settlementStatus": "DANG_NGHIEM_THU",
+          "notes": "Đang nghiệm thu thanh toán theo từng đợt khối lượng hoàn thành."
+        },
+        {
+          "id": "cnt-proj-3-2",
+          "contractNo": "HĐ-TB-02/DA-GT-03",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 637.3,
+          "acceptedValue": 231,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-3-3",
+          "contractNo": "HĐ-TV-03/DA-GT-03",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 144.9,
+          "acceptedValue": 71,
+          "settledValue": 0,
+          "settlementStatus": "DANG_THUC_HIEN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Đang kiểm tra hồ sơ hoàn công từng đợt để chuẩn bị quyết toán tổng thể dự án."
+    },
+    "evaluation": {
+      "generalAssessment": "Tiến độ thực hiện dự án bị chậm so với kế hoạch ban đầu do vướng mắc kéo dài trong công tác GPMB và hoàn thiện thủ tục. Cần sự vào cuộc quyết liệt của các cấp ngành.",
+      "strengths": "Chủ đầu tư đã chủ động huy động nguồn vốn; đã hoàn thành phê duyệt thiết kế bản vẽ thi công và các thủ tục pháp lý cơ bản.",
+      "drawbacks": "Nhà thầu thiếu hụt nghiêm trọng cát đắp nền k95/k98 do các mỏ hạn chế công suất; 42 hộ dân mặt tiền Xã Yên Mỹ chưa bàn giao mặt bằng; đường ống nước D400 vướng tim đường chưa di dời.",
+      "direction": "Đề nghị UBND tỉnh xem xét cấp phép khai thác tạm các mỏ cát trên sông Hồng phục vụ công trình trọng điểm; yêu cầu UBND Xã Yên Mỹ dứt điểm giải phóng mặt bằng trong tháng 11/2026; xử phạt nhà thầu thi công không tập trung thiết bị.",
+      "evaluatedBy": "Tổ công tác đôn đốc, chỉ đạo dự án trọng điểm UBND tỉnh Hưng Yên",
+      "evaluationDate": "16/10/2026"
+    }
   },
   {
     "id": "proj-4",
@@ -713,7 +1022,46 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         "resettlementArrangement": "Khu tái định cư Phường Phố Hiến đang lập quy hoạch chi tiết 1/500."
       },
       "clearanceStatus": "DANG_THUC_HIEN",
-      "clearanceNotes": "Đang cắm mốc chỉ giới hành lang đê điều."
+      "clearanceNotes": "Đang cắm mốc chỉ giới hành lang đê điều.",
+      "landTypes": {
+        "agriculturalLand": 49,
+        "residentialLand": 12.2,
+        "publicLand": 6.8
+      },
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "68/68 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "68/68 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã niêm yết công khai lấy ý kiến nhân dân."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "56/280 hộ (13.6 ha)",
+          "percent": 20,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đã chi trả 90 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Không phát sinh cưỡng chế (vận động đồng thuận)",
+          "percent": 100,
+          "status": "KHONG_AP_DUNG",
+          "note": "Ưu tiên vận động, tuyên truyền, không cần cưỡng chế."
+        }
+      ]
     },
     "constructionStage": {
       "constructionProgress": 0,
@@ -747,59 +1095,129 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         }
       ]
     },
-    "unresolvedIssues": "Vướng thỏa thuận đê điều và thoát lũ sông Hồng; chậm thẩm định báo cáo ĐTM tại Sở Nông nghiệp và Môi trường."
+    "unresolvedIssues": "Vướng thỏa thuận đê điều và thoát lũ sông Hồng; chậm thẩm định báo cáo ĐTM tại Sở Nông nghiệp và Môi trường.",
+    "capitalBreakdown": {
+      "centralBudget": 2117.5,
+      "localBudget": 1732.5,
+      "odaBudget": 0,
+      "socialBudget": 0
+    },
+    "settlementStage": {
+      "settlementProgress": 10,
+      "totalContractValue": 3542,
+      "totalAcceptedValue": 485.2,
+      "totalSettledValue": 0,
+      "settlementStatus": "CHUA_THUC_HIEN",
+      "items": [
+        {
+          "id": "cnt-proj-4-1",
+          "contractNo": "HĐ-XL-01/DA-GT-04",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Tổng công ty Xây dựng số 1 (CC1)",
+          "contractValue": 2502.5,
+          "acceptedValue": 450.5,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đang nghiệm thu thanh toán theo từng đợt khối lượng hoàn thành."
+        },
+        {
+          "id": "cnt-proj-4-2",
+          "contractNo": "HĐ-TB-02/DA-GT-04",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 847,
+          "acceptedValue": 0,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-4-3",
+          "contractNo": "HĐ-TV-03/DA-GT-04",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 192.5,
+          "acceptedValue": 34.7,
+          "settledValue": 0,
+          "settlementStatus": "DANG_THUC_HIEN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Đang kiểm tra hồ sơ hoàn công từng đợt để chuẩn bị quyết toán tổng thể dự án."
+    },
+    "evaluation": {
+      "generalAssessment": "Dự án được triển khai cơ bản bám sát kế hoạch tiến độ; công tác phối hợp giữa Chủ đầu tư và chính quyền địa phương diễn ra đồng bộ, hiệu quả.",
+      "strengths": "Mặt bằng sạch bàn giao đúng mốc thời gian cam kết; nhà thầu tập trung tối đa nhân lực, máy móc thi công 3 ca liên tục, đảm bảo an toàn lao động và chất lượng công trình.",
+      "drawbacks": "Thời tiết mưa bão cục bộ làm ảnh hưởng một phần đến công tác đào đắp nền, cần tiếp tục đẩy nhanh giải ngân vốn.",
+      "direction": "Tiếp tục duy trì nhịp độ thi công; thực hiện nghiệm thu cuốn chiếu từng hạng mục để đẩy nhanh tỷ lệ giải ngân vốn năm 2026.",
+      "evaluatedBy": "Tổ công tác đôn đốc, chỉ đạo dự án trọng điểm UBND tỉnh Hưng Yên",
+      "evaluationDate": "16/10/2026"
+    }
   },
   {
     "id": "proj-5",
-    "code": "DA-DD-01",
-    "name": "Dự án xây dựng Trường THPT Chuyên tỉnh Hưng Yên cơ sở mới",
+    "code": "DA-GD-01",
+    "name": "Dự án đầu tư xây dựng Trường THPT Chuyên tỉnh Hưng Yên (Cơ sở mới hiện đại)",
     "sector": "XAY_DUNG_DAN_DUNG",
     "capitalSource": "NSNN",
+    "capitalBreakdown": {
+      "centralBudget": 150,
+      "localBudget": 500,
+      "odaBudget": 0,
+      "socialBudget": 0
+    },
     "investor": "Ban Quản lý dự án ĐTXD các công trình dân dụng và công nghiệp tỉnh",
     "managingDept": "Sở Giáo dục và Đào tạo",
-    "district": "Phường Phố Hiến",
-    "totalInvestment": 615,
-    "disbursedAmount": 615,
-    "progress": 100,
+    "district": "Phường Phố Hiến, Phường Sơn Nam",
+    "totalInvestment": 650,
+    "disbursedAmount": 645,
+    "progress": 99,
     "status": "HOAN_THANH",
     "currentStage": "HOAN_THANH",
-    "startDate": "2022-09-05",
-    "finishDate": "2025-08-20",
+    "startDate": "2023-08-15",
+    "finishDate": "2026-08-30",
     "landArea": 12.5,
     "landClearanceProgress": 100,
     "landClearanceArea": "12.5 ha / 12.5 ha",
-    "landClearanceNote": "100% mặt bằng sạch đã bàn giao từ năm 2022.",
+    "landClearanceNote": "Đã hoàn thành 100% GPMB từ năm 2023.",
     "bottlenecks": [],
+    "unresolvedIssues": "Đã hoàn thành công tác nghiệm thu PCCC và đưa vào giảng dạy; đang hoàn thiện hồ sơ thẩm tra quyết toán vốn đầu tư.",
     "milestones": [
       {
         "name": "Khởi công xây dựng",
-        "date": "2022-09-05",
+        "date": "2023-08-15",
         "status": "HOAN_THANH"
       },
       {
-        "name": "Cất nóc khối nhà lớp học",
-        "date": "2023-11-20",
+        "name": "Hoàn thành khối nhà học và thí nghiệm",
+        "date": "2025-05-19",
         "status": "HOAN_THANH"
       },
       {
-        "name": "Nghiệm thu khánh thành",
-        "date": "2025-08-20",
+        "name": "Hoàn thành Nhà thi đấu thể thao và bể bơi",
+        "date": "2026-06-30",
+        "status": "HOAN_THANH"
+      },
+      {
+        "name": "Khánh thành khai giảng năm học mới",
+        "date": "2026-09-05",
         "status": "HOAN_THANH"
       }
     ],
     "legalDocs": [
-      "QĐ số 650/QĐ-UBND"
+      "Quyết định số 1108/QĐ-UBND tỉnh Hưng Yên"
     ],
     "coordinates": [
-      20.665,
-      106.062
+      20.655,
+      106.061
     ],
     "procedureStage": {
       "hasApprovedPolicy": true,
-      "policyDecisionNo": "650/QĐ-UBND",
-      "policyDecisionDate": "2021-12-10",
-      "currentStep": "Đã hoàn thành quyết toán và bàn giao cho Sở GD&ĐT đưa vào giảng dạy",
-      "procedureStatus": "HOAN_THANH"
+      "policyDecisionNo": "1108/QĐ-UBND",
+      "policyDecisionDate": "2023-03-10",
+      "currentStep": "Đã nghiệm thu đưa vào sử dụng, đang nộp hồ sơ quyết toán vốn A-B",
+      "procedureStatus": "HOAN_THANH",
+      "procedureNotes": "Đầy đủ biên bản nghiệm thu PCCC của Cục Cảnh sát PCCC & CNCH."
     },
     "landClearanceStage": {
       "totalArea": 12.5,
@@ -807,52 +1225,169 @@ export const PROJECTS_MOCK: ProjectItem[] = [
       "surveyedPercent": 100,
       "handedOverArea": 12.5,
       "handedOverPercent": 100,
-      "totalPlots": 120,
-      "surveyedPlots": 120,
-      "handedOverPlots": 120,
+      "totalPlots": 145,
+      "surveyedPlots": 145,
+      "handedOverPlots": 145,
+      "landTypes": {
+        "agriculturalLand": 10.2,
+        "residentialLand": 1.5,
+        "publicLand": 0.8
+      },
       "compensationPlan": {
-        "totalCompensationAmount": 95,
-        "paidAmount": 95,
+        "totalCompensationAmount": 78,
+        "paidAmount": 78,
         "paidPercent": 100,
-        "totalHouseholds": 65,
-        "paidHouseholds": 65,
+        "totalHouseholds": 92,
+        "paidHouseholds": 92,
         "unresolvedHouseholds": 0,
-        "resettlementArrangement": "100% hoàn thành tái định cư."
+        "resettlementArrangement": "Không vướng mắc tái định cư; toàn bộ các hộ đã nhận đất ổn định."
       },
       "clearanceStatus": "HOAN_THANH",
-      "clearanceNotes": "Không có vướng mắc."
+      "clearanceNotes": "Bàn giao mặt bằng sạch đúng thời hạn cam kết.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "12.5/12.5 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "12.5/12.5 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã niêm yết công khai lấy ý kiến nhân dân."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "92/92 hộ (12.5 ha)",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã chi trả 78 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Không phát sinh cưỡng chế (vận động đồng thuận)",
+          "percent": 100,
+          "status": "KHONG_AP_DUNG",
+          "note": "Ưu tiên vận động, tuyên truyền, không cần cưỡng chế."
+        }
+      ]
     },
     "constructionStage": {
       "constructionProgress": 100,
-      "constructionPlanNotes": "Đã hoàn thành 100% các hạng mục và bàn giao đưa vào sử dụng từ năm học 2025-2026.",
+      "constructionPlanNotes": "Đã thi công hoàn thành toàn bộ khối nhà học, phòng thí nghiệm STEM, ký túc xá và khu thể thao đạt chuẩn quốc tế.",
+      "constructionStatus": "HOAN_THANH",
       "items": [
         {
           "id": "c5-1",
-          "name": "Khối nhà lớp học 5 tầng và nhà đa năng",
-          "contractor": "Công ty CP Đầu tư Xây dựng HUD",
+          "name": "Gói thầu XL-01: Thi công Khối nhà học chính 4 tầng và Thư viện số hiện đại",
+          "contractor": "Công ty Cổ phần Xây dựng và Đầu tư Hưng Yên",
           "plannedProgress": 100,
           "actualProgress": 100,
-          "status": "HOAN_THANH"
+          "status": "HOAN_THANH",
+          "allocatedCapital": 320,
+          "disbursedCapital": 320,
+          "disbursementRate": 100,
+          "note": "Đã bàn giao và đưa vào phục vụ giảng dạy từ đầu năm học mới."
+        },
+        {
+          "id": "c5-2",
+          "name": "Gói thầu XL-02: Thi công Nhà thi đấu thể thao đa năng, bể bơi bốn mùa và Ký túc xá học sinh",
+          "contractor": "Công ty CP Xây lắp và Thiết bị Công nghiệp Hà Nội",
+          "plannedProgress": 100,
+          "actualProgress": 100,
+          "status": "HOAN_THANH",
+          "allocatedCapital": 210,
+          "disbursedCapital": 210,
+          "disbursementRate": 100,
+          "note": "Nghiệm thu đạt chuẩn thi đấu thể thao học đường cấp quốc gia."
+        },
+        {
+          "id": "c5-3",
+          "name": "Gói thầu TB-03: Trang thiết bị phòng học thông minh, bảng tương tác và hệ thống thí nghiệm STEM",
+          "contractor": "Công ty TNHH Thiết bị Giáo dục Tân Hà",
+          "plannedProgress": 100,
+          "actualProgress": 100,
+          "status": "HOAN_THANH",
+          "allocatedCapital": 120,
+          "disbursedCapital": 115,
+          "disbursementRate": 95.8,
+          "note": "Đang hoàn tất thanh toán 5% giá trị bảo hành thiết bị."
+        }
+      ]
+    },
+    "settlementStage": {
+      "settlementProgress": 98,
+      "totalContractValue": 650,
+      "totalAcceptedValue": 650,
+      "totalSettledValue": 645,
+      "settlementStatus": "HOAN_THANH",
+      "items": [
+        {
+          "id": "cnt-5-1",
+          "contractNo": "HĐ-GD-01/2023",
+          "packageName": "Gói thầu XL-01: Khối nhà học chính và Thư viện",
+          "contractor": "Công ty Cổ phần Xây dựng và Đầu tư Hưng Yên",
+          "contractValue": 320,
+          "acceptedValue": 320,
+          "settledValue": 320,
+          "settlementStatus": "DA_QUYET_TOAN",
+          "notes": "Đã phê duyệt quyết toán vốn đầu tư hoàn thành."
+        },
+        {
+          "id": "cnt-5-2",
+          "contractNo": "HĐ-GD-02/2023",
+          "packageName": "Gói thầu XL-02: Nhà đa năng, bể bơi và Ký túc xá",
+          "contractor": "Công ty CP Xây lắp và Thiết bị Công nghiệp Hà Nội",
+          "contractValue": 210,
+          "acceptedValue": 210,
+          "settledValue": 210,
+          "settlementStatus": "DA_QUYET_TOAN",
+          "notes": "Đã phê duyệt quyết toán vốn đầu tư hoàn thành."
+        },
+        {
+          "id": "cnt-5-3",
+          "contractNo": "HĐ-TB-03/2024",
+          "packageName": "Gói thầu TB-03: Trang thiết bị giáo dục thông minh",
+          "contractor": "Công ty TNHH Thiết bị Giáo dục Tân Hà",
+          "contractValue": 120,
+          "acceptedValue": 120,
+          "settledValue": 115,
+          "settlementStatus": "DANG_QUYET_TOAN",
+          "notes": "Đang đối chiếu hồ sơ thanh toán 5 tỷ bảo hành còn lại."
         }
       ],
-      "constructionStatus": "HOAN_THANH"
+      "settlementNotes": "Hồ sơ quyết toán vốn A-B đã thẩm tra xong 99%, chuẩn bị tất toán tài khoản dự án."
     },
     "expediteInfo": {
       "isDelayedOrRisk": false,
       "riskLevel": "BINH_THUONG",
       "delayedStage": "KHONG_CHAM",
-      "delayedStageLabel": "Hoàn thành",
-      "bottleneckLocation": "Đã vận hành",
+      "delayedStageLabel": "Đúng tiến độ",
+      "bottleneckLocation": "Công trình đã hoàn thành bàn giao sử dụng",
       "leadDepartment": "Ban Quản lý dự án ĐTXD các công trình dân dụng và công nghiệp tỉnh",
       "cooperatingDepartments": [
         "Sở Giáo dục và Đào tạo",
-        "UBND Phường Phố Hiến"
+        "Sở Tài chính"
       ],
-      "detailedDifficulties": "Công trình đã hoàn thành xuất sắc, đạt chuẩn quốc gia mức độ 2.",
-      "proposalsAndRecommendations": "Thực hiện tốt công tác bảo hành, bảo trì công trình.",
+      "detailedDifficulties": "Công trình vận hành giảng dạy tốt, môi trường học tập hiện đại cho học sinh tỉnh nhà.",
+      "proposalsAndRecommendations": "Đề nghị Sở Tài chính khẩn trương ban hành quyết định phê duyệt quyết toán toàn bộ dự án.",
       "expediteHistory": []
     },
-    "unresolvedIssues": "Công trình đã hoàn thành bàn giao; hoạt động ổn định"
+    "evaluation": {
+      "generalAssessment": "Công trình hoàn thành đúng tiến độ cam kết trước thềm năm học mới 2026-2027; là điểm sáng về kiến trúc trường học tiêu biểu của tỉnh Hưng Yên.",
+      "strengths": "Cơ sở vật chất khang trang, giải ngân đạt 99.2% kế hoạch; giáo viên và học sinh phấn khởi tiếp nhận cơ sở mới.",
+      "drawbacks": "Khu vực bãi đỗ xe phụ huynh giờ tan tầm cần bố trí thêm phân luồng giao thông.",
+      "direction": "Hoàn tất quyết toán 100% trong tháng 11/2026 và chuyển giao tài sản sang Sở GD&ĐT quản lý khai thác bền vững.",
+      "evaluatedBy": "Lãnh đạo UBND tỉnh Hưng Yên",
+      "evaluationDate": "10/10/2026"
+    }
   },
   {
     "id": "proj-6",
@@ -923,7 +1458,46 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         "resettlementArrangement": "Không có di dời nhà ở lớn, chủ yếu đền bù đất lúa."
       },
       "clearanceStatus": "CHAM_TIEN_DO",
-      "clearanceNotes": "56 hộ tại Xã Lạc Đạo chưa nhận tiền bồi thường do tranh chấp ranh giới thửa đất."
+      "clearanceNotes": "56 hộ tại Xã Lạc Đạo chưa nhận tiền bồi thường do tranh chấp ranh giới thửa đất.",
+      "landTypes": {
+        "agriculturalLand": 44.6,
+        "residentialLand": 11.2,
+        "publicLand": 6.2
+      },
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "62/62 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "48.4/62 ha",
+          "percent": 78,
+          "status": "VUONG_MAC",
+          "note": "Vướng mắc một số thửa đất chưa đồng thuận đơn giá đất ở."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "231/340 hộ (42.1 ha)",
+          "percent": 68,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đã chi trả 265 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Đã bảo vệ thi công 3/5 vị trí",
+          "percent": 60,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đang hoàn thiện hồ sơ cưỡng chế thu hồi đất theo đúng quy định pháp luật."
+        }
+      ]
     },
     "constructionStage": {
       "constructionProgress": 48,
@@ -935,7 +1509,10 @@ export const PROJECTS_MOCK: ProjectItem[] = [
           "contractor": "Công ty XD Hưng Thịnh",
           "plannedProgress": 65,
           "actualProgress": 48,
-          "status": "CHAM_TIEN_DO"
+          "status": "CHAM_TIEN_DO",
+          "allocatedCapital": 1450,
+          "disbursedCapital": 696,
+          "disbursementRate": 48
         }
       ],
       "constructionStatus": "DUNG_TIEN_DO"
@@ -966,199 +1543,612 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         }
       ]
     },
-    "unresolvedIssues": "Vướng 56 hộ tranh chấp nguồn gốc đất nông nghiệp tại Xã Lạc Đạo; mặt bằng bàn giao ngắt quãng."
+    "unresolvedIssues": "Vướng 56 hộ tranh chấp nguồn gốc đất nông nghiệp tại Xã Lạc Đạo; mặt bằng bàn giao ngắt quãng.",
+    "capitalBreakdown": {
+      "centralBudget": 797.5,
+      "localBudget": 652.5,
+      "odaBudget": 0,
+      "socialBudget": 0
+    },
+    "settlementStage": {
+      "settlementProgress": 10,
+      "totalContractValue": 1334,
+      "totalAcceptedValue": 683.8,
+      "totalSettledValue": 0,
+      "settlementStatus": "CHUA_THUC_HIEN",
+      "items": [
+        {
+          "id": "cnt-proj-6-1",
+          "contractNo": "HĐ-XL-01/DA-GT-05",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Công ty XD Hưng Thịnh",
+          "contractValue": 942.5,
+          "acceptedValue": 509,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đang nghiệm thu thanh toán theo từng đợt khối lượng hoàn thành."
+        },
+        {
+          "id": "cnt-proj-6-2",
+          "contractNo": "HĐ-TB-02/DA-GT-05",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 319,
+          "acceptedValue": 135.6,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-6-3",
+          "contractNo": "HĐ-TV-03/DA-GT-05",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 72.5,
+          "acceptedValue": 39.2,
+          "settledValue": 0,
+          "settlementStatus": "DANG_THUC_HIEN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Đang kiểm tra hồ sơ hoàn công từng đợt để chuẩn bị quyết toán tổng thể dự án."
+    },
+    "evaluation": {
+      "generalAssessment": "Tiến độ thực hiện dự án bị chậm so với kế hoạch ban đầu do vướng mắc kéo dài trong công tác GPMB và hoàn thiện thủ tục. Cần sự vào cuộc quyết liệt của các cấp ngành.",
+      "strengths": "Chủ đầu tư đã chủ động huy động nguồn vốn; đã hoàn thành phê duyệt thiết kế bản vẽ thi công và các thủ tục pháp lý cơ bản.",
+      "drawbacks": "56 hộ dân Xã Lạc Đạo có tranh chấp mốc giới thửa đất theo bản đồ địa chính cũ; việc xác minh nguồn gốc đất lúa công ích xen kẹt kéo dài hơn 2 tháng chưa có biên bản chốt.",
+      "direction": "Đề nghị UBND Xã Lạc Đạo chủ trì phối hợp Sở Nông nghiệp và Môi trường lập tổ công tác đo đạc lại hiện trạng; tổ chức đối thoại công khai với các hộ dân trước ngày 15/11/2026.",
+      "evaluatedBy": "Tổ công tác đôn đốc, chỉ đạo dự án trọng điểm UBND tỉnh Hưng Yên",
+      "evaluationDate": "16/10/2026"
+    }
   },
   {
     "id": "proj-7",
-    "code": "DA-DD-02",
-    "name": "Dự án xây dựng Trung tâm Y tế chuyên sâu và Bệnh viện Phổi tỉnh Hưng Yên",
+    "code": "DA-YT-01",
+    "name": "Dự án xây dựng Bệnh viện Đa khoa tỉnh Hưng Yên cơ sở mới (Quy mô 1.200 giường bệnh)",
     "sector": "XAY_DUNG_DAN_DUNG",
     "capitalSource": "NSNN",
+    "capitalBreakdown": {
+      "centralBudget": 1200,
+      "localBudget": 1050,
+      "odaBudget": 0,
+      "socialBudget": 0
+    },
     "investor": "Ban Quản lý dự án ĐTXD các công trình dân dụng và công nghiệp tỉnh",
     "managingDept": "Sở Y tế",
-    "district": "Phường Phố Hiến",
-    "totalInvestment": 890,
-    "disbursedAmount": 650,
-    "progress": 78,
+    "district": "Phường Sơn Nam, Phường Phố Hiến",
+    "totalInvestment": 2250,
+    "disbursedAmount": 1820,
+    "progress": 81,
     "status": "DANG_TRIEN_KHAI",
     "currentStage": "THI_CONG_XAY_DUNG",
-    "startDate": "2023-05-18",
-    "finishDate": "2026-12-30",
-    "landArea": 8.5,
+    "startDate": "2023-04-10",
+    "finishDate": "2027-06-30",
+    "landArea": 25,
     "landClearanceProgress": 100,
-    "landClearanceArea": "8.5 ha / 8.5 ha",
-    "landClearanceNote": "Đã hoàn thành 100% GPMB sạch.",
+    "landClearanceArea": "25 ha / 25 ha",
+    "landClearanceNote": "Đã hoàn thành bàn giao 100% mặt bằng sạch ngay từ giai đoạn 1.",
     "bottlenecks": [],
+    "unresolvedIssues": "Công tác lắp đặt thiết bị y tế phòng mổ và hệ thống khí y tế trung tâm đang triển khai đồng bộ.",
     "milestones": [
       {
-        "name": "Cất nóc tòa nhà khám chữa bệnh 7 tầng",
-        "date": "2024-12-10",
+        "name": "Khởi công móng tầng hầm",
+        "date": "2023-04-10",
         "status": "HOAN_THANH"
       },
       {
-        "name": "Hoàn thiện hệ thống điều hòa khí sạch áp lực âm",
-        "date": "2026-04-30",
+        "name": "Cất nóc khối nhà điều trị nội trú 12 tầng",
+        "date": "2024-10-15",
+        "status": "HOAN_THANH"
+      },
+      {
+        "name": "Hoàn thiện nội thất và hệ thống khí y tế",
+        "date": "2025-12-30",
         "status": "DANG_LAM"
+      },
+      {
+        "name": "Khánh thành và bàn giao đưa vào sử dụng",
+        "date": "2027-06-30",
+        "status": "CHUA_DEN"
       }
     ],
     "legalDocs": [
-      "Quyết định số 225/QĐ-UBND"
+      "Nghị quyết số 120/NQ-HĐND tỉnh",
+      "Quyết định số 1888/QĐ-UBND tỉnh"
     ],
     "coordinates": [
-      20.672,
-      106.058
+      20.648,
+      106.052
     ],
     "procedureStage": {
       "hasApprovedPolicy": true,
-      "policyDecisionNo": "225/QĐ-UBND",
-      "policyDecisionDate": "2022-08-10",
-      "currentStep": "Thi công hoàn thiện nội thất và lắp đặt hệ thống cơ điện M&E",
-      "procedureStatus": "HOAN_THANH"
+      "policyDecisionNo": "120/NQ-HĐND",
+      "policyDecisionDate": "2022-09-20",
+      "currentStep": "Đang thi công hoàn thiện nội thất kỹ thuật cao và thẩm duyệt PCCC chuyên sâu",
+      "procedureStatus": "HOAN_THANH",
+      "procedureNotes": "Đầy đủ thủ tục pháp lý, thiết kế phòng mổ áp lực âm và chứng chỉ an toàn bức xạ X-quang, MRI."
     },
     "landClearanceStage": {
-      "totalArea": 8.5,
-      "surveyedArea": 8.5,
+      "totalArea": 25,
+      "surveyedArea": 25,
       "surveyedPercent": 100,
-      "handedOverArea": 8.5,
+      "handedOverArea": 25,
       "handedOverPercent": 100,
-      "totalPlots": 65,
-      "surveyedPlots": 65,
-      "handedOverPlots": 65,
+      "totalPlots": 320,
+      "surveyedPlots": 320,
+      "handedOverPlots": 320,
+      "landTypes": {
+        "agriculturalLand": 21.5,
+        "residentialLand": 2.5,
+        "publicLand": 1
+      },
       "compensationPlan": {
-        "totalCompensationAmount": 60,
-        "paidAmount": 60,
+        "totalCompensationAmount": 185,
+        "paidAmount": 185,
         "paidPercent": 100,
-        "totalHouseholds": 42,
-        "paidHouseholds": 42,
+        "totalHouseholds": 180,
+        "paidHouseholds": 180,
         "unresolvedHouseholds": 0,
-        "resettlementArrangement": "Hoàn thành 100%."
+        "resettlementArrangement": "Khu tái định cư Phường Phố Hiến đã bàn giao 24/24 lô đất ở có hạ tầng đồng bộ."
       },
       "clearanceStatus": "HOAN_THANH",
-      "clearanceNotes": "Mặt bằng sạch thông suốt."
+      "clearanceNotes": "Công tác GPMB hoàn thành sớm hơn 2 tháng so với kế hoạch cam kết.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "25/25 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "25/25 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã niêm yết công khai lấy ý kiến nhân dân."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "180/180 hộ (25 ha)",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã chi trả 185 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Không phát sinh cưỡng chế (vận động đồng thuận)",
+          "percent": 100,
+          "status": "KHONG_AP_DUNG",
+          "note": "Ưu tiên vận động, tuyên truyền, không cần cưỡng chế."
+        }
+      ]
     },
     "constructionStage": {
-      "constructionProgress": 78,
-      "constructionPlanNotes": "Đang thi công trần vách thạch cao, ốp lát gạch và lắp trạm biến áp chuyên dùng.",
+      "constructionProgress": 81,
+      "constructionPlanNotes": "Đang thi công ốp lát nội thất, trần nhôm, lắp đặt thang máy y tế và hệ thống BMS thông minh.",
+      "constructionStatus": "DUNG_TIEN_DO",
       "items": [
         {
           "id": "c7-1",
-          "name": "Xây lắp khối nhà chính và hệ thống kỹ thuật",
-          "contractor": "Công ty CP Đầu tư Lạc Hồng",
+          "name": "Gói thầu XL-01: Thi công Khối nhà khám và điều trị ngoại trú 5 tầng",
+          "contractor": "Tổng công ty Đầu tư Phát triển Hạ tầng Đô thị UDIC",
+          "plannedProgress": 95,
+          "actualProgress": 95,
+          "status": "DUNG_TIEN_DO",
+          "allocatedCapital": 680,
+          "disbursedCapital": 646,
+          "disbursementRate": 95,
+          "note": "Đang nghiệm thu kỹ thuật bàn giao từng phòng khám chuyên khoa."
+        },
+        {
+          "id": "c7-2",
+          "name": "Gói thầu XL-02: Thi công Khối nhà điều trị nội trú 12 tầng quy mô 1.000 giường",
+          "contractor": "Công ty Cổ phần Xây dựng Phục Hưng Holdings",
+          "plannedProgress": 80,
+          "actualProgress": 80,
+          "status": "DUNG_TIEN_DO",
+          "allocatedCapital": 980,
+          "disbursedCapital": 784,
+          "disbursementRate": 80,
+          "note": "Đang lắp đặt hệ thống khí y tế trung tâm và vách chống nhiễm khuẩn phòng mổ."
+        },
+        {
+          "id": "c7-3",
+          "name": "Gói thầu TB-03: Cung cấp, lắp đặt hệ thống điều hòa thông gió và PCCC tự động",
+          "contractor": "Công ty CP Kỹ thuật Sigma Việt Nam",
           "plannedProgress": 75,
-          "actualProgress": 78,
-          "status": "DUNG_TIEN_DO"
+          "actualProgress": 70,
+          "status": "DUNG_TIEN_DO",
+          "allocatedCapital": 590,
+          "disbursedCapital": 390,
+          "disbursementRate": 66,
+          "note": "Hệ thống máy hút trung tâm và chiller giải nhiệt đang lắp đặt tại tầng kỹ thuật."
         }
-      ],
-      "constructionStatus": "DUNG_TIEN_DO"
+      ]
     },
     "expediteInfo": {
       "isDelayedOrRisk": false,
       "riskLevel": "BINH_THUONG",
       "delayedStage": "KHONG_CHAM",
       "delayedStageLabel": "Đúng tiến độ",
-      "bottleneckLocation": "Đúng tiến độ",
+      "bottleneckLocation": "Công trình thi công bám sát đường găng tiến độ",
       "leadDepartment": "Ban Quản lý dự án ĐTXD các công trình dân dụng và công nghiệp tỉnh",
       "cooperatingDepartments": [
         "Sở Y tế",
-        "Sở Xây dựng"
+        "Sở Xây dựng",
+        "Sở Tài chính"
       ],
-      "detailedDifficulties": "Công trình bám sát tiến độ cam kết.",
-      "proposalsAndRecommendations": "Đẩy nhanh thủ tục mua sắm thiết bị y tế đồng bộ khi tòa nhà hoàn thành.",
+      "detailedDifficulties": "Không có khó khăn vướng mắc lớn; công trường duy trì 350 công nhân và kỹ sư thi công an toàn.",
+      "proposalsAndRecommendations": "Đề nghị Sở Y tế chuẩn bị phương án đào tạo nguồn nhân lực bác sĩ chuyên sâu và danh mục thiết bị y tế giai đoạn 2 để tiếp nhận chuyển giao.",
       "expediteHistory": []
     },
-    "unresolvedIssues": "Không có vướng mắc; đảm bảo tiến độ bàn giao cuối năm 2026"
+    "evaluation": {
+      "generalAssessment": "Đây là dự án an sinh xã hội trọng điểm đặc biệt của tỉnh. Dự án triển khai mẫu mực, chất lượng xây lắp đảm bảo và giải ngân đạt trên 80% kế hoạch vốn.",
+      "strengths": "Chủ đầu tư quản lý chất lượng nghiêm ngặt; không để phát sinh tai nạn lao động hay nợ đọng xây dựng cơ bản.",
+      "drawbacks": "Cần tăng cường rà soát danh mục thiết bị y tế công nghệ cao tránh trùng lặp giữa các khoa phòng.",
+      "direction": "Phấn đấu hoàn thành toàn bộ khối nhà trước ngày 30/12/2026; khánh thành vận hành chính thức chào mừng sự kiện lớn của tỉnh.",
+      "evaluatedBy": "UBND tỉnh Hưng Yên",
+      "evaluationDate": "15/10/2026"
+    },
+    "settlementStage": {
+      "settlementProgress": 65,
+      "totalContractValue": 2070,
+      "totalAcceptedValue": 1653.1,
+      "totalSettledValue": 0,
+      "settlementStatus": "DANG_THUC_HIEN",
+      "items": [
+        {
+          "id": "cnt-proj-7-1",
+          "contractNo": "HĐ-XL-01/DA-YT-01",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Tổng công ty Đầu tư Phát triển Hạ tầng Đô thị UDIC",
+          "contractValue": 1462.5,
+          "acceptedValue": 1184.6,
+          "settledValue": 0,
+          "settlementStatus": "DANG_NGHIEM_THU",
+          "notes": "Đang nghiệm thu thanh toán theo từng đợt khối lượng hoàn thành."
+        },
+        {
+          "id": "cnt-proj-7-2",
+          "contractNo": "HĐ-TB-02/DA-YT-01",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 495,
+          "acceptedValue": 377.4,
+          "settledValue": 0,
+          "settlementStatus": "DANG_NGHIEM_THU",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-7-3",
+          "contractNo": "HĐ-TV-03/DA-YT-01",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 112.5,
+          "acceptedValue": 91.1,
+          "settledValue": 0,
+          "settlementStatus": "DANG_THUC_HIEN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Đang kiểm tra hồ sơ hoàn công từng đợt để chuẩn bị quyết toán tổng thể dự án."
+    }
   },
   {
     "id": "proj-8",
     "code": "DA-NN-01",
-    "name": "Dự án cải tạo, nâng cấp hệ thống thủy lợi sông Điện Biên bảo vệ đê kè cấp bách",
+    "name": "Dự án Hệ thống Thủy lợi Bắc Hưng Hải (Đoạn qua tỉnh Hưng Yên)",
     "sector": "NONG_NGHIEP",
     "capitalSource": "NSNN",
+    "capitalBreakdown": {
+      "centralBudget": 2200,
+      "localBudget": 1450,
+      "odaBudget": 1000,
+      "socialBudget": 0
+    },
     "investor": "Sở Nông nghiệp và Môi trường",
     "managingDept": "Sở Nông nghiệp và Môi trường",
-    "district": "Xã Khoái Châu, Xã Kim Động",
-    "totalInvestment": 750,
-    "disbursedAmount": 180,
-    "progress": 25,
-    "status": "CHUAN_BI_DAU_TU",
-    "currentStage": "THU_TUC_DAU_TU",
-    "startDate": "2025-02-01",
+    "district": "Xã Văn Giang, Xã Yên Mỹ, Xã Khoái Châu, Xã Lạc Đạo",
+    "totalInvestment": 4650,
+    "disbursedAmount": 3120,
+    "progress": 68,
+    "status": "DANG_TRIEN_KHAI",
+    "currentStage": "THI_CONG_XAY_DUNG",
+    "startDate": "2023-01-15",
     "finishDate": "2027-12-31",
-    "landArea": 35,
-    "landClearanceProgress": 30,
-    "landClearanceArea": "10.5 ha / 35 ha",
-    "landClearanceNote": "Đang kiểm kê ranh giới bờ kênh và các cống tưới tiêu.",
-    "bottlenecks": [],
+    "landArea": 145,
+    "landClearanceProgress": 94,
+    "landClearanceArea": "136.3 ha / 145 ha",
+    "landClearanceNote": "Đã bàn giao 94% mặt bằng lòng dẫn và trạm bơm; còn vướng cục bộ 28 hộ đất ven sông Kim Sơn.",
+    "bottlenecks": [
+      "Xử lý ô nhiễm nguồn nước cục bộ và giải tỏa đăng đó, vó bè trái phép lòng sông"
+    ],
+    "unresolvedIssues": "Vướng 28 hộ lấn chiếm đất hành lang bảo vệ sông Kim Sơn; đang hoàn thiện cống Nghi Xuyên.",
     "milestones": [
       {
-        "name": "Phê duyệt chủ trương đầu tư",
-        "date": "2024-11-15",
+        "name": "Khởi công nạo vét lòng dẫn",
+        "date": "2023-03-01",
         "status": "HOAN_THANH"
       },
       {
-        "name": "Khảo sát lập thiết kế BVTC",
-        "date": "2025-06-30",
+        "name": "Hợp long Cống Nghi Xuyên",
+        "date": "2024-11-20",
+        "status": "HOAN_THANH"
+      },
+      {
+        "name": "Vận hành thử nghiệm Nhà máy xử lý nước thải",
+        "date": "2025-10-30",
         "status": "DANG_LAM"
+      },
+      {
+        "name": "Hoàn thành toàn bộ hệ thống",
+        "date": "2027-12-31",
+        "status": "CHUA_DEN"
       }
     ],
     "legalDocs": [
-      "Nghị quyết HĐND tỉnh số 82/NQ-HĐND"
+      "Quyết định số 896/QĐ-BNN-TL",
+      "Quyết định số 1520/QĐ-UBND tỉnh Hưng Yên"
     ],
     "coordinates": [
-      20.76,
-      106.02
+      20.932,
+      105.988
     ],
     "procedureStage": {
       "hasApprovedPolicy": true,
-      "policyDecisionNo": "82/NQ-HĐND",
-      "policyDecisionDate": "2024-11-15",
-      "currentStep": "Thẩm định hồ sơ Báo cáo nghiên cứu khả thi và thỏa thuận bảo vệ đê cấp III",
-      "procedureStatus": "DANG_THUC_HIEN"
+      "policyDecisionNo": "896/QĐ-BNN-TL",
+      "policyDecisionDate": "2022-11-15",
+      "currentStep": "Đang thi công xây lắp 4 tiểu dự án thành phần đồng loạt trên toàn tuyến",
+      "procedureStatus": "HOAN_THANH",
+      "procedureNotes": "Đã phê duyệt đầy đủ BCNCKT và thiết kế bản vẽ thi công các hạng mục cống, kè, nạo vét."
     },
     "landClearanceStage": {
-      "totalArea": 35,
-      "surveyedArea": 35,
+      "totalArea": 145,
+      "surveyedArea": 145,
       "surveyedPercent": 100,
-      "handedOverArea": 10.5,
-      "handedOverPercent": 30,
-      "totalPlots": 450,
-      "surveyedPlots": 450,
-      "handedOverPlots": 135,
+      "handedOverArea": 136.3,
+      "handedOverPercent": 94,
+      "totalPlots": 2150,
+      "surveyedPlots": 2150,
+      "handedOverPlots": 2022,
+      "landTypes": {
+        "agriculturalLand": 110.5,
+        "residentialLand": 21.8,
+        "publicLand": 12.7
+      },
       "compensationPlan": {
-        "totalCompensationAmount": 120,
-        "paidAmount": 40,
-        "paidPercent": 33.3,
-        "totalHouseholds": 180,
-        "paidHouseholds": 70,
-        "unresolvedHouseholds": 110,
-        "resettlementArrangement": "Không vướng tái định cư nhà ở."
+        "totalCompensationAmount": 780,
+        "paidAmount": 733.2,
+        "paidPercent": 94,
+        "totalHouseholds": 980,
+        "paidHouseholds": 952,
+        "unresolvedHouseholds": 28,
+        "resettlementArrangement": "Bố trí 2 khu tái định cư tại Xã Yên Mỹ và Xã Lạc Đạo. Đã bàn giao đất tái định cư cho 55/55 hộ đủ điều kiện."
       },
       "clearanceStatus": "DANG_THUC_HIEN",
-      "clearanceNotes": "Đang lập phương án bồi thường cây cối hoa màu ven bờ kè."
+      "clearanceNotes": "Còn 28 hộ lấn chiếm hành lang đê ven sông Kim Sơn đang được UBND xã tuyên truyền vận động tự tháo dỡ.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "145/145 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "145/145 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã niêm yết công khai lấy ý kiến nhân dân."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "921/980 hộ (136.3 ha)",
+          "percent": 94,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đã chi trả 733.2 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Không phát sinh cưỡng chế (vận động đồng thuận)",
+          "percent": 100,
+          "status": "KHONG_AP_DUNG",
+          "note": "Ưu tiên vận động, tuyên truyền, không cần cưỡng chế."
+        }
+      ]
     },
     "constructionStage": {
-      "constructionProgress": 0,
-      "constructionPlanNotes": "Chưa khởi công thi công.",
-      "items": [],
-      "constructionStatus": "CHUA_KHOI_CONG"
+      "constructionProgress": 68,
+      "constructionPlanNotes": "Đang đẩy nhanh thi công cống đầu mối Nghi Xuyên và hoàn thiện kè bờ sông Kim Sơn.",
+      "constructionStatus": "DUNG_TIEN_DO",
+      "items": [
+        {
+          "id": "c8-1",
+          "name": "Gói thầu NX-01: Xây dựng Cống Nghi Xuyên mới và âu thuyền điều tiết lũ",
+          "contractor": "Tổng công ty Xây dựng Nông nghiệp và PTNT (Vinaco)",
+          "plannedProgress": 75,
+          "actualProgress": 75,
+          "status": "DUNG_TIEN_DO",
+          "allocatedCapital": 680,
+          "disbursedCapital": 510,
+          "disbursementRate": 75,
+          "note": "Đã đổ bê tông buồng âu và lắp đặt 4 cửa van clape tự động."
+        },
+        {
+          "id": "c8-2",
+          "name": "Gói thầu NV-02: Nạo vét, khơi thông dòng chảy lòng dẫn sông Bắc Hưng Hải (đoạn 35km)",
+          "contractor": "Công ty CP Tập đoàn Đầu tư Xây dựng Cường Thịnh Thi",
+          "plannedProgress": 65,
+          "actualProgress": 60,
+          "status": "DUNG_TIEN_DO",
+          "allocatedCapital": 1420,
+          "disbursedCapital": 852,
+          "disbursementRate": 60,
+          "note": "Đang nạo vét 5 dải cạn bằng tàu hút bùn công suất lớn."
+        },
+        {
+          "id": "c8-3",
+          "name": "Gói thầu XLNT-03: Xây dựng Trạm xử lý nước thải tập trung lưu vực Bắc Hưng Hải công suất 45.000 m3/ngày",
+          "contractor": "Liên danh Công nghệ Môi trường Biwase - SFC",
+          "plannedProgress": 50,
+          "actualProgress": 42,
+          "status": "CHAM_TIEN_DO",
+          "allocatedCapital": 1650,
+          "disbursedCapital": 693,
+          "disbursementRate": 42,
+          "note": "Chậm 20 ngày do nhập khẩu thiết bị máy thổi khí và giá thể vi sinh."
+        },
+        {
+          "id": "c8-4",
+          "name": "Gói thầu KS-04: Chỉnh trang cảnh quan, kè kiên cố hóa bờ sông Kim Sơn bảo vệ đê điều",
+          "contractor": "Công ty Cổ phần Xây dựng Thủy lợi Hải Dương",
+          "plannedProgress": 80,
+          "actualProgress": 80,
+          "status": "DUNG_TIEN_DO",
+          "allocatedCapital": 900,
+          "disbursedCapital": 720,
+          "disbursementRate": 80,
+          "note": "Đã ép cọc bê tông dự ứng lực 12km kè bờ đứng."
+        }
+      ]
     },
+    "subProjects": [
+      {
+        "id": "sub-bhh-1",
+        "code": "DA-BHH-01",
+        "name": "Dự án Cống Nghi Xuyên mới và âu thuyền điều tiết",
+        "totalInvestment": 680,
+        "progress": 75,
+        "stage": "Thi công xây dựng",
+        "status": "DANG_TRIEN_KHAI",
+        "note": "Tiến độ tốt, dự kiến chặn dòng chạy thử trước mùa mưa lũ 2026."
+      },
+      {
+        "id": "sub-bhh-2",
+        "code": "DA-BHH-02",
+        "name": "Dự án Cải tạo nạo vét lòng dẫn sông Bắc Hưng Hải",
+        "totalInvestment": 1420,
+        "progress": 60,
+        "stage": "Thi công xây dựng",
+        "status": "DANG_TRIEN_KHAI",
+        "note": "Đạt khối lượng đào bùn 2.4 triệu m3/3.8 triệu m3 thiết kế."
+      },
+      {
+        "id": "sub-bhh-3",
+        "code": "DA-BHH-03",
+        "name": "Dự án Xử lý nước thải tập trung lưu vực sông Bắc Hưng Hải",
+        "totalInvestment": 1650,
+        "progress": 42,
+        "stage": "Thi công xây dựng",
+        "status": "CHAM_TIEN_DO",
+        "note": "Chậm thiết bị công nghệ xử lý sinh học, cần đôn đốc nhà thầu liên danh."
+      },
+      {
+        "id": "sub-bhh-4",
+        "code": "DA-BHH-04",
+        "name": "Dự án Chỉnh trang sông Kim Sơn và kè chống sạt lở đê",
+        "totalInvestment": 900,
+        "progress": 80,
+        "stage": "Thi công xây dựng",
+        "status": "DANG_TRIEN_KHAI",
+        "note": "Hoàn thiện lát mái ta-luy và trồng cây xanh cảnh quan hai bờ sông."
+      }
+    ],
     "expediteInfo": {
-      "isDelayedOrRisk": false,
-      "riskLevel": "BINH_THUONG",
-      "delayedStage": "KHONG_CHAM",
-      "delayedStageLabel": "Đúng tiến độ",
-      "bottleneckLocation": "Đúng tiến độ",
+      "isDelayedOrRisk": true,
+      "riskLevel": "NGUY_CO_CHAM",
+      "delayedStage": "THI_CONG_XAY_DUNG",
+      "delayedStageLabel": "Thi công trạm xử lý nước thải",
+      "bottleneckLocation": "Trạm xử lý nước thải tập trung tại Xã Yên Mỹ",
       "leadDepartment": "Sở Nông nghiệp và Môi trường",
       "cooperatingDepartments": [
+        "Sở Xây dựng",
         "Sở Tài chính",
-        "UBND Xã Khoái Châu",
-        "UBND Xã Kim Động"
+        "UBND Xã Yên Mỹ"
       ],
-      "detailedDifficulties": "Hồ sơ thủ tục tuân thủ đúng quy trình đầu tư công.",
-      "proposalsAndRecommendations": "Khẩn trương phê duyệt thiết kế để kịp khởi công trước mùa mưa lũ 2026.",
-      "expediteHistory": []
+      "detailedDifficulties": "Nhà thầu Liên danh Biwase - SFC chậm nhập khẩu dây chuyền thiết bị lọc màng MBR; vướng mặt bằng 28 hộ lấn chiếm mép bờ sông Kim Sơn.",
+      "proposalsAndRecommendations": "Đề nghị Sở NN&MT làm việc cụ thể với Liên danh nhà thầu cam kết vận chuyển thiết bị về công trường trước ngày 15/11/2026; UBND Xã Yên Mỹ ra thông báo thời hạn tự tháo dỡ công trình lấn chiếm.",
+      "expediteHistory": [
+        {
+          "id": "exp-bhh-1",
+          "docNumber": "618/UBND-KT",
+          "date": "2026-09-25",
+          "action": "Công văn đôn đốc của Chủ tịch UBND tỉnh",
+          "signer": "Lãnh đạo UBND tỉnh",
+          "signerTitle": "Chủ tịch UBND tỉnh",
+          "content": "Yêu cầu Sở Nông nghiệp và Môi trường khẩn trương tháo gỡ khó khăn về mặt bằng và nhập khẩu thiết bị, bảo đảm tiến độ cụm dự án Bắc Hưng Hải.",
+          "targetDepts": [
+            "Sở Nông nghiệp và Môi trường",
+            "Sở Xây dựng",
+            "UBND Xã Yên Mỹ"
+          ],
+          "procedureName": "Thi công xây dựng, hạ tầng kỹ thuật",
+          "taskName": "Đẩy nhanh tiến độ gói thầu xử lý nước thải tập trung",
+          "feedbackDeadline": "2026-11-20"
+        }
+      ]
     },
-    "unresolvedIssues": "Thủ tục đầu tư đang triển khai đúng kế hoạch"
+    "evaluation": {
+      "generalAssessment": "Cụm dự án có ý nghĩa sống còn đối với thủy lợi và môi trường sinh thái toàn tỉnh Hưng Yên. Khối lượng các gói cống Nghi Xuyên và chỉnh trang sông Kim Sơn đạt rất tốt, cần tập trung dứt điểm gói trạm xử lý nước thải.",
+      "strengths": "Cống Nghi Xuyên thi công vượt tiến độ 45 ngày; chất lượng bê tông và cơ khí cửa van đạt chuẩn kỹ thuật cao.",
+      "drawbacks": "Gói xử lý nước thải còn bị động trong khâu chuỗi cung ứng thiết bị ngoại nhập; việc giải tỏa 28 hộ lấn chiếm mép sông Kim Sơn tại địa bàn xã còn chậm.",
+      "direction": "Yêu cầu hoàn thành toàn bộ công tác nạo vét và hợp long cống Nghi Xuyên trong quý IV/2026; đưa Nhà máy xử lý nước thải vào vận hành thử nghiệm quý I/2027.",
+      "evaluatedBy": "Tổ công tác đôn đốc dự án trọng điểm UBND tỉnh Hưng Yên",
+      "evaluationDate": "16/10/2026"
+    },
+    "settlementStage": {
+      "settlementProgress": 54,
+      "totalContractValue": 4278,
+      "totalAcceptedValue": 2827.2,
+      "totalSettledValue": 0,
+      "settlementStatus": "DANG_THUC_HIEN",
+      "items": [
+        {
+          "id": "cnt-proj-8-1",
+          "contractNo": "HĐ-XL-01/DA-NN-01",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Tổng công ty Xây dựng Nông nghiệp và PTNT (Vinaco)",
+          "contractValue": 3022.5,
+          "acceptedValue": 2055.3,
+          "settledValue": 0,
+          "settlementStatus": "DANG_NGHIEM_THU",
+          "notes": "Đang nghiệm thu thanh toán theo từng đợt khối lượng hoàn thành."
+        },
+        {
+          "id": "cnt-proj-8-2",
+          "contractNo": "HĐ-TB-02/DA-NN-01",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 1023,
+          "acceptedValue": 613.8,
+          "settledValue": 0,
+          "settlementStatus": "DANG_NGHIEM_THU",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-8-3",
+          "contractNo": "HĐ-TV-03/DA-NN-01",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 232.5,
+          "acceptedValue": 158.1,
+          "settledValue": 0,
+          "settlementStatus": "DANG_THUC_HIEN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Đang kiểm tra hồ sơ hoàn công từng đợt để chuẩn bị quyết toán tổng thể dự án."
+    }
   },
   {
     "id": "proj-9",
@@ -1229,7 +2219,46 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         "resettlementArrangement": "Khu tái định cư Xã Lạc Đạo đang bố trí giao đất cho 23 hộ."
       },
       "clearanceStatus": "CHAM_TIEN_DO",
-      "clearanceNotes": "23 hộ chưa nhận đất tái định cư nên chưa bàn giao mặt bằng thi công mố phía Bắc."
+      "clearanceNotes": "23 hộ chưa nhận đất tái định cư nên chưa bàn giao mặt bằng thi công mố phía Bắc.",
+      "landTypes": {
+        "agriculturalLand": 20.2,
+        "residentialLand": 5,
+        "publicLand": 2.8
+      },
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "28/28 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "23.8/28 ha",
+          "percent": 85,
+          "status": "VUONG_MAC",
+          "note": "Vướng mắc một số thửa đất chưa đồng thuận đơn giá đất ở."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "109/145 hộ (21 ha)",
+          "percent": 75,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đã chi trả 165 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Đã bảo vệ thi công 3/5 vị trí",
+          "percent": 60,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đang hoàn thiện hồ sơ cưỡng chế thu hồi đất theo đúng quy định pháp luật."
+        }
+      ]
     },
     "constructionStage": {
       "constructionProgress": 42,
@@ -1241,7 +2270,10 @@ export const PROJECTS_MOCK: ProjectItem[] = [
           "contractor": "Công ty CP Xây dựng Cầu 75",
           "plannedProgress": 60,
           "actualProgress": 42,
-          "status": "CHAM_TIEN_DO"
+          "status": "CHAM_TIEN_DO",
+          "allocatedCapital": 1120,
+          "disbursedCapital": 470.4,
+          "disbursementRate": 42
         }
       ],
       "constructionStatus": "CHAM_TIEN_DO"
@@ -1271,7 +2303,64 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         }
       ]
     },
-    "unresolvedIssues": "Vướng mặt bằng mố cầu phía Bắc (23 hộ dân Xã Lạc Đạo); chưa cấp phép phong tỏa đường sắt lao dầm."
+    "unresolvedIssues": "Vướng mặt bằng mố cầu phía Bắc (23 hộ dân Xã Lạc Đạo); chưa cấp phép phong tỏa đường sắt lao dầm.",
+    "capitalBreakdown": {
+      "centralBudget": 616,
+      "localBudget": 504,
+      "odaBudget": 0,
+      "socialBudget": 0
+    },
+    "settlementStage": {
+      "settlementProgress": 37,
+      "totalContractValue": 1030.4,
+      "totalAcceptedValue": 440.8,
+      "totalSettledValue": 0,
+      "settlementStatus": "DANG_THUC_HIEN",
+      "items": [
+        {
+          "id": "cnt-proj-9-1",
+          "contractNo": "HĐ-XL-01/DA-GT-06",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Công ty CP Xây dựng Cầu 75",
+          "contractValue": 728,
+          "acceptedValue": 334.9,
+          "settledValue": 0,
+          "settlementStatus": "DANG_NGHIEM_THU",
+          "notes": "Đang nghiệm thu thanh toán theo từng đợt khối lượng hoàn thành."
+        },
+        {
+          "id": "cnt-proj-9-2",
+          "contractNo": "HĐ-TB-02/DA-GT-06",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 246.4,
+          "acceptedValue": 80.1,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-9-3",
+          "contractNo": "HĐ-TV-03/DA-GT-06",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 56,
+          "acceptedValue": 25.8,
+          "settledValue": 0,
+          "settlementStatus": "DANG_THUC_HIEN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Đang kiểm tra hồ sơ hoàn công từng đợt để chuẩn bị quyết toán tổng thể dự án."
+    },
+    "evaluation": {
+      "generalAssessment": "Tiến độ thực hiện dự án bị chậm so với kế hoạch ban đầu do vướng mắc kéo dài trong công tác GPMB và hoàn thiện thủ tục. Cần sự vào cuộc quyết liệt của các cấp ngành.",
+      "strengths": "Chủ đầu tư đã chủ động huy động nguồn vốn; đã hoàn thành phê duyệt thiết kế bản vẽ thi công và các thủ tục pháp lý cơ bản.",
+      "drawbacks": "Chưa thống nhất được biểu đồ chạy tàu để cấp phép phong tỏa đường sắt lao dầm cầu; 23 hộ dân phía Bắc chưa nhận đất tái định cư.",
+      "direction": "Đề nghị UBND tỉnh làm việc với Bộ Giao thông Vận tải và Tổng công ty Đường sắt Việt Nam để thống nhất lịch phong tỏa thi công; chỉ đạo UBND Xã Lạc Đạo giao đất tái định cư trước ngày 20/11/2026.",
+      "evaluatedBy": "Tổ công tác đôn đốc, chỉ đạo dự án trọng điểm UBND tỉnh Hưng Yên",
+      "evaluationDate": "16/10/2026"
+    }
   },
   {
     "id": "proj-10",
@@ -1339,7 +2428,46 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         "resettlementArrangement": "Không có tái định cư."
       },
       "clearanceStatus": "HOAN_THANH",
-      "clearanceNotes": "Hoàn tất 100%."
+      "clearanceNotes": "Hoàn tất 100%.",
+      "landTypes": {
+        "agriculturalLand": 13,
+        "residentialLand": 3.2,
+        "publicLand": 1.8
+      },
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "18/18 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "18/18 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã niêm yết công khai lấy ý kiến nhân dân."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "190/190 hộ (18 ha)",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã chi trả 35 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Không phát sinh cưỡng chế (vận động đồng thuận)",
+          "percent": 100,
+          "status": "KHONG_AP_DUNG",
+          "note": "Ưu tiên vận động, tuyên truyền, không cần cưỡng chế."
+        }
+      ]
     },
     "constructionStage": {
       "constructionProgress": 100,
@@ -1351,7 +2479,10 @@ export const PROJECTS_MOCK: ProjectItem[] = [
           "contractor": "Công ty CP Thủy lợi Hưng Yên",
           "plannedProgress": 100,
           "actualProgress": 100,
-          "status": "HOAN_THANH"
+          "status": "HOAN_THANH",
+          "allocatedCapital": 380,
+          "disbursedCapital": 380,
+          "disbursementRate": 100
         }
       ],
       "constructionStatus": "HOAN_THANH"
@@ -1370,7 +2501,64 @@ export const PROJECTS_MOCK: ProjectItem[] = [
       "proposalsAndRecommendations": "Bảo dưỡng định kỳ các cống đóng mở.",
       "expediteHistory": []
     },
-    "unresolvedIssues": "Công trình đã hoàn thành bàn giao; vận hành tốt"
+    "unresolvedIssues": "Công trình đã hoàn thành bàn giao; vận hành tốt",
+    "capitalBreakdown": {
+      "centralBudget": 209,
+      "localBudget": 171,
+      "odaBudget": 0,
+      "socialBudget": 0
+    },
+    "settlementStage": {
+      "settlementProgress": 100,
+      "totalContractValue": 349.6,
+      "totalAcceptedValue": 349.6,
+      "totalSettledValue": 349.6,
+      "settlementStatus": "HOAN_THANH",
+      "items": [
+        {
+          "id": "cnt-proj-10-1",
+          "contractNo": "HĐ-XL-01/DA-NN-02",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Công ty CP Thủy lợi Hưng Yên",
+          "contractValue": 247,
+          "acceptedValue": 247,
+          "settledValue": 247,
+          "settlementStatus": "DA_QUYET_TOAN",
+          "notes": "Đã được Sở Tài chính thẩm tra và phê duyệt quyết toán vốn đầu tư."
+        },
+        {
+          "id": "cnt-proj-10-2",
+          "contractNo": "HĐ-TB-02/DA-NN-02",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 83.6,
+          "acceptedValue": 83.6,
+          "settledValue": 83.6,
+          "settlementStatus": "DA_QUYET_TOAN",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-10-3",
+          "contractNo": "HĐ-TV-03/DA-NN-02",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 19,
+          "acceptedValue": 19,
+          "settledValue": 19,
+          "settlementStatus": "DA_QUYET_TOAN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Công trình đã hoàn thành, nghiệm thu đưa vào khai thác sử dụng và quyết toán 100% theo quy định."
+    },
+    "evaluation": {
+      "generalAssessment": "Dự án được triển khai cơ bản bám sát kế hoạch tiến độ; công tác phối hợp giữa Chủ đầu tư và chính quyền địa phương diễn ra đồng bộ, hiệu quả.",
+      "strengths": "Mặt bằng sạch bàn giao đúng mốc thời gian cam kết; nhà thầu tập trung tối đa nhân lực, máy móc thi công 3 ca liên tục, đảm bảo an toàn lao động và chất lượng công trình.",
+      "drawbacks": "Thời tiết mưa bão cục bộ làm ảnh hưởng một phần đến công tác đào đắp nền, cần tiếp tục đẩy nhanh giải ngân vốn.",
+      "direction": "Tiếp tục duy trì nhịp độ thi công; thực hiện nghiệm thu cuốn chiếu từng hạng mục để đẩy nhanh tỷ lệ giải ngân vốn năm 2026.",
+      "evaluatedBy": "Tổ công tác đôn đốc, chỉ đạo dự án trọng điểm UBND tỉnh Hưng Yên",
+      "evaluationDate": "16/10/2026"
+    }
   },
   {
     "id": "proj-11",
@@ -1436,7 +2624,46 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         "resettlementArrangement": "Khu tái định cư Xã Liêu Xá đang thi công lu lèn mặt đường."
       },
       "clearanceStatus": "CHAM_TIEN_DO",
-      "clearanceNotes": "31 hộ dân kiến nghị xem xét lại nguồn gốc đất ao vườn liền kề."
+      "clearanceNotes": "31 hộ dân kiến nghị xem xét lại nguồn gốc đất ao vườn liền kề.",
+      "landTypes": {
+        "agriculturalLand": 34.6,
+        "residentialLand": 8.6,
+        "publicLand": 4.8
+      },
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "48/48 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "36/48 ha",
+          "percent": 75,
+          "status": "VUONG_MAC",
+          "note": "Vướng mắc một số thửa đất chưa đồng thuận đơn giá đất ở."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "182/280 hộ (31.2 ha)",
+          "percent": 65,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đã chi trả 275 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Đã bảo vệ thi công 3/5 vị trí",
+          "percent": 60,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đang hoàn thiện hồ sơ cưỡng chế thu hồi đất theo đúng quy định pháp luật."
+        }
+      ]
     },
     "constructionStage": {
       "constructionProgress": 45,
@@ -1470,7 +2697,64 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         }
       ]
     },
-    "unresolvedIssues": "Vướng 31 hộ thôn Liêu Hạ tại Xã Liêu Xá chưa nhận bồi thường đất ở; chậm hạ tầng tái định cư."
+    "unresolvedIssues": "Vướng 31 hộ thôn Liêu Hạ tại Xã Liêu Xá chưa nhận bồi thường đất ở; chậm hạ tầng tái định cư.",
+    "capitalBreakdown": {
+      "centralBudget": 924,
+      "localBudget": 756,
+      "odaBudget": 0,
+      "socialBudget": 0
+    },
+    "settlementStage": {
+      "settlementProgress": 10,
+      "totalContractValue": 1545.6,
+      "totalAcceptedValue": 759.3,
+      "totalSettledValue": 0,
+      "settlementStatus": "CHUA_THUC_HIEN",
+      "items": [
+        {
+          "id": "cnt-proj-11-1",
+          "contractNo": "HĐ-XL-01/DA-GT-07",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Tổng công ty Xây dựng số 1 (CC1)",
+          "contractValue": 1092,
+          "acceptedValue": 567.8,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đang nghiệm thu thanh toán theo từng đợt khối lượng hoàn thành."
+        },
+        {
+          "id": "cnt-proj-11-2",
+          "contractNo": "HĐ-TB-02/DA-GT-07",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 369.6,
+          "acceptedValue": 147.8,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-11-3",
+          "contractNo": "HĐ-TV-03/DA-GT-07",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 84,
+          "acceptedValue": 43.7,
+          "settledValue": 0,
+          "settlementStatus": "DANG_THUC_HIEN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Đang kiểm tra hồ sơ hoàn công từng đợt để chuẩn bị quyết toán tổng thể dự án."
+    },
+    "evaluation": {
+      "generalAssessment": "Tiến độ thực hiện dự án bị chậm so với kế hoạch ban đầu do vướng mắc kéo dài trong công tác GPMB và hoàn thiện thủ tục. Cần sự vào cuộc quyết liệt của các cấp ngành.",
+      "strengths": "Chủ đầu tư đã chủ động huy động nguồn vốn; đã hoàn thành phê duyệt thiết kế bản vẽ thi công và các thủ tục pháp lý cơ bản.",
+      "drawbacks": "31 hộ dân thôn Liêu Hạ chưa nhất trí với phương án bồi thường đất vườn liền kề đất ở; chậm tiến độ xây dựng hạ tầng khu tái định cư Xã Liêu Xá.",
+      "direction": "Đề nghị UBND Xã Liêu Xá tổ chức rà soát hồ sơ địa chính, tham mưu phương án áp dụng chính sách hỗ trợ theo Luật Đất đai 2024; hoàn thành khu tái định cư trước 30/11/2026.",
+      "evaluatedBy": "Tổ công tác đôn đốc, chỉ đạo dự án trọng điểm UBND tỉnh Hưng Yên",
+      "evaluationDate": "16/10/2026"
+    }
   },
   {
     "id": "proj-12",
@@ -1538,7 +2822,46 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         "resettlementArrangement": "Không vướng."
       },
       "clearanceStatus": "HOAN_THANH",
-      "clearanceNotes": "Hoàn tất."
+      "clearanceNotes": "Hoàn tất.",
+      "landTypes": {
+        "agriculturalLand": 18.7,
+        "residentialLand": 4.7,
+        "publicLand": 2.6
+      },
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "26/26 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "26/26 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã niêm yết công khai lấy ý kiến nhân dân."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "206/210 hộ (25.5 ha)",
+          "percent": 98,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đã chi trả 138 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Không phát sinh cưỡng chế (vận động đồng thuận)",
+          "percent": 100,
+          "status": "KHONG_AP_DUNG",
+          "note": "Ưu tiên vận động, tuyên truyền, không cần cưỡng chế."
+        }
+      ]
     },
     "constructionStage": {
       "constructionProgress": 82,
@@ -1550,7 +2873,10 @@ export const PROJECTS_MOCK: ProjectItem[] = [
           "contractor": "Công ty CP XD GT Hưng Yên",
           "plannedProgress": 80,
           "actualProgress": 82,
-          "status": "DUNG_TIEN_DO"
+          "status": "DUNG_TIEN_DO",
+          "allocatedCapital": 980,
+          "disbursedCapital": 803.6,
+          "disbursementRate": 82
         }
       ],
       "constructionStatus": "DUNG_TIEN_DO"
@@ -1569,7 +2895,64 @@ export const PROJECTS_MOCK: ProjectItem[] = [
       "proposalsAndRecommendations": "Đảm bảo thông xe trước ngày 30/9/2026.",
       "expediteHistory": []
     },
-    "unresolvedIssues": "Không có vướng mắc lớn; đúng tiến độ"
+    "unresolvedIssues": "Không có vướng mắc lớn; đúng tiến độ",
+    "capitalBreakdown": {
+      "centralBudget": 539,
+      "localBudget": 441,
+      "odaBudget": 0,
+      "socialBudget": 0
+    },
+    "settlementStage": {
+      "settlementProgress": 66,
+      "totalContractValue": 901.6,
+      "totalAcceptedValue": 729.6,
+      "totalSettledValue": 0,
+      "settlementStatus": "DANG_THUC_HIEN",
+      "items": [
+        {
+          "id": "cnt-proj-12-1",
+          "contractNo": "HĐ-XL-01/DA-GT-08",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Công ty CP XD GT Hưng Yên",
+          "contractValue": 637,
+          "acceptedValue": 522.3,
+          "settledValue": 0,
+          "settlementStatus": "DANG_NGHIEM_THU",
+          "notes": "Đang nghiệm thu thanh toán theo từng đợt khối lượng hoàn thành."
+        },
+        {
+          "id": "cnt-proj-12-2",
+          "contractNo": "HĐ-TB-02/DA-GT-08",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 215.6,
+          "acceptedValue": 167.1,
+          "settledValue": 0,
+          "settlementStatus": "DANG_NGHIEM_THU",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-12-3",
+          "contractNo": "HĐ-TV-03/DA-GT-08",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 49,
+          "acceptedValue": 40.2,
+          "settledValue": 0,
+          "settlementStatus": "DANG_THUC_HIEN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Đang kiểm tra hồ sơ hoàn công từng đợt để chuẩn bị quyết toán tổng thể dự án."
+    },
+    "evaluation": {
+      "generalAssessment": "Dự án được triển khai cơ bản bám sát kế hoạch tiến độ; công tác phối hợp giữa Chủ đầu tư và chính quyền địa phương diễn ra đồng bộ, hiệu quả.",
+      "strengths": "Mặt bằng sạch bàn giao đúng mốc thời gian cam kết; nhà thầu tập trung tối đa nhân lực, máy móc thi công 3 ca liên tục, đảm bảo an toàn lao động và chất lượng công trình.",
+      "drawbacks": "Thời tiết mưa bão cục bộ làm ảnh hưởng một phần đến công tác đào đắp nền, cần tiếp tục đẩy nhanh giải ngân vốn.",
+      "direction": "Tiếp tục duy trì nhịp độ thi công; thực hiện nghiệm thu cuốn chiếu từng hạng mục để đẩy nhanh tỷ lệ giải ngân vốn năm 2026.",
+      "evaluatedBy": "Tổ công tác đôn đốc, chỉ đạo dự án trọng điểm UBND tỉnh Hưng Yên",
+      "evaluationDate": "16/10/2026"
+    }
   },
   {
     "id": "proj-13",
@@ -1637,7 +3020,46 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         "resettlementArrangement": "Hoàn tất."
       },
       "clearanceStatus": "HOAN_THANH",
-      "clearanceNotes": "Mặt bằng sạch."
+      "clearanceNotes": "Mặt bằng sạch.",
+      "landTypes": {
+        "agriculturalLand": 10.4,
+        "residentialLand": 2.6,
+        "publicLand": 1.5
+      },
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "14.5/14.5 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "14.5/14.5 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã niêm yết công khai lấy ý kiến nhân dân."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "75/75 hộ (14.5 ha)",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã chi trả 115 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Không phát sinh cưỡng chế (vận động đồng thuận)",
+          "percent": 100,
+          "status": "KHONG_AP_DUNG",
+          "note": "Ưu tiên vận động, tuyên truyền, không cần cưỡng chế."
+        }
+      ]
     },
     "constructionStage": {
       "constructionProgress": 75,
@@ -1649,7 +3071,10 @@ export const PROJECTS_MOCK: ProjectItem[] = [
           "contractor": "Tổng công ty Xây dựng Hà Nội",
           "plannedProgress": 73,
           "actualProgress": 75,
-          "status": "DUNG_TIEN_DO"
+          "status": "DUNG_TIEN_DO",
+          "allocatedCapital": 2650,
+          "disbursedCapital": 1987.5,
+          "disbursementRate": 75
         }
       ],
       "constructionStatus": "DUNG_TIEN_DO"
@@ -1669,7 +3094,64 @@ export const PROJECTS_MOCK: ProjectItem[] = [
       "proposalsAndRecommendations": "Tập trung hoàn thiện hồ sơ nghiệm thu phòng cháy chữa cháy.",
       "expediteHistory": []
     },
-    "unresolvedIssues": "Không có vướng mắc; đảm bảo khánh thành vào tháng 10/2026"
+    "unresolvedIssues": "Không có vướng mắc; đảm bảo khánh thành vào tháng 10/2026",
+    "capitalBreakdown": {
+      "centralBudget": 1457.5,
+      "localBudget": 1192.5,
+      "odaBudget": 0,
+      "socialBudget": 0
+    },
+    "settlementStage": {
+      "settlementProgress": 60,
+      "totalContractValue": 2438,
+      "totalAcceptedValue": 1792.1,
+      "totalSettledValue": 0,
+      "settlementStatus": "DANG_THUC_HIEN",
+      "items": [
+        {
+          "id": "cnt-proj-13-1",
+          "contractNo": "HĐ-XL-01/DA-DD-03",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Tổng công ty Xây dựng Hà Nội",
+          "contractValue": 1722.5,
+          "acceptedValue": 1291.9,
+          "settledValue": 0,
+          "settlementStatus": "DANG_NGHIEM_THU",
+          "notes": "Đang nghiệm thu thanh toán theo từng đợt khối lượng hoàn thành."
+        },
+        {
+          "id": "cnt-proj-13-2",
+          "contractNo": "HĐ-TB-02/DA-DD-03",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 583,
+          "acceptedValue": 400.8,
+          "settledValue": 0,
+          "settlementStatus": "DANG_NGHIEM_THU",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-13-3",
+          "contractNo": "HĐ-TV-03/DA-DD-03",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 132.5,
+          "acceptedValue": 99.4,
+          "settledValue": 0,
+          "settlementStatus": "DANG_THUC_HIEN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Đang kiểm tra hồ sơ hoàn công từng đợt để chuẩn bị quyết toán tổng thể dự án."
+    },
+    "evaluation": {
+      "generalAssessment": "Dự án được triển khai cơ bản bám sát kế hoạch tiến độ; công tác phối hợp giữa Chủ đầu tư và chính quyền địa phương diễn ra đồng bộ, hiệu quả.",
+      "strengths": "Mặt bằng sạch bàn giao đúng mốc thời gian cam kết; nhà thầu tập trung tối đa nhân lực, máy móc thi công 3 ca liên tục, đảm bảo an toàn lao động và chất lượng công trình.",
+      "drawbacks": "Thời tiết mưa bão cục bộ làm ảnh hưởng một phần đến công tác đào đắp nền, cần tiếp tục đẩy nhanh giải ngân vốn.",
+      "direction": "Tiếp tục duy trì nhịp độ thi công; thực hiện nghiệm thu cuốn chiếu từng hạng mục để đẩy nhanh tỷ lệ giải ngân vốn năm 2026.",
+      "evaluatedBy": "Tổ công tác đôn đốc, chỉ đạo dự án trọng điểm UBND tỉnh Hưng Yên",
+      "evaluationDate": "16/10/2026"
+    }
   },
   {
     "id": "proj-14",
@@ -1790,7 +3272,46 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         "resettlementArrangement": "Khu tái định cư đang lập dự án."
       },
       "clearanceStatus": "DANG_THUC_HIEN",
-      "clearanceNotes": "Đang kiểm kê ranh giới."
+      "clearanceNotes": "Đang kiểm kê ranh giới.",
+      "landTypes": {
+        "agriculturalLand": 32.4,
+        "residentialLand": 8.1,
+        "publicLand": 4.5
+      },
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "45/45 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "45/45 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã niêm yết công khai lấy ý kiến nhân dân."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "43/240 hộ (8.1 ha)",
+          "percent": 18,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đã chi trả 60 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Không phát sinh cưỡng chế (vận động đồng thuận)",
+          "percent": 100,
+          "status": "KHONG_AP_DUNG",
+          "note": "Ưu tiên vận động, tuyên truyền, không cần cưỡng chế."
+        }
+      ]
     },
     "constructionStage": {
       "constructionProgress": 0,
@@ -1824,7 +3345,64 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         }
       ]
     },
-    "unresolvedIssues": "Chậm thẩm định báo cáo ĐTM tại Sở Nông nghiệp và Môi trường; chưa chốt phương án kết cấu giàn mái vòm."
+    "unresolvedIssues": "Chậm thẩm định báo cáo ĐTM tại Sở Nông nghiệp và Môi trường; chưa chốt phương án kết cấu giàn mái vòm.",
+    "capitalBreakdown": {
+      "centralBudget": 1017.5,
+      "localBudget": 832.5,
+      "odaBudget": 0,
+      "socialBudget": 0
+    },
+    "settlementStage": {
+      "settlementProgress": 10,
+      "totalContractValue": 1702,
+      "totalAcceptedValue": 194.3,
+      "totalSettledValue": 0,
+      "settlementStatus": "CHUA_THUC_HIEN",
+      "items": [
+        {
+          "id": "cnt-proj-14-1",
+          "contractNo": "HĐ-XL-01/DA-DD-04",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Tổng công ty Xây dựng số 1 (CC1)",
+          "contractValue": 1202.5,
+          "acceptedValue": 180.4,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đang nghiệm thu thanh toán theo từng đợt khối lượng hoàn thành."
+        },
+        {
+          "id": "cnt-proj-14-2",
+          "contractNo": "HĐ-TB-02/DA-DD-04",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 407,
+          "acceptedValue": 0,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-14-3",
+          "contractNo": "HĐ-TV-03/DA-DD-04",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 92.5,
+          "acceptedValue": 13.9,
+          "settledValue": 0,
+          "settlementStatus": "DANG_THUC_HIEN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Đang kiểm tra hồ sơ hoàn công từng đợt để chuẩn bị quyết toán tổng thể dự án."
+    },
+    "evaluation": {
+      "generalAssessment": "Dự án được triển khai cơ bản bám sát kế hoạch tiến độ; công tác phối hợp giữa Chủ đầu tư và chính quyền địa phương diễn ra đồng bộ, hiệu quả.",
+      "strengths": "Mặt bằng sạch bàn giao đúng mốc thời gian cam kết; nhà thầu tập trung tối đa nhân lực, máy móc thi công 3 ca liên tục, đảm bảo an toàn lao động và chất lượng công trình.",
+      "drawbacks": "Thời tiết mưa bão cục bộ làm ảnh hưởng một phần đến công tác đào đắp nền, cần tiếp tục đẩy nhanh giải ngân vốn.",
+      "direction": "Tiếp tục duy trì nhịp độ thi công; thực hiện nghiệm thu cuốn chiếu từng hạng mục để đẩy nhanh tỷ lệ giải ngân vốn năm 2026.",
+      "evaluatedBy": "Tổ công tác đôn đốc, chỉ đạo dự án trọng điểm UBND tỉnh Hưng Yên",
+      "evaluationDate": "16/10/2026"
+    }
   },
   {
     "id": "proj-15",
@@ -1887,7 +3465,46 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         "resettlementArrangement": "Hoàn tất."
       },
       "clearanceStatus": "HOAN_THANH",
-      "clearanceNotes": "Bàn giao cơ bản."
+      "clearanceNotes": "Bàn giao cơ bản.",
+      "landTypes": {
+        "agriculturalLand": 15.8,
+        "residentialLand": 4,
+        "publicLand": 2.2
+      },
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "22/22 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "22/22 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã niêm yết công khai lấy ý kiến nhân dân."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "124/130 hộ (20.9 ha)",
+          "percent": 95,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đã chi trả 105 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Không phát sinh cưỡng chế (vận động đồng thuận)",
+          "percent": 100,
+          "status": "KHONG_AP_DUNG",
+          "note": "Ưu tiên vận động, tuyên truyền, không cần cưỡng chế."
+        }
+      ]
     },
     "constructionStage": {
       "constructionProgress": 66,
@@ -1899,7 +3516,10 @@ export const PROJECTS_MOCK: ProjectItem[] = [
           "contractor": "Công ty CP Cầu 12",
           "plannedProgress": 65,
           "actualProgress": 66,
-          "status": "DUNG_TIEN_DO"
+          "status": "DUNG_TIEN_DO",
+          "allocatedCapital": 1250,
+          "disbursedCapital": 825,
+          "disbursementRate": 66
         }
       ],
       "constructionStatus": "DUNG_TIEN_DO"
@@ -1919,7 +3539,64 @@ export const PROJECTS_MOCK: ProjectItem[] = [
       "proposalsAndRecommendations": "Duy trì mũi thi công liên tục.",
       "expediteHistory": []
     },
-    "unresolvedIssues": "Đúng tiến độ thi công"
+    "unresolvedIssues": "Đúng tiến độ thi công",
+    "capitalBreakdown": {
+      "centralBudget": 687.5,
+      "localBudget": 562.5,
+      "odaBudget": 0,
+      "socialBudget": 0
+    },
+    "settlementStage": {
+      "settlementProgress": 53,
+      "totalContractValue": 1150,
+      "totalAcceptedValue": 735.7,
+      "totalSettledValue": 0,
+      "settlementStatus": "DANG_THUC_HIEN",
+      "items": [
+        {
+          "id": "cnt-proj-15-1",
+          "contractNo": "HĐ-XL-01/DA-GT-09",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Công ty CP Cầu 12",
+          "contractValue": 812.5,
+          "acceptedValue": 536.3,
+          "settledValue": 0,
+          "settlementStatus": "DANG_NGHIEM_THU",
+          "notes": "Đang nghiệm thu thanh toán theo từng đợt khối lượng hoàn thành."
+        },
+        {
+          "id": "cnt-proj-15-2",
+          "contractNo": "HĐ-TB-02/DA-GT-09",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 275,
+          "acceptedValue": 158.1,
+          "settledValue": 0,
+          "settlementStatus": "DANG_NGHIEM_THU",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-15-3",
+          "contractNo": "HĐ-TV-03/DA-GT-09",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 62.5,
+          "acceptedValue": 41.3,
+          "settledValue": 0,
+          "settlementStatus": "DANG_THUC_HIEN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Đang kiểm tra hồ sơ hoàn công từng đợt để chuẩn bị quyết toán tổng thể dự án."
+    },
+    "evaluation": {
+      "generalAssessment": "Dự án được triển khai cơ bản bám sát kế hoạch tiến độ; công tác phối hợp giữa Chủ đầu tư và chính quyền địa phương diễn ra đồng bộ, hiệu quả.",
+      "strengths": "Mặt bằng sạch bàn giao đúng mốc thời gian cam kết; nhà thầu tập trung tối đa nhân lực, máy móc thi công 3 ca liên tục, đảm bảo an toàn lao động và chất lượng công trình.",
+      "drawbacks": "Thời tiết mưa bão cục bộ làm ảnh hưởng một phần đến công tác đào đắp nền, cần tiếp tục đẩy nhanh giải ngân vốn.",
+      "direction": "Tiếp tục duy trì nhịp độ thi công; thực hiện nghiệm thu cuốn chiếu từng hạng mục để đẩy nhanh tỷ lệ giải ngân vốn năm 2026.",
+      "evaluatedBy": "Tổ công tác đôn đốc, chỉ đạo dự án trọng điểm UBND tỉnh Hưng Yên",
+      "evaluationDate": "16/10/2026"
+    }
   },
   {
     "id": "proj-16",
@@ -1982,7 +3659,46 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         "resettlementArrangement": "Không có tái định cư."
       },
       "clearanceStatus": "HOAN_THANH",
-      "clearanceNotes": "Hoàn tất."
+      "clearanceNotes": "Hoàn tất.",
+      "landTypes": {
+        "agriculturalLand": 10.8,
+        "residentialLand": 2.7,
+        "publicLand": 1.5
+      },
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "15/15 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "15/15 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã niêm yết công khai lấy ý kiến nhân dân."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "90/90 hộ (15 ha)",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã chi trả 38 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Không phát sinh cưỡng chế (vận động đồng thuận)",
+          "percent": 100,
+          "status": "KHONG_AP_DUNG",
+          "note": "Ưu tiên vận động, tuyên truyền, không cần cưỡng chế."
+        }
+      ]
     },
     "constructionStage": {
       "constructionProgress": 62,
@@ -1994,7 +3710,10 @@ export const PROJECTS_MOCK: ProjectItem[] = [
           "contractor": "Công ty CP Thủy lợi 1",
           "plannedProgress": 60,
           "actualProgress": 62,
-          "status": "DUNG_TIEN_DO"
+          "status": "DUNG_TIEN_DO",
+          "allocatedCapital": 420,
+          "disbursedCapital": 260.4,
+          "disbursementRate": 62
         }
       ],
       "constructionStatus": "DUNG_TIEN_DO"
@@ -2014,108 +3733,303 @@ export const PROJECTS_MOCK: ProjectItem[] = [
       "proposalsAndRecommendations": "Đảm bảo chất lượng vật liệu đá rọ hàn.",
       "expediteHistory": []
     },
-    "unresolvedIssues": "Đúng tiến độ kè đê cấp bách"
+    "unresolvedIssues": "Đúng tiến độ kè đê cấp bách",
+    "capitalBreakdown": {
+      "centralBudget": 231,
+      "localBudget": 189,
+      "odaBudget": 0,
+      "socialBudget": 0
+    },
+    "settlementStage": {
+      "settlementProgress": 50,
+      "totalContractValue": 386.4,
+      "totalAcceptedValue": 230.8,
+      "totalSettledValue": 0,
+      "settlementStatus": "DANG_THUC_HIEN",
+      "items": [
+        {
+          "id": "cnt-proj-16-1",
+          "contractNo": "HĐ-XL-01/DA-NN-03",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Công ty CP Thủy lợi 1",
+          "contractValue": 273,
+          "acceptedValue": 169.3,
+          "settledValue": 0,
+          "settlementStatus": "DANG_NGHIEM_THU",
+          "notes": "Đang nghiệm thu thanh toán theo từng đợt khối lượng hoàn thành."
+        },
+        {
+          "id": "cnt-proj-16-2",
+          "contractNo": "HĐ-TB-02/DA-NN-03",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 92.4,
+          "acceptedValue": 48.5,
+          "settledValue": 0,
+          "settlementStatus": "DANG_NGHIEM_THU",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-16-3",
+          "contractNo": "HĐ-TV-03/DA-NN-03",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 21,
+          "acceptedValue": 13,
+          "settledValue": 0,
+          "settlementStatus": "DANG_THUC_HIEN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Đang kiểm tra hồ sơ hoàn công từng đợt để chuẩn bị quyết toán tổng thể dự án."
+    },
+    "evaluation": {
+      "generalAssessment": "Dự án được triển khai cơ bản bám sát kế hoạch tiến độ; công tác phối hợp giữa Chủ đầu tư và chính quyền địa phương diễn ra đồng bộ, hiệu quả.",
+      "strengths": "Mặt bằng sạch bàn giao đúng mốc thời gian cam kết; nhà thầu tập trung tối đa nhân lực, máy móc thi công 3 ca liên tục, đảm bảo an toàn lao động và chất lượng công trình.",
+      "drawbacks": "Thời tiết mưa bão cục bộ làm ảnh hưởng một phần đến công tác đào đắp nền, cần tiếp tục đẩy nhanh giải ngân vốn.",
+      "direction": "Tiếp tục duy trì nhịp độ thi công; thực hiện nghiệm thu cuốn chiếu từng hạng mục để đẩy nhanh tỷ lệ giải ngân vốn năm 2026.",
+      "evaluatedBy": "Tổ công tác đôn đốc, chỉ đạo dự án trọng điểm UBND tỉnh Hưng Yên",
+      "evaluationDate": "16/10/2026"
+    }
   },
   {
     "id": "proj-17",
-    "code": "DA-DD-05",
-    "name": "Dự án xây dựng Trung tâm Hành chính công và Chuyển đổi số tỉnh Hưng Yên",
+    "code": "DA-AN-01",
+    "name": "Dự án đầu tư xây dựng cơ sở đào tạo Học viện Cảnh sát nhân dân (Bộ Công an)",
     "sector": "XAY_DUNG_DAN_DUNG",
     "capitalSource": "NSNN",
-    "investor": "Ban Quản lý dự án ĐTXD các công trình dân dụng và công nghiệp tỉnh",
-    "managingDept": "Sở Nội vụ",
-    "district": "Phường Phố Hiến",
-    "totalInvestment": 850,
-    "disbursedAmount": 480,
-    "progress": 58,
+    "capitalBreakdown": {
+      "centralBudget": 3200,
+      "localBudget": 300,
+      "odaBudget": 0,
+      "socialBudget": 0
+    },
+    "investor": "Cục Quản lý xây dựng và Doanh trại - Bộ Công an",
+    "managingDept": "Sở Xây dựng",
+    "district": "Xã Lạc Đạo, Xã Nghĩa Trụ",
+    "totalInvestment": 3500,
+    "disbursedAmount": 1450,
+    "progress": 42,
     "status": "DANG_TRIEN_KHAI",
     "currentStage": "THI_CONG_XAY_DUNG",
     "startDate": "2024-01-20",
-    "finishDate": "2026-11-15",
-    "landArea": 6.2,
-    "landClearanceProgress": 100,
-    "landClearanceArea": "6.2 ha / 6.2 ha",
-    "landClearanceNote": "100% mặt bằng sạch.",
-    "bottlenecks": [],
+    "finishDate": "2028-12-31",
+    "landArea": 65,
+    "landClearanceProgress": 88,
+    "landClearanceArea": "57.2 ha / 65 ha",
+    "landClearanceNote": "Đã bàn giao 88% mặt bằng sạch; còn vướng 32 hộ đất nông nghiệp và 2 trang trại chăn nuôi tại Xã Lạc Đạo.",
+    "bottlenecks": [
+      "Xác định nguồn gốc đất trang trại chăn nuôi chuyển đổi tại Xã Lạc Đạo"
+    ],
+    "unresolvedIssues": "Đang tập trung giải phóng mặt bằng phân khu thao trường bắn và trung tâm huấn luyện đặc nhiệm.",
     "milestones": [
       {
-        "name": "Khởi công",
+        "name": "Phê duyệt quy hoạch 1/500",
+        "date": "2023-09-15",
+        "status": "HOAN_THANH"
+      },
+      {
+        "name": "Bàn giao mặt bằng đợt 1",
         "date": "2024-01-20",
         "status": "HOAN_THANH"
       },
       {
-        "name": "Cất nóc tòa nhà 7 tầng",
-        "date": "2025-05-18",
+        "name": "Khởi công giảng đường trung tâm",
+        "date": "2024-08-10",
         "status": "HOAN_THANH"
+      },
+      {
+        "name": "Hoàn thành toàn bộ cơ sở đào tạo",
+        "date": "2028-12-31",
+        "status": "CHUA_DEN"
       }
     ],
     "legalDocs": [
-      "Quyết định số 480/QĐ-UBND"
+      "Quyết định số 2855/QĐ-BCA",
+      "Văn bản số 688/UBND-KT tỉnh Hưng Yên"
     ],
     "coordinates": [
-      20.668,
-      106.059
+      20.965,
+      106.012
     ],
     "procedureStage": {
       "hasApprovedPolicy": true,
-      "policyDecisionNo": "480/QĐ-UBND",
-      "policyDecisionDate": "2023-07-25",
-      "currentStep": "Thi công hoàn thiện phòng máy chủ Data Center và hạ tầng mạng LAN/WAN",
-      "procedureStatus": "HOAN_THANH"
+      "policyDecisionNo": "2855/QĐ-BCA",
+      "policyDecisionDate": "2023-05-18",
+      "currentStep": "Đang thi công cọc khoan nhồi giảng đường trung tâm và bồi thường GPMB diện tích thao trường",
+      "procedureStatus": "HOAN_THANH",
+      "procedureNotes": "Công trình an ninh quốc phòng trọng điểm quốc gia, thẩm duyệt PCCC và an toàn bảo mật cấp 1."
     },
     "landClearanceStage": {
-      "totalArea": 6.2,
-      "surveyedArea": 6.2,
+      "totalArea": 65,
+      "surveyedArea": 65,
       "surveyedPercent": 100,
-      "handedOverArea": 6.2,
-      "handedOverPercent": 100,
-      "totalPlots": 55,
-      "surveyedPlots": 55,
-      "handedOverPlots": 55,
-      "compensationPlan": {
-        "totalCompensationAmount": 45,
-        "paidAmount": 45,
-        "paidPercent": 100,
-        "totalHouseholds": 30,
-        "paidHouseholds": 30,
-        "unresolvedHouseholds": 0,
-        "resettlementArrangement": "Hoàn tất."
+      "handedOverArea": 57.2,
+      "handedOverPercent": 88,
+      "totalPlots": 680,
+      "surveyedPlots": 680,
+      "handedOverPlots": 598,
+      "landTypes": {
+        "agriculturalLand": 52,
+        "residentialLand": 5.5,
+        "publicLand": 7.5
       },
-      "clearanceStatus": "HOAN_THANH",
-      "clearanceNotes": "Mặt bằng sạch."
+      "compensationPlan": {
+        "totalCompensationAmount": 320,
+        "paidAmount": 281.6,
+        "paidPercent": 88,
+        "totalHouseholds": 240,
+        "paidHouseholds": 208,
+        "unresolvedHouseholds": 32,
+        "resettlementArrangement": "Khu tái định cư Xã Lạc Đạo đang thi công đường nội bộ; đã bố trí 18 suất đất tái định cư."
+      },
+      "clearanceStatus": "DANG_THUC_HIEN",
+      "clearanceNotes": "Vướng mắc 2 trang trại chăn nuôi kiến nghị hỗ trợ tài sản trên đất chuyển đổi theo NĐ 88/2024/NĐ-CP.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "65/65 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "65/65 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã niêm yết công khai lấy ý kiến nhân dân."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "211/240 hộ (57.2 ha)",
+          "percent": 88,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đã chi trả 281.6 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Không phát sinh cưỡng chế (vận động đồng thuận)",
+          "percent": 100,
+          "status": "KHONG_AP_DUNG",
+          "note": "Ưu tiên vận động, tuyên truyền, không cần cưỡng chế."
+        }
+      ]
     },
     "constructionStage": {
-      "constructionProgress": 58,
-      "constructionPlanNotes": "Đang thi công trần chống tĩnh điện phòng máy chủ và vách ngăn quầy tiếp nhận một cửa.",
+      "constructionProgress": 42,
+      "constructionPlanNotes": "Đang thi công móng giảng đường 7 tầng, ký túc xá học viên 1.500 chỗ và tường rào bảo vệ doanh trại.",
+      "constructionStatus": "DUNG_TIEN_DO",
       "items": [
         {
           "id": "c17-1",
-          "name": "Xây lắp tòa nhà và hạ tầng công nghệ",
-          "contractor": "Công ty CP Tập đoàn Công nghệ VNPT",
-          "plannedProgress": 55,
-          "actualProgress": 58,
-          "status": "DUNG_TIEN_DO"
+          "name": "Gói thầu BCA-01: Thi công Khối giảng đường lý thuyết và Thư viện nghiệp vụ 7 tầng",
+          "contractor": "Tổng công ty Xây dựng Lũng Lô (Bộ Quốc phòng)",
+          "plannedProgress": 50,
+          "actualProgress": 50,
+          "status": "DUNG_TIEN_DO",
+          "allocatedCapital": 1200,
+          "disbursedCapital": 600,
+          "disbursementRate": 50,
+          "note": "Đang thi công kết cấu phần thân tầng 4."
+        },
+        {
+          "id": "c17-2",
+          "name": "Gói thầu BCA-02: Thi công Khối Ký túc xá học viên, nhà ăn tập thể và trạm y tế",
+          "contractor": "Tổng công ty 789 - Binh đoàn 11",
+          "plannedProgress": 45,
+          "actualProgress": 45,
+          "status": "DUNG_TIEN_DO",
+          "allocatedCapital": 950,
+          "disbursedCapital": 427.5,
+          "disbursementRate": 45,
+          "note": "Đang đổ sàn tầng 3 khối ký túc xá."
+        },
+        {
+          "id": "c17-3",
+          "name": "Gói thầu BCA-03: Thao trường huấn luyện võ thuật, bắn súng và đường chạy nghiệp vụ",
+          "contractor": "Công ty Cổ phần Đầu tư Xây dựng An Ninh",
+          "plannedProgress": 30,
+          "actualProgress": 25,
+          "status": "DUNG_TIEN_DO",
+          "allocatedCapital": 850,
+          "disbursedCapital": 212.5,
+          "disbursementRate": 25,
+          "note": "Đang san nền phân khu thao trường sau khi nhận mặt bằng sạch."
         }
-      ],
-      "constructionStatus": "DUNG_TIEN_DO"
+      ]
     },
     "expediteInfo": {
       "isDelayedOrRisk": false,
       "riskLevel": "BINH_THUONG",
       "delayedStage": "KHONG_CHAM",
       "delayedStageLabel": "Đúng tiến độ",
-      "bottleneckLocation": "Đúng tiến độ",
-      "leadDepartment": "Ban Quản lý dự án ĐTXD các công trình dân dụng và công nghiệp tỉnh",
+      "bottleneckLocation": "Xã Lạc Đạo",
+      "leadDepartment": "Sở Xây dựng",
       "cooperatingDepartments": [
-        "Sở Nội vụ",
-        "Sở Khoa học và Công nghệ",
-        "UBND Phường Phố Hiến"
+        "Sở Nông nghiệp và Môi trường",
+        "Sở Tài chính",
+        "UBND Xã Lạc Đạo"
       ],
-      "detailedDifficulties": "Công trình thi công bám sát kế hoạch chuyển đổi số.",
-      "proposalsAndRecommendations": "Đẩy nhanh thử nghiệm phần mềm IOC và kho dữ liệu dùng chung.",
+      "detailedDifficulties": "Một số hộ dân kiến nghị bổ sung đơn giá bồi thường tài sản chuồng trại trên đất nông nghiệp.",
+      "proposalsAndRecommendations": "Đề nghị UBND Xã Lạc Đạo áp dụng linh hoạt chính sách hỗ trợ chuyển đổi nghề nghiệp và bàn giao 100% mặt bằng trong tháng 11/2026.",
       "expediteHistory": []
     },
-    "unresolvedIssues": "Đúng tiến độ chuyển đổi số"
+    "evaluation": {
+      "generalAssessment": "Dự án cơ sở đào tạo quy mô hiện đại của lực lượng Công an nhân dân trên địa bàn tỉnh Hưng Yên. Bộ Công an bố trí đủ vốn NSTW, tiến độ công trường đáp ứng yêu cầu.",
+      "strengths": "Nhà thầu quân đội tổ chức thi công kỷ luật, bảo đảm bí mật an ninh công trình và tiến độ thi công liên tục.",
+      "drawbacks": "Diện tích thao trường còn 7.8 ha chưa giải tỏa xong dứt điểm.",
+      "direction": "UBND tỉnh chỉ đạo các cơ quan phối hợp bàn giao dứt điểm mặt bằng phân khu thao trường trước ngày 30/11/2026.",
+      "evaluatedBy": "Lãnh đạo UBND tỉnh & Cục QLXD Doanh trại - Bộ Công an",
+      "evaluationDate": "14/10/2026"
+    },
+    "settlementStage": {
+      "settlementProgress": 34,
+      "totalContractValue": 3220,
+      "totalAcceptedValue": 1240.8,
+      "totalSettledValue": 0,
+      "settlementStatus": "DANG_THUC_HIEN",
+      "items": [
+        {
+          "id": "cnt-proj-17-1",
+          "contractNo": "HĐ-XL-01/DA-AN-01",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Tổng công ty Xây dựng Lũng Lô (Bộ Quốc phòng)",
+          "contractValue": 2275,
+          "acceptedValue": 955.5,
+          "settledValue": 0,
+          "settlementStatus": "DANG_NGHIEM_THU",
+          "notes": "Đang nghiệm thu thanh toán theo từng đợt khối lượng hoàn thành."
+        },
+        {
+          "id": "cnt-proj-17-2",
+          "contractNo": "HĐ-TB-02/DA-AN-01",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 770,
+          "acceptedValue": 211.8,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-17-3",
+          "contractNo": "HĐ-TV-03/DA-AN-01",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 175,
+          "acceptedValue": 73.5,
+          "settledValue": 0,
+          "settlementStatus": "DANG_THUC_HIEN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Đang kiểm tra hồ sơ hoàn công từng đợt để chuẩn bị quyết toán tổng thể dự án."
+    }
   },
   {
     "id": "proj-18",
@@ -2180,7 +4094,46 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         "resettlementArrangement": "Không có tái định cư nhà ở."
       },
       "clearanceStatus": "CHAM_TIEN_DO",
-      "clearanceNotes": "18 hộ nuôi rươi chưa đồng ý đơn giá bồi thường của tỉnh."
+      "clearanceNotes": "18 hộ nuôi rươi chưa đồng ý đơn giá bồi thường của tỉnh.",
+      "landTypes": {
+        "agriculturalLand": 13.7,
+        "residentialLand": 3.4,
+        "publicLand": 1.9
+      },
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "19/19 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "13.3/19 ha",
+          "percent": 70,
+          "status": "VUONG_MAC",
+          "note": "Vướng mắc một số thửa đất chưa đồng thuận đơn giá đất ở."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "57/95 hộ (11.4 ha)",
+          "percent": 60,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đã chi trả 68 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Đã bảo vệ thi công 3/5 vị trí",
+          "percent": 60,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đang hoàn thiện hồ sơ cưỡng chế thu hồi đất theo đúng quy định pháp luật."
+        }
+      ]
     },
     "constructionStage": {
       "constructionProgress": 38,
@@ -2213,102 +4166,299 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         }
       ]
     },
-    "unresolvedIssues": "Vướng 18 hộ nuôi rươi tại Xã Phù Cừ chưa nhận tiền đền bù; chậm bàn giao đường dẫn đầu cầu."
+    "unresolvedIssues": "Vướng 18 hộ nuôi rươi tại Xã Phù Cừ chưa nhận tiền đền bù; chậm bàn giao đường dẫn đầu cầu.",
+    "capitalBreakdown": {
+      "centralBudget": 522.5,
+      "localBudget": 427.5,
+      "odaBudget": 0,
+      "socialBudget": 0
+    },
+    "settlementStage": {
+      "settlementProgress": 10,
+      "totalContractValue": 874,
+      "totalAcceptedValue": 346,
+      "totalSettledValue": 0,
+      "settlementStatus": "CHUA_THUC_HIEN",
+      "items": [
+        {
+          "id": "cnt-proj-18-1",
+          "contractNo": "HĐ-XL-01/DA-GT-10",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Tổng công ty Xây dựng số 1 (CC1)",
+          "contractValue": 617.5,
+          "acceptedValue": 265.5,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đang nghiệm thu thanh toán theo từng đợt khối lượng hoàn thành."
+        },
+        {
+          "id": "cnt-proj-18-2",
+          "contractNo": "HĐ-TB-02/DA-GT-10",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 209,
+          "acceptedValue": 60.1,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-18-3",
+          "contractNo": "HĐ-TV-03/DA-GT-10",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 47.5,
+          "acceptedValue": 20.4,
+          "settledValue": 0,
+          "settlementStatus": "DANG_THUC_HIEN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Đang kiểm tra hồ sơ hoàn công từng đợt để chuẩn bị quyết toán tổng thể dự án."
+    },
+    "evaluation": {
+      "generalAssessment": "Tiến độ thực hiện dự án bị chậm so với kế hoạch ban đầu do vướng mắc kéo dài trong công tác GPMB và hoàn thiện thủ tục. Cần sự vào cuộc quyết liệt của các cấp ngành.",
+      "strengths": "Chủ đầu tư đã chủ động huy động nguồn vốn; đã hoàn thành phê duyệt thiết kế bản vẽ thi công và các thủ tục pháp lý cơ bản.",
+      "drawbacks": "18 hộ dân nuôi rươi và thủy sản tại Xã Phù Cừ kiến nghị đơn giá bồi thường hỗ trợ con giống thủy sản đặc sản chưa sát thực tế thị trường; biên bản kiểm kê tài sản phải đo đạc lại nhiều lần.",
+      "direction": "Đề nghị Sở Nông nghiệp và Môi trường phối hợp Sở Tài chính tham mưu UBND tỉnh ban hành đơn giá hỗ trợ đặc thù cho vùng nuôi rươi; yêu cầu UBND Xã Phù Cừ dứt điểm trong tháng 11/2026.",
+      "evaluatedBy": "Tổ công tác đôn đốc, chỉ đạo dự án trọng điểm UBND tỉnh Hưng Yên",
+      "evaluationDate": "16/10/2026"
+    }
   },
   {
     "id": "proj-19",
-    "code": "DA-DD-06",
-    "name": "Dự án xây dựng Trung tâm Bảo trợ xã hội và Nuôi dưỡng người có công tỉnh Hưng Yên",
+    "code": "DA-GD-02",
+    "name": "Dự án xây dựng Trường THPT Nghĩa Trụ đạt chuẩn quốc gia mức độ 2",
     "sector": "XAY_DUNG_DAN_DUNG",
     "capitalSource": "NSNN",
+    "capitalBreakdown": {
+      "centralBudget": 0,
+      "localBudget": 285,
+      "odaBudget": 0,
+      "socialBudget": 0
+    },
     "investor": "Ban Quản lý dự án ĐTXD các công trình dân dụng và công nghiệp tỉnh",
-    "managingDept": "Sở Nội vụ",
-    "district": "Xã Kim Động",
-    "totalInvestment": 320,
-    "disbursedAmount": 240,
-    "progress": 75,
+    "managingDept": "Sở Giáo dục và Đào tạo",
+    "district": "Xã Nghĩa Trụ",
+    "totalInvestment": 285,
+    "disbursedAmount": 195,
+    "progress": 68,
     "status": "DANG_TRIEN_KHAI",
     "currentStage": "THI_CONG_XAY_DUNG",
-    "startDate": "2024-02-20",
-    "finishDate": "2026-08-30",
-    "landArea": 5.5,
+    "startDate": "2024-02-15",
+    "finishDate": "2027-04-30",
+    "landArea": 6.8,
     "landClearanceProgress": 100,
-    "landClearanceArea": "5.5 ha / 5.5 ha",
-    "landClearanceNote": "100% mặt bằng sạch.",
+    "landClearanceArea": "6.8 ha / 6.8 ha",
+    "landClearanceNote": "Đã hoàn thành 100% GPMB từ tháng 04/2024.",
     "bottlenecks": [],
+    "unresolvedIssues": "Đang thi công phần hoàn thiện khối nhà 30 phòng học và hạ tầng sân chơi bãi tập.",
     "milestones": [
       {
-        "name": "Khởi công",
-        "date": "2024-02-20",
+        "name": "Khởi công xây dựng",
+        "date": "2024-02-15",
         "status": "HOAN_THANH"
+      },
+      {
+        "name": "Cất nóc các khối nhà học",
+        "date": "2025-06-30",
+        "status": "HOAN_THANH"
+      },
+      {
+        "name": "Thi công hoàn thiện và thiết bị",
+        "date": "2026-12-30",
+        "status": "DANG_LAM"
+      },
+      {
+        "name": "Khánh thành đưa vào sử dụng",
+        "date": "2027-04-30",
+        "status": "CHUA_DEN"
       }
     ],
     "legalDocs": [
-      "Quyết định số 118/QĐ-UBND"
+      "Quyết định số 450/QĐ-UBND tỉnh Hưng Yên"
     ],
     "coordinates": [
-      20.74,
-      106.07
+      20.938,
+      105.972
     ],
     "procedureStage": {
       "hasApprovedPolicy": true,
-      "policyDecisionNo": "118/QĐ-UBND",
-      "policyDecisionDate": "2023-06-15",
-      "currentStep": "Thi công hoàn thiện khối nhà dưỡng lão và khuôn viên cảnh quan",
-      "procedureStatus": "HOAN_THANH"
+      "policyDecisionNo": "450/QĐ-UBND",
+      "policyDecisionDate": "2023-08-20",
+      "currentStep": "Đang thi công xây lắp và lắp đặt thiết bị phòng học tiêu chuẩn",
+      "procedureStatus": "HOAN_THANH",
+      "procedureNotes": "Thủ tục phê duyệt dự án và chỉ định thầu tư vấn giám sát thực hiện đúng thẩm quyền."
     },
     "landClearanceStage": {
-      "totalArea": 5.5,
-      "surveyedArea": 5.5,
+      "totalArea": 6.8,
+      "surveyedArea": 6.8,
       "surveyedPercent": 100,
-      "handedOverArea": 5.5,
+      "handedOverArea": 6.8,
       "handedOverPercent": 100,
-      "totalPlots": 40,
-      "surveyedPlots": 40,
-      "handedOverPlots": 40,
+      "totalPlots": 85,
+      "surveyedPlots": 85,
+      "handedOverPlots": 85,
+      "landTypes": {
+        "agriculturalLand": 5.5,
+        "residentialLand": 0.8,
+        "publicLand": 0.5
+      },
       "compensationPlan": {
-        "totalCompensationAmount": 25,
-        "paidAmount": 25,
+        "totalCompensationAmount": 38,
+        "paidAmount": 38,
         "paidPercent": 100,
-        "totalHouseholds": 28,
-        "paidHouseholds": 28,
+        "totalHouseholds": 56,
+        "paidHouseholds": 56,
         "unresolvedHouseholds": 0,
-        "resettlementArrangement": "Hoàn tất."
+        "resettlementArrangement": "Toàn bộ là đất nông nghiệp và công điền, không phải bố trí tái định cư."
       },
       "clearanceStatus": "HOAN_THANH",
-      "clearanceNotes": "Hoàn tất."
+      "clearanceNotes": "Nhân dân Xã Nghĩa Trụ rất đồng thuận vì đáp ứng nhu cầu con em địa bàn phát triển nhanh.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "6.8/6.8 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "6.8/6.8 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã niêm yết công khai lấy ý kiến nhân dân."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "56/56 hộ (6.8 ha)",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã chi trả 38 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Không phát sinh cưỡng chế (vận động đồng thuận)",
+          "percent": 100,
+          "status": "KHONG_AP_DUNG",
+          "note": "Ưu tiên vận động, tuyên truyền, không cần cưỡng chế."
+        }
+      ]
     },
     "constructionStage": {
-      "constructionProgress": 75,
-      "constructionPlanNotes": "Đang thi công sân vườn, đường dạo bộ và lắp thang máy chuyên dụng.",
+      "constructionProgress": 68,
+      "constructionPlanNotes": "Đang hoàn thiện sơn bả, lắp đặt cửa sổ nhôm kính và hệ thống chiếu sáng học đường chống cận thị.",
+      "constructionStatus": "DUNG_TIEN_DO",
       "items": [
         {
           "id": "c19-1",
-          "name": "Xây dựng khối nhà điều dưỡng",
-          "contractor": "Công ty CP Đầu tư XD Minh Anh",
-          "plannedProgress": 72,
+          "name": "Gói thầu XL-01: Khối nhà lớp học 4 tầng (30 phòng học tiêu chuẩn)",
+          "contractor": "Công ty Cổ phần Xây dựng Đô thị Hưng Yên",
+          "plannedProgress": 75,
           "actualProgress": 75,
-          "status": "DUNG_TIEN_DO"
+          "status": "DUNG_TIEN_DO",
+          "allocatedCapital": 160,
+          "disbursedCapital": 120,
+          "disbursementRate": 75,
+          "note": "Đã xong phần thô, đang ốp lát nền gạch ceramic."
+        },
+        {
+          "id": "c19-2",
+          "name": "Gói thầu XL-02: Khối nhà hiệu bộ, hội trường và nhà tập thể thao đa năng",
+          "contractor": "Công ty TNHH Đầu tư Xây dựng Nghĩa Trụ",
+          "plannedProgress": 60,
+          "actualProgress": 60,
+          "status": "DUNG_TIEN_DO",
+          "allocatedCapital": 85,
+          "disbursedCapital": 51,
+          "disbursementRate": 60,
+          "note": "Đang lắp dựng khung thép mái nhà thi đấu đa năng."
+        },
+        {
+          "id": "c19-3",
+          "name": "Gói thầu TB-03: Bàn ghế học sinh, thiết bị âm thanh ánh sáng và mạng LAN",
+          "contractor": "Công ty Cổ phần Thiết bị Công nghệ Hưng Yên",
+          "plannedProgress": 50,
+          "actualProgress": 40,
+          "status": "DUNG_TIEN_DO",
+          "allocatedCapital": 40,
+          "disbursedCapital": 24,
+          "disbursementRate": 60,
+          "note": "Đang tập kết tại kho của nhà trường."
         }
-      ],
-      "constructionStatus": "DUNG_TIEN_DO"
+      ]
     },
     "expediteInfo": {
       "isDelayedOrRisk": false,
       "riskLevel": "BINH_THUONG",
       "delayedStage": "KHONG_CHAM",
       "delayedStageLabel": "Đúng tiến độ",
-      "bottleneckLocation": "Đúng tiến độ",
+      "bottleneckLocation": "Công trường thi công bình thường",
       "leadDepartment": "Ban Quản lý dự án ĐTXD các công trình dân dụng và công nghiệp tỉnh",
       "cooperatingDepartments": [
-        "Sở Nội vụ",
-        "UBND Xã Kim Động"
+        "Sở Giáo dục và Đào tạo",
+        "UBND Xã Nghĩa Trụ"
       ],
-      "detailedDifficulties": "Công trình thi công khang trang, chất lượng.",
-      "proposalsAndRecommendations": "Chuẩn bị nhân sự tiếp nhận quản lý vận hành.",
+      "detailedDifficulties": "Công tác thi công thuận lợi, giải ngân nguồn vốn ngân sách địa phương kịp thời.",
+      "proposalsAndRecommendations": "Đẩy nhanh hoàn thiện sân bóng đá cỏ nhân tạo và đường chạy điền kinh.",
       "expediteHistory": []
     },
-    "unresolvedIssues": "Đúng tiến độ"
+    "evaluation": {
+      "generalAssessment": "Dự án phục vụ trực tiếp cộng đồng dân cư khu vực Xã Nghĩa Trụ và vùng phụ cận khu đô thị mới. Tiến độ đạt 68%, giải ngân đều đặn.",
+      "strengths": "Chính quyền địa phương và nhân dân rất ủng hộ; nhà thầu thi công tuân thủ nghiêm ngặt hồ sơ thiết kế.",
+      "drawbacks": "Cần chú ý hệ thống thoát nước mưa kết nối vào cống liên xã trong mùa mưa bão.",
+      "direction": "Hoàn thành toàn bộ công trình trước ngày 30/04/2027 để kịp đón học sinh khóa đầu tiên.",
+      "evaluatedBy": "UBND Xã Nghĩa Trụ & Ban QLDA Dân dụng tỉnh",
+      "evaluationDate": "12/10/2026"
+    },
+    "settlementStage": {
+      "settlementProgress": 54,
+      "totalContractValue": 262.2,
+      "totalAcceptedValue": 173.3,
+      "totalSettledValue": 0,
+      "settlementStatus": "DANG_THUC_HIEN",
+      "items": [
+        {
+          "id": "cnt-proj-19-1",
+          "contractNo": "HĐ-XL-01/DA-GD-02",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Công ty Cổ phần Xây dựng Đô thị Hưng Yên",
+          "contractValue": 185.3,
+          "acceptedValue": 126,
+          "settledValue": 0,
+          "settlementStatus": "DANG_NGHIEM_THU",
+          "notes": "Đang nghiệm thu thanh toán theo từng đợt khối lượng hoàn thành."
+        },
+        {
+          "id": "cnt-proj-19-2",
+          "contractNo": "HĐ-TB-02/DA-GD-02",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 62.7,
+          "acceptedValue": 37.6,
+          "settledValue": 0,
+          "settlementStatus": "DANG_NGHIEM_THU",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-19-3",
+          "contractNo": "HĐ-TV-03/DA-GD-02",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 14.3,
+          "acceptedValue": 9.7,
+          "settledValue": 0,
+          "settlementStatus": "DANG_THUC_HIEN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Đang kiểm tra hồ sơ hoàn công từng đợt để chuẩn bị quyết toán tổng thể dự án."
+    }
   },
   {
     "id": "proj-20",
@@ -2371,7 +4521,46 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         "resettlementArrangement": "Hoàn tất."
       },
       "clearanceStatus": "HOAN_THANH",
-      "clearanceNotes": "Hoàn tất."
+      "clearanceNotes": "Hoàn tất.",
+      "landTypes": {
+        "agriculturalLand": 11.5,
+        "residentialLand": 2.9,
+        "publicLand": 1.6
+      },
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "16/16 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "16/16 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã niêm yết công khai lấy ý kiến nhân dân."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "110/110 hộ (16 ha)",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã chi trả 85 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Không phát sinh cưỡng chế (vận động đồng thuận)",
+          "percent": 100,
+          "status": "KHONG_AP_DUNG",
+          "note": "Ưu tiên vận động, tuyên truyền, không cần cưỡng chế."
+        }
+      ]
     },
     "constructionStage": {
       "constructionProgress": 100,
@@ -2383,7 +4572,10 @@ export const PROJECTS_MOCK: ProjectItem[] = [
           "contractor": "Công ty XD Hồng Hà",
           "plannedProgress": 100,
           "actualProgress": 100,
-          "status": "HOAN_THANH"
+          "status": "HOAN_THANH",
+          "allocatedCapital": 560,
+          "disbursedCapital": 560,
+          "disbursementRate": 100
         }
       ],
       "constructionStatus": "HOAN_THANH"
@@ -2403,7 +4595,64 @@ export const PROJECTS_MOCK: ProjectItem[] = [
       "proposalsAndRecommendations": "Lắp đặt bổ sung biển báo giảm tốc tại các lối ra dân sinh.",
       "expediteHistory": []
     },
-    "unresolvedIssues": "Đã hoàn thành bàn giao đưa vào vận hành"
+    "unresolvedIssues": "Đã hoàn thành bàn giao đưa vào vận hành",
+    "capitalBreakdown": {
+      "centralBudget": 308,
+      "localBudget": 252,
+      "odaBudget": 0,
+      "socialBudget": 0
+    },
+    "settlementStage": {
+      "settlementProgress": 100,
+      "totalContractValue": 515.2,
+      "totalAcceptedValue": 515.2,
+      "totalSettledValue": 515.2,
+      "settlementStatus": "HOAN_THANH",
+      "items": [
+        {
+          "id": "cnt-proj-20-1",
+          "contractNo": "HĐ-XL-01/DA-GT-11",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Công ty XD Hồng Hà",
+          "contractValue": 364,
+          "acceptedValue": 364,
+          "settledValue": 364,
+          "settlementStatus": "DA_QUYET_TOAN",
+          "notes": "Đã được Sở Tài chính thẩm tra và phê duyệt quyết toán vốn đầu tư."
+        },
+        {
+          "id": "cnt-proj-20-2",
+          "contractNo": "HĐ-TB-02/DA-GT-11",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 123.2,
+          "acceptedValue": 123.2,
+          "settledValue": 123.2,
+          "settlementStatus": "DA_QUYET_TOAN",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-20-3",
+          "contractNo": "HĐ-TV-03/DA-GT-11",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 28,
+          "acceptedValue": 28,
+          "settledValue": 28,
+          "settlementStatus": "DA_QUYET_TOAN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Công trình đã hoàn thành, nghiệm thu đưa vào khai thác sử dụng và quyết toán 100% theo quy định."
+    },
+    "evaluation": {
+      "generalAssessment": "Dự án được triển khai cơ bản bám sát kế hoạch tiến độ; công tác phối hợp giữa Chủ đầu tư và chính quyền địa phương diễn ra đồng bộ, hiệu quả.",
+      "strengths": "Mặt bằng sạch bàn giao đúng mốc thời gian cam kết; nhà thầu tập trung tối đa nhân lực, máy móc thi công 3 ca liên tục, đảm bảo an toàn lao động và chất lượng công trình.",
+      "drawbacks": "Thời tiết mưa bão cục bộ làm ảnh hưởng một phần đến công tác đào đắp nền, cần tiếp tục đẩy nhanh giải ngân vốn.",
+      "direction": "Tiếp tục duy trì nhịp độ thi công; thực hiện nghiệm thu cuốn chiếu từng hạng mục để đẩy nhanh tỷ lệ giải ngân vốn năm 2026.",
+      "evaluatedBy": "Tổ công tác đôn đốc, chỉ đạo dự án trọng điểm UBND tỉnh Hưng Yên",
+      "evaluationDate": "16/10/2026"
+    }
   },
   {
     "id": "proj-21",
@@ -2786,7 +5035,46 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         "resettlementArrangement": "Bố trí tại Khu dân cư đô thị mới Phường Phố Hiến."
       },
       "clearanceStatus": "CHAM_TIEN_DO",
-      "clearanceNotes": "175 hộ dân chưa nhận tiền do kiến nghị về giá bồi thường đất nông nghiệp và đất ở ven sông."
+      "clearanceNotes": "175 hộ dân chưa nhận tiền do kiến nghị về giá bồi thường đất nông nghiệp và đất ở ven sông.",
+      "landTypes": {
+        "agriculturalLand": 38,
+        "residentialLand": 9.5,
+        "publicLand": 5.3
+      },
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "52.8/52.8 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "37/52.8 ha",
+          "percent": 70,
+          "status": "VUONG_MAC",
+          "note": "Vướng mắc một số thửa đất chưa đồng thuận đơn giá đất ở."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "151/360 hộ (22.2 ha)",
+          "percent": 42,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đã chi trả 290 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Đã bảo vệ thi công 3/5 vị trí",
+          "percent": 60,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đang hoàn thiện hồ sơ cưỡng chế thu hồi đất theo đúng quy định pháp luật."
+        }
+      ]
     },
     "constructionStage": {
       "constructionProgress": 10,
@@ -2822,7 +5110,64 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         }
       ]
     },
-    "unresolvedIssues": "Chậm mốc hoàn thành hồ sơ thủ tục thu hồi đất, bồi thường tái định cư ngày 05/10/2026; 175 hộ chưa nhận tiền."
+    "unresolvedIssues": "Chậm mốc hoàn thành hồ sơ thủ tục thu hồi đất, bồi thường tái định cư ngày 05/10/2026; 175 hộ chưa nhận tiền.",
+    "capitalBreakdown": {
+      "centralBudget": 0,
+      "localBudget": 184.4,
+      "odaBudget": 0,
+      "socialBudget": 3502.6
+    },
+    "settlementStage": {
+      "settlementProgress": 10,
+      "totalContractValue": 3392,
+      "totalAcceptedValue": 1055.4,
+      "totalSettledValue": 0,
+      "settlementStatus": "CHUA_THUC_HIEN",
+      "items": [
+        {
+          "id": "cnt-proj-21-1",
+          "contractNo": "HĐ-XL-01/18.02.13.UB.01",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Tổng công ty Xây dựng số 1 (CC1)",
+          "contractValue": 2396.6,
+          "acceptedValue": 838.8,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đang nghiệm thu thanh toán theo từng đợt khối lượng hoàn thành."
+        },
+        {
+          "id": "cnt-proj-21-2",
+          "contractNo": "HĐ-TB-02/18.02.13.UB.01",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 811.1,
+          "acceptedValue": 152.1,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-21-3",
+          "contractNo": "HĐ-TV-03/18.02.13.UB.01",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 184.4,
+          "acceptedValue": 64.5,
+          "settledValue": 0,
+          "settlementStatus": "DANG_THUC_HIEN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Đang kiểm tra hồ sơ hoàn công từng đợt để chuẩn bị quyết toán tổng thể dự án."
+    },
+    "evaluation": {
+      "generalAssessment": "Tiến độ thực hiện dự án bị chậm so với kế hoạch ban đầu do vướng mắc kéo dài trong công tác GPMB và hoàn thiện thủ tục. Cần sự vào cuộc quyết liệt của các cấp ngành.",
+      "strengths": "Chủ đầu tư đã chủ động huy động nguồn vốn; đã hoàn thành phê duyệt thiết kế bản vẽ thi công và các thủ tục pháp lý cơ bản.",
+      "drawbacks": "Công việc hoàn thành hồ sơ, thủ tục thu hồi đất, bồi thường, hỗ trợ tái định cư/GPMB bị quá hạn từ ngày 05/10/2026; 175 hộ dân tại Phường Phố Hiến và Xã Cẩm Xuyên chưa thống nhất đơn giá; tiến độ thẩm định báo cáo NCKT hạng mục công trình trên đất tại Sở Xây dựng bị kéo dài.",
+      "direction": "Yêu cầu Sở Xây dựng, Sở Tài chính, Sở Nông nghiệp và Môi trường phối hợp Công ty Cổ phần tập đoàn T&T và UBND Phường Phố Hiến hoàn tất phương án bồi thường hỗ trợ; báo cáo UBND tỉnh trước ngày 15/11/2026.",
+      "evaluatedBy": "Tổ công tác đôn đốc, chỉ đạo dự án trọng điểm UBND tỉnh Hưng Yên",
+      "evaluationDate": "16/10/2026"
+    }
   },
   {
     "id": "proj-22",
@@ -2990,7 +5335,46 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         "resettlementArrangement": "Không có tái định cư."
       },
       "clearanceStatus": "DANG_THUC_HIEN",
-      "clearanceNotes": "Đang chi trả đợt 2 cho các hộ."
+      "clearanceNotes": "Đang chi trả đợt 2 cho các hộ.",
+      "landTypes": {
+        "agriculturalLand": 46.8,
+        "residentialLand": 11.7,
+        "publicLand": 6.5
+      },
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "65/65 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "65/65 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã niêm yết công khai lấy ý kiến nhân dân."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "158/210 hộ (48.7 ha)",
+          "percent": 75,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đã chi trả 135 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Không phát sinh cưỡng chế (vận động đồng thuận)",
+          "percent": 100,
+          "status": "KHONG_AP_DUNG",
+          "note": "Ưu tiên vận động, tuyên truyền, không cần cưỡng chế."
+        }
+      ]
     },
     "constructionStage": {
       "constructionProgress": 35,
@@ -3014,7 +5398,64 @@ export const PROJECTS_MOCK: ProjectItem[] = [
       "proposalsAndRecommendations": "Hỗ trợ doanh nghiệp hoàn thiện đấu nối điện lưới 35kV phục vụ sản xuất.",
       "expediteHistory": []
     },
-    "unresolvedIssues": "Thủ tục đầu tư 3/5 đã hoàn thành đúng hạn; tiến độ đảm bảo"
+    "unresolvedIssues": "Thủ tục đầu tư 3/5 đã hoàn thành đúng hạn; tiến độ đảm bảo",
+    "capitalBreakdown": {
+      "centralBudget": 0,
+      "localBudget": 62.5,
+      "odaBudget": 0,
+      "socialBudget": 1187.5
+    },
+    "settlementStage": {
+      "settlementProgress": 10,
+      "totalContractValue": 1150,
+      "totalAcceptedValue": 601.6,
+      "totalSettledValue": 0,
+      "settlementStatus": "CHUA_THUC_HIEN",
+      "items": [
+        {
+          "id": "cnt-proj-22-1",
+          "contractNo": "HĐ-XL-01/DA-DN-02",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Tổng công ty Xây dựng số 1 (CC1)",
+          "contractValue": 812.5,
+          "acceptedValue": 446.9,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đang nghiệm thu thanh toán theo từng đợt khối lượng hoàn thành."
+        },
+        {
+          "id": "cnt-proj-22-2",
+          "contractNo": "HĐ-TB-02/DA-DN-02",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 275,
+          "acceptedValue": 120.3,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-22-3",
+          "contractNo": "HĐ-TV-03/DA-DN-02",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 62.5,
+          "acceptedValue": 34.4,
+          "settledValue": 0,
+          "settlementStatus": "DANG_THUC_HIEN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Đang kiểm tra hồ sơ hoàn công từng đợt để chuẩn bị quyết toán tổng thể dự án."
+    },
+    "evaluation": {
+      "generalAssessment": "Dự án được triển khai cơ bản bám sát kế hoạch tiến độ; công tác phối hợp giữa Chủ đầu tư và chính quyền địa phương diễn ra đồng bộ, hiệu quả.",
+      "strengths": "Mặt bằng sạch bàn giao đúng mốc thời gian cam kết; nhà thầu tập trung tối đa nhân lực, máy móc thi công 3 ca liên tục, đảm bảo an toàn lao động và chất lượng công trình.",
+      "drawbacks": "Thời tiết mưa bão cục bộ làm ảnh hưởng một phần đến công tác đào đắp nền, cần tiếp tục đẩy nhanh giải ngân vốn.",
+      "direction": "Tiếp tục duy trì nhịp độ thi công; thực hiện nghiệm thu cuốn chiếu từng hạng mục để đẩy nhanh tỷ lệ giải ngân vốn năm 2026.",
+      "evaluatedBy": "Tổ công tác đôn đốc, chỉ đạo dự án trọng điểm UBND tỉnh Hưng Yên",
+      "evaluationDate": "16/10/2026"
+    }
   },
   {
     "id": "proj-23",
@@ -3080,7 +5521,46 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         "resettlementArrangement": "Khu tái định cư Xã Ân Thi đã giao đất cho 12 hộ phải di dời."
       },
       "clearanceStatus": "CHAM_TIEN_DO",
-      "clearanceNotes": "65 hộ tại Xã Ân Thi chưa đồng thuận giá đền bù cây trồng và đất lúa."
+      "clearanceNotes": "65 hộ tại Xã Ân Thi chưa đồng thuận giá đền bù cây trồng và đất lúa.",
+      "landTypes": {
+        "agriculturalLand": 103,
+        "residentialLand": 25.7,
+        "publicLand": 14.3
+      },
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "143/143 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "111.5/143 ha",
+          "percent": 78,
+          "status": "VUONG_MAC",
+          "note": "Vướng mắc một số thửa đất chưa đồng thuận đơn giá đất ở."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "422/620 hộ (97.2 ha)",
+          "percent": 68,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đã chi trả 580 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Đã bảo vệ thi công 3/5 vị trí",
+          "percent": 60,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đang hoàn thiện hồ sơ cưỡng chế thu hồi đất theo đúng quy định pháp luật."
+        }
+      ]
     },
     "constructionStage": {
       "constructionProgress": 38,
@@ -3113,7 +5593,64 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         }
       ]
     },
-    "unresolvedIssues": "Vướng 65 hộ dân Xã Ân Thi khiếu nại giá bồi thường đất lúa; chậm bàn giao 45.8ha giai đoạn 2."
+    "unresolvedIssues": "Vướng 65 hộ dân Xã Ân Thi khiếu nại giá bồi thường đất lúa; chậm bàn giao 45.8ha giai đoạn 2.",
+    "capitalBreakdown": {
+      "centralBudget": 0,
+      "localBudget": 209,
+      "odaBudget": 0,
+      "socialBudget": 3971
+    },
+    "settlementStage": {
+      "settlementProgress": 10,
+      "totalContractValue": 3845.6,
+      "totalAcceptedValue": 1481.8,
+      "totalSettledValue": 0,
+      "settlementStatus": "CHUA_THUC_HIEN",
+      "items": [
+        {
+          "id": "cnt-proj-23-1",
+          "contractNo": "HĐ-XL-01/DA-DN-03",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Tổng công ty Xây dựng số 1 (CC1)",
+          "contractValue": 2717,
+          "acceptedValue": 1141.1,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đang nghiệm thu thanh toán theo từng đợt khối lượng hoàn thành."
+        },
+        {
+          "id": "cnt-proj-23-2",
+          "contractNo": "HĐ-TB-02/DA-DN-03",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 919.6,
+          "acceptedValue": 252.9,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-23-3",
+          "contractNo": "HĐ-TV-03/DA-DN-03",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 209,
+          "acceptedValue": 87.8,
+          "settledValue": 0,
+          "settlementStatus": "DANG_THUC_HIEN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Đang kiểm tra hồ sơ hoàn công từng đợt để chuẩn bị quyết toán tổng thể dự án."
+    },
+    "evaluation": {
+      "generalAssessment": "Tiến độ thực hiện dự án bị chậm so với kế hoạch ban đầu do vướng mắc kéo dài trong công tác GPMB và hoàn thiện thủ tục. Cần sự vào cuộc quyết liệt của các cấp ngành.",
+      "strengths": "Chủ đầu tư đã chủ động huy động nguồn vốn; đã hoàn thành phê duyệt thiết kế bản vẽ thi công và các thủ tục pháp lý cơ bản.",
+      "drawbacks": "65 hộ dân có diện tích đất nông nghiệp bị thu hồi đòi mức giá bồi thường cao hơn khung quy định của tỉnh; thủ tục chuyển đổi mục đích sử dụng đất trồng lúa gửi Bộ NN&PTNT đang chờ ý kiến thẩm định.",
+      "direction": "Đề nghị UBND Xã Ân Thi củng cố hồ sơ pháp lý, tổ chức đối thoại công khai lần 2; Sở Nông nghiệp và Môi trường trực tiếp làm việc với Cục Trồng trọt tháo gỡ chỉ tiêu đất lúa.",
+      "evaluatedBy": "Tổ công tác đôn đốc, chỉ đạo dự án trọng điểm UBND tỉnh Hưng Yên",
+      "evaluationDate": "16/10/2026"
+    }
   },
   {
     "id": "proj-24",
@@ -3176,7 +5713,46 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         "resettlementArrangement": "Hoàn tất."
       },
       "clearanceStatus": "HOAN_THANH",
-      "clearanceNotes": "Hoàn tất."
+      "clearanceNotes": "Hoàn tất.",
+      "landTypes": {
+        "agriculturalLand": 158.4,
+        "residentialLand": 39.6,
+        "publicLand": 22
+      },
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "220/220 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "220/220 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã niêm yết công khai lấy ý kiến nhân dân."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "1650/1650 hộ (220 ha)",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã chi trả 2400 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Không phát sinh cưỡng chế (vận động đồng thuận)",
+          "percent": 100,
+          "status": "KHONG_AP_DUNG",
+          "note": "Ưu tiên vận động, tuyên truyền, không cần cưỡng chế."
+        }
+      ]
     },
     "constructionStage": {
       "constructionProgress": 85,
@@ -3188,7 +5764,10 @@ export const PROJECTS_MOCK: ProjectItem[] = [
           "contractor": "Coteccons",
           "plannedProgress": 85,
           "actualProgress": 85,
-          "status": "DUNG_TIEN_DO"
+          "status": "DUNG_TIEN_DO",
+          "allocatedCapital": 12500,
+          "disbursedCapital": 10625,
+          "disbursementRate": 85
         }
       ],
       "constructionStatus": "DUNG_TIEN_DO"
@@ -3208,7 +5787,64 @@ export const PROJECTS_MOCK: ProjectItem[] = [
       "proposalsAndRecommendations": "Đảm bảo đồng bộ hạ tầng kết nối với đường Vành đai 4.",
       "expediteHistory": []
     },
-    "unresolvedIssues": "Tiến độ thi công rất tốt; đạt 85%"
+    "unresolvedIssues": "Tiến độ thi công rất tốt; đạt 85%",
+    "capitalBreakdown": {
+      "centralBudget": 0,
+      "localBudget": 625,
+      "odaBudget": 0,
+      "socialBudget": 11875
+    },
+    "settlementStage": {
+      "settlementProgress": 68,
+      "totalContractValue": 11500,
+      "totalAcceptedValue": 9672,
+      "totalSettledValue": 0,
+      "settlementStatus": "DANG_THUC_HIEN",
+      "items": [
+        {
+          "id": "cnt-proj-24-1",
+          "contractNo": "HĐ-XL-01/DA-DN-04",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Coteccons",
+          "contractValue": 8125,
+          "acceptedValue": 6906.3,
+          "settledValue": 0,
+          "settlementStatus": "DANG_NGHIEM_THU",
+          "notes": "Đang nghiệm thu thanh toán theo từng đợt khối lượng hoàn thành."
+        },
+        {
+          "id": "cnt-proj-24-2",
+          "contractNo": "HĐ-TB-02/DA-DN-04",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 2750,
+          "acceptedValue": 2234.4,
+          "settledValue": 0,
+          "settlementStatus": "DANG_NGHIEM_THU",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-24-3",
+          "contractNo": "HĐ-TV-03/DA-DN-04",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 625,
+          "acceptedValue": 531.3,
+          "settledValue": 0,
+          "settlementStatus": "DANG_THUC_HIEN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Đang kiểm tra hồ sơ hoàn công từng đợt để chuẩn bị quyết toán tổng thể dự án."
+    },
+    "evaluation": {
+      "generalAssessment": "Dự án được triển khai cơ bản bám sát kế hoạch tiến độ; công tác phối hợp giữa Chủ đầu tư và chính quyền địa phương diễn ra đồng bộ, hiệu quả.",
+      "strengths": "Mặt bằng sạch bàn giao đúng mốc thời gian cam kết; nhà thầu tập trung tối đa nhân lực, máy móc thi công 3 ca liên tục, đảm bảo an toàn lao động và chất lượng công trình.",
+      "drawbacks": "Thời tiết mưa bão cục bộ làm ảnh hưởng một phần đến công tác đào đắp nền, cần tiếp tục đẩy nhanh giải ngân vốn.",
+      "direction": "Tiếp tục duy trì nhịp độ thi công; thực hiện nghiệm thu cuốn chiếu từng hạng mục để đẩy nhanh tỷ lệ giải ngân vốn năm 2026.",
+      "evaluatedBy": "Tổ công tác đôn đốc, chỉ đạo dự án trọng điểm UBND tỉnh Hưng Yên",
+      "evaluationDate": "16/10/2026"
+    }
   },
   {
     "id": "proj-25",
@@ -3274,7 +5910,46 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         "resettlementArrangement": "Đất sạch KCN."
       },
       "clearanceStatus": "HOAN_THANH",
-      "clearanceNotes": "Hoàn tất."
+      "clearanceNotes": "Hoàn tất.",
+      "landTypes": {
+        "agriculturalLand": 23,
+        "residentialLand": 5.8,
+        "publicLand": 3.2
+      },
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "32/32 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "29.4/32 ha",
+          "percent": 92,
+          "status": "VUONG_MAC",
+          "note": "Vướng mắc một số thửa đất chưa đồng thuận đơn giá đất ở."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "350/350 hộ (32 ha)",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã chi trả 280 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Không phát sinh cưỡng chế (vận động đồng thuận)",
+          "percent": 100,
+          "status": "KHONG_AP_DUNG",
+          "note": "Ưu tiên vận động, tuyên truyền, không cần cưỡng chế."
+        }
+      ]
     },
     "constructionStage": {
       "constructionProgress": 48,
@@ -3286,7 +5961,10 @@ export const PROJECTS_MOCK: ProjectItem[] = [
           "contractor": "Công ty TNHH Xây dựng Delta",
           "plannedProgress": 65,
           "actualProgress": 48,
-          "status": "CHAM_TIEN_DO"
+          "status": "CHAM_TIEN_DO",
+          "allocatedCapital": 5800,
+          "disbursedCapital": 2784,
+          "disbursementRate": 48
         }
       ],
       "constructionStatus": "CHAM_TIEN_DO"
@@ -3316,7 +5994,64 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         }
       ]
     },
-    "unresolvedIssues": "Chậm thi công khung kết cấu thép nhà xưởng; đang chờ thẩm duyệt PCCC hệ thống phòng sạch."
+    "unresolvedIssues": "Chậm thi công khung kết cấu thép nhà xưởng; đang chờ thẩm duyệt PCCC hệ thống phòng sạch.",
+    "capitalBreakdown": {
+      "centralBudget": 0,
+      "localBudget": 290,
+      "odaBudget": 0,
+      "socialBudget": 5510
+    },
+    "settlementStage": {
+      "settlementProgress": 38,
+      "totalContractValue": 5336,
+      "totalAcceptedValue": 2395.4,
+      "totalSettledValue": 0,
+      "settlementStatus": "DANG_THUC_HIEN",
+      "items": [
+        {
+          "id": "cnt-proj-25-1",
+          "contractNo": "HĐ-XL-01/DA-DN-05",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Công ty TNHH Xây dựng Delta",
+          "contractValue": 3770,
+          "acceptedValue": 1809.6,
+          "settledValue": 0,
+          "settlementStatus": "DANG_NGHIEM_THU",
+          "notes": "Đang nghiệm thu thanh toán theo từng đợt khối lượng hoàn thành."
+        },
+        {
+          "id": "cnt-proj-25-2",
+          "contractNo": "HĐ-TB-02/DA-DN-05",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 1276,
+          "acceptedValue": 446.6,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-25-3",
+          "contractNo": "HĐ-TV-03/DA-DN-05",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 290,
+          "acceptedValue": 139.2,
+          "settledValue": 0,
+          "settlementStatus": "DANG_THUC_HIEN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Đang kiểm tra hồ sơ hoàn công từng đợt để chuẩn bị quyết toán tổng thể dự án."
+    },
+    "evaluation": {
+      "generalAssessment": "Tiến độ thực hiện dự án bị chậm so với kế hoạch ban đầu do vướng mắc kéo dài trong công tác GPMB và hoàn thiện thủ tục. Cần sự vào cuộc quyết liệt của các cấp ngành.",
+      "strengths": "Chủ đầu tư đã chủ động huy động nguồn vốn; đã hoàn thành phê duyệt thiết kế bản vẽ thi công và các thủ tục pháp lý cơ bản.",
+      "drawbacks": "Nhà thầu thi công lắp dựng khung kết cấu thép bị chậm 45 ngày; hồ sơ thẩm duyệt điều chỉnh thiết kế hệ thống chữa cháy tự động bằng khí FM-200 đang chờ Cục Cảnh sát PCCC & CNCH phản hồi.",
+      "direction": "Đề nghị Ban Quản lý các KCN tỉnh hỗ trợ doanh nghiệp làm việc với cơ quan PCCC đẩy nhanh thẩm duyệt; yêu cầu tổng thầu tăng ca lắp dựng khung nhà xưởng.",
+      "evaluatedBy": "Tổ công tác đôn đốc, chỉ đạo dự án trọng điểm UBND tỉnh Hưng Yên",
+      "evaluationDate": "16/10/2026"
+    }
   },
   {
     "id": "proj-26",
@@ -3379,7 +6114,46 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         "resettlementArrangement": "Khu tái định cư đang chuẩn bị."
       },
       "clearanceStatus": "DANG_THUC_HIEN",
-      "clearanceNotes": "Đang bồi thường đất nông nghiệp."
+      "clearanceNotes": "Đang bồi thường đất nông nghiệp.",
+      "landTypes": {
+        "agriculturalLand": 39.6,
+        "residentialLand": 9.9,
+        "publicLand": 5.5
+      },
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "55/55 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "55/55 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã niêm yết công khai lấy ý kiến nhân dân."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "98/280 hộ (19.2 ha)",
+          "percent": 35,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đã chi trả 125 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Không phát sinh cưỡng chế (vận động đồng thuận)",
+          "percent": 100,
+          "status": "KHONG_AP_DUNG",
+          "note": "Ưu tiên vận động, tuyên truyền, không cần cưỡng chế."
+        }
+      ]
     },
     "constructionStage": {
       "constructionProgress": 0,
@@ -3402,7 +6176,64 @@ export const PROJECTS_MOCK: ProjectItem[] = [
       "proposalsAndRecommendations": "Đẩy nhanh thỏa thuận mở bến cảng nội địa với Cục Đường thủy.",
       "expediteHistory": []
     },
-    "unresolvedIssues": "Thủ tục quy hoạch và thỏa thuận mở bến thủy đang triển khai thuận lợi"
+    "unresolvedIssues": "Thủ tục quy hoạch và thỏa thuận mở bến thủy đang triển khai thuận lợi",
+    "capitalBreakdown": {
+      "centralBudget": 0,
+      "localBudget": 122.5,
+      "odaBudget": 0,
+      "socialBudget": 2327.5
+    },
+    "settlementStage": {
+      "settlementProgress": 10,
+      "totalContractValue": 2254,
+      "totalAcceptedValue": 534.1,
+      "totalSettledValue": 0,
+      "settlementStatus": "CHUA_THUC_HIEN",
+      "items": [
+        {
+          "id": "cnt-proj-26-1",
+          "contractNo": "HĐ-XL-01/DA-DN-06",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Tổng công ty Xây dựng số 1 (CC1)",
+          "contractValue": 1592.5,
+          "acceptedValue": 445.9,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đang nghiệm thu thanh toán theo từng đợt khối lượng hoàn thành."
+        },
+        {
+          "id": "cnt-proj-26-2",
+          "contractNo": "HĐ-TB-02/DA-DN-06",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 539,
+          "acceptedValue": 53.9,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-26-3",
+          "contractNo": "HĐ-TV-03/DA-DN-06",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 122.5,
+          "acceptedValue": 34.3,
+          "settledValue": 0,
+          "settlementStatus": "DANG_THUC_HIEN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Đang kiểm tra hồ sơ hoàn công từng đợt để chuẩn bị quyết toán tổng thể dự án."
+    },
+    "evaluation": {
+      "generalAssessment": "Dự án được triển khai cơ bản bám sát kế hoạch tiến độ; công tác phối hợp giữa Chủ đầu tư và chính quyền địa phương diễn ra đồng bộ, hiệu quả.",
+      "strengths": "Mặt bằng sạch bàn giao đúng mốc thời gian cam kết; nhà thầu tập trung tối đa nhân lực, máy móc thi công 3 ca liên tục, đảm bảo an toàn lao động và chất lượng công trình.",
+      "drawbacks": "Thời tiết mưa bão cục bộ làm ảnh hưởng một phần đến công tác đào đắp nền, cần tiếp tục đẩy nhanh giải ngân vốn.",
+      "direction": "Tiếp tục duy trì nhịp độ thi công; thực hiện nghiệm thu cuốn chiếu từng hạng mục để đẩy nhanh tỷ lệ giải ngân vốn năm 2026.",
+      "evaluatedBy": "Tổ công tác đôn đốc, chỉ đạo dự án trọng điểm UBND tỉnh Hưng Yên",
+      "evaluationDate": "16/10/2026"
+    }
   },
   {
     "id": "proj-27",
@@ -3465,7 +6296,46 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         "resettlementArrangement": "Đất KCN."
       },
       "clearanceStatus": "HOAN_THANH",
-      "clearanceNotes": "Hoàn tất."
+      "clearanceNotes": "Hoàn tất.",
+      "landTypes": {
+        "agriculturalLand": 18,
+        "residentialLand": 4.5,
+        "publicLand": 2.5
+      },
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "25/25 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "25/25 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã niêm yết công khai lấy ý kiến nhân dân."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "350/350 hộ (25 ha)",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã chi trả 220 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Không phát sinh cưỡng chế (vận động đồng thuận)",
+          "percent": 100,
+          "status": "KHONG_AP_DUNG",
+          "note": "Ưu tiên vận động, tuyên truyền, không cần cưỡng chế."
+        }
+      ]
     },
     "constructionStage": {
       "constructionProgress": 100,
@@ -3477,7 +6347,10 @@ export const PROJECTS_MOCK: ProjectItem[] = [
           "contractor": "Tổng thầu CTCI",
           "plannedProgress": 100,
           "actualProgress": 100,
-          "status": "HOAN_THANH"
+          "status": "HOAN_THANH",
+          "allocatedCapital": 6500,
+          "disbursedCapital": 6500,
+          "disbursementRate": 100
         }
       ],
       "constructionStatus": "HOAN_THANH"
@@ -3497,106 +6370,303 @@ export const PROJECTS_MOCK: ProjectItem[] = [
       "proposalsAndRecommendations": "Tạo điều kiện thủ tục thông quan hàng hóa xuất nhập khẩu.",
       "expediteHistory": []
     },
-    "unresolvedIssues": "Nhà máy đã hoàn thành và xuất khẩu sản phẩm ra thị trường quốc tế"
+    "unresolvedIssues": "Nhà máy đã hoàn thành và xuất khẩu sản phẩm ra thị trường quốc tế",
+    "capitalBreakdown": {
+      "centralBudget": 0,
+      "localBudget": 325,
+      "odaBudget": 0,
+      "socialBudget": 6175
+    },
+    "settlementStage": {
+      "settlementProgress": 100,
+      "totalContractValue": 5980,
+      "totalAcceptedValue": 5980,
+      "totalSettledValue": 5980,
+      "settlementStatus": "HOAN_THANH",
+      "items": [
+        {
+          "id": "cnt-proj-27-1",
+          "contractNo": "HĐ-XL-01/DA-DN-07",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Tổng thầu CTCI",
+          "contractValue": 4225,
+          "acceptedValue": 4225,
+          "settledValue": 4225,
+          "settlementStatus": "DA_QUYET_TOAN",
+          "notes": "Đã được Sở Tài chính thẩm tra và phê duyệt quyết toán vốn đầu tư."
+        },
+        {
+          "id": "cnt-proj-27-2",
+          "contractNo": "HĐ-TB-02/DA-DN-07",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 1430,
+          "acceptedValue": 1430,
+          "settledValue": 1430,
+          "settlementStatus": "DA_QUYET_TOAN",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-27-3",
+          "contractNo": "HĐ-TV-03/DA-DN-07",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 325,
+          "acceptedValue": 325,
+          "settledValue": 325,
+          "settlementStatus": "DA_QUYET_TOAN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Công trình đã hoàn thành, nghiệm thu đưa vào khai thác sử dụng và quyết toán 100% theo quy định."
+    },
+    "evaluation": {
+      "generalAssessment": "Dự án được triển khai cơ bản bám sát kế hoạch tiến độ; công tác phối hợp giữa Chủ đầu tư và chính quyền địa phương diễn ra đồng bộ, hiệu quả.",
+      "strengths": "Mặt bằng sạch bàn giao đúng mốc thời gian cam kết; nhà thầu tập trung tối đa nhân lực, máy móc thi công 3 ca liên tục, đảm bảo an toàn lao động và chất lượng công trình.",
+      "drawbacks": "Thời tiết mưa bão cục bộ làm ảnh hưởng một phần đến công tác đào đắp nền, cần tiếp tục đẩy nhanh giải ngân vốn.",
+      "direction": "Tiếp tục duy trì nhịp độ thi công; thực hiện nghiệm thu cuốn chiếu từng hạng mục để đẩy nhanh tỷ lệ giải ngân vốn năm 2026.",
+      "evaluatedBy": "Tổ công tác đôn đốc, chỉ đạo dự án trọng điểm UBND tỉnh Hưng Yên",
+      "evaluationDate": "16/10/2026"
+    }
   },
   {
     "id": "proj-28",
     "code": "DA-DN-08",
-    "name": "Dự án Khu công nghiệp Kim Động (giai đoạn 1)",
+    "name": "Dự án Khu công nghiệp Lương Dụng Văn Giang",
     "sector": "XAY_DUNG_DAN_DUNG",
     "capitalSource": "NGOAI_NSNN",
-    "investor": "Tập đoàn Geleximco",
+    "capitalBreakdown": {
+      "centralBudget": 0,
+      "localBudget": 240,
+      "odaBudget": 0,
+      "socialBudget": 4610
+    },
+    "investor": "Công ty Cổ phần Phát triển Hạ tầng KCN Lương Dụng Văn Giang",
     "managingDept": "Ban Quản lý các KCN tỉnh Hưng Yên",
-    "district": "Xã Kim Động",
-    "totalInvestment": 2650,
-    "disbursedAmount": 850,
-    "progress": 38,
-    "status": "CHAM_TIEN_DO",
-    "currentStage": "GIAI_PHONG_MAT_BANG",
-    "startDate": "2024-01-15",
-    "finishDate": "2027-12-31",
-    "landArea": 100,
-    "landClearanceProgress": 55,
-    "landClearanceArea": "55 ha / 100 ha",
-    "landClearanceNote": "Vướng 85 ngôi mộ tổ của các dòng họ chưa di dời.",
+    "district": "Xã Lương Bằng, Xã Văn Giang",
+    "totalInvestment": 4850,
+    "disbursedAmount": 2180,
+    "progress": 45,
+    "status": "DANG_TRIEN_KHAI",
+    "currentStage": "THI_CONG_XAY_DUNG",
+    "startDate": "2024-03-01",
+    "finishDate": "2028-06-30",
+    "landArea": 198,
+    "landClearanceProgress": 76,
+    "landClearanceArea": "150.5 ha / 198 ha",
+    "landClearanceNote": "Đã bàn giao 150.5 ha đất sạch; đang san lấp và thi công đường trục trung tâm KCN.",
     "bottlenecks": [
-      "Tục lệ kiêng cữ di chuyển mồ mả vào các tháng mùa hè",
-      "Chậm hoàn thành nghĩa trang tập trung quy hoạch mới"
+      "Vướng mắc di dời 145 ngôi mộ phân tán và bồi thường 38 hộ dân có đất ở tại Xã Lương Bằng"
     ],
+    "unresolvedIssues": "Chậm tiến độ xây dựng khu nghĩa trang nhân dân tập trung để di dời mồ mả.",
     "milestones": [
       {
-        "name": "Khởi công hạ tầng kỹ thuật",
-        "date": "2024-06-20",
+        "name": "Chủ trương đầu tư Thủ tướng Chính phủ",
+        "date": "2023-10-15",
         "status": "HOAN_THANH"
+      },
+      {
+        "name": "Khởi công hạ tầng kỹ thuật đợt 1",
+        "date": "2024-03-01",
+        "status": "HOAN_THANH"
+      },
+      {
+        "name": "Đấu nối cấp điện 110kV và cấp nước sạch",
+        "date": "2025-06-30",
+        "status": "DANG_LAM"
+      },
+      {
+        "name": "Hoàn thiện 100% hạ tầng thu hút nhà đầu tư thứ cấp",
+        "date": "2028-06-30",
+        "status": "CHUA_DEN"
       }
     ],
     "legalDocs": [
-      "Quyết định số 195/QĐ-UBND"
+      "Quyết định số 1358/QĐ-TTg",
+      "Giấy chứng nhận đăng ký đầu tư số 882910"
     ],
     "coordinates": [
-      20.725,
-      106.08
+      20.912,
+      105.995
     ],
     "procedureStage": {
       "hasApprovedPolicy": true,
-      "policyDecisionNo": "195/QĐ-UBND",
-      "policyDecisionDate": "2023-09-05",
-      "currentStep": "Bồi thường GPMB diện tích đất nghĩa trang và đất nông nghiệp",
-      "procedureStatus": "HOAN_THANH"
+      "policyDecisionNo": "1358/QĐ-TTg",
+      "policyDecisionDate": "2023-10-15",
+      "currentStep": "Đang thi công san nền, trạm xử lý nước thải 10.000 m3/ngày và bồi thường GPMB giai đoạn 2",
+      "procedureStatus": "HOAN_THANH",
+      "procedureNotes": "Đã phê duyệt quy hoạch 1/2000, ĐTM của Bộ TN&MT và giấy phép xây dựng hạ tầng khung."
     },
     "landClearanceStage": {
-      "totalArea": 100,
-      "surveyedArea": 100,
+      "totalArea": 198,
+      "surveyedArea": 198,
       "surveyedPercent": 100,
-      "handedOverArea": 55,
-      "handedOverPercent": 55,
-      "totalPlots": 1250,
-      "surveyedPlots": 1250,
-      "handedOverPlots": 687,
-      "compensationPlan": {
-        "totalCompensationAmount": 550,
-        "paidAmount": 310,
-        "paidPercent": 56.3,
-        "totalHouseholds": 480,
-        "paidHouseholds": 365,
-        "unresolvedHouseholds": 115,
-        "resettlementArrangement": "Nghĩa trang mới tại Xã Kim Động đang thi công tường bao."
+      "handedOverArea": 150.5,
+      "handedOverPercent": 76,
+      "totalPlots": 2650,
+      "surveyedPlots": 2650,
+      "handedOverPlots": 2014,
+      "landTypes": {
+        "agriculturalLand": 165.2,
+        "residentialLand": 18.5,
+        "publicLand": 14.3
       },
-      "clearanceStatus": "CHAM_TIEN_DO",
-      "clearanceNotes": "115 hộ có đất và 85 ngôi mộ chưa di dời."
-    },
-    "constructionStage": {
-      "constructionProgress": 30,
-      "constructionPlanNotes": "San lấp mặt bằng phân đoạn 55ha đã sạch.",
-      "items": [],
-      "constructionStatus": "DUNG_TIEN_DO"
-    },
-    "expediteInfo": {
-      "isDelayedOrRisk": true,
-      "riskLevel": "CHAM_TIEN_DO",
-      "delayedStage": "GIAI_PHONG_MAT_BANG",
-      "delayedStageLabel": "Di dời mồ mả & Nghĩa trang",
-      "bottleneckLocation": "Khu vực nghĩa trang nhân dân thôn Phú Cường tại Xã Kim Động",
-      "leadDepartment": "UBND Xã Kim Động",
-      "cooperatingDepartments": [
-        "Sở Nông nghiệp và Môi trường",
-        "Ban Quản lý các KCN tỉnh Hưng Yên",
-        "Tập đoàn Geleximco"
-      ],
-      "detailedDifficulties": "85 ngôi mộ dòng họ tại Xã Kim Động chưa di dời do chờ nghĩa trang mới hoàn thiện hạ tầng và phong tục chỉ bốc mộ vào dịp cuối năm âm lịch.",
-      "proposalsAndRecommendations": "Đề nghị UBND Xã Kim Động khẩn trương hoàn thành hạ tầng nghĩa trang mới trước ngày 15/11/2026; vận động các dòng họ đăng ký lịch di dời trong tháng 11-12/2026.",
-      "expediteHistory": [
+      "compensationPlan": {
+        "totalCompensationAmount": 920,
+        "paidAmount": 699.2,
+        "paidPercent": 76,
+        "totalHouseholds": 1120,
+        "paidHouseholds": 851,
+        "unresolvedHouseholds": 269,
+        "resettlementArrangement": "Khu tái định cư Xã Lương Bằng quy mô 8.5 ha đã hoàn thành san nền; đang bốc thăm giao đất cho 38 hộ."
+      },
+      "clearanceStatus": "DANG_THUC_HIEN",
+      "clearanceNotes": "Còn 145 ngôi mộ tại khu gò đồng Xã Lương Bằng đang vận động các dòng họ di dời vào nghĩa trang tập trung trong mùa khô.",
+      "steps": [
         {
-          "id": "exp-28-1",
-          "date": "2026-09-20",
-          "action": "Công văn số 342/UBND-KT",
-          "signer": "Phó Chủ tịch UBND tỉnh",
-          "content": "Đôn đốc UBND Xã Kim Động hoàn thành nghĩa trang tập trung.",
-          "feedbackDeadline": "2026-11-20"
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "198/198 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "198/198 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã niêm yết công khai lấy ý kiến nhân dân."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "851/1120 hộ (150.5 ha)",
+          "percent": 76,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đã chi trả 699.2 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Không phát sinh cưỡng chế (vận động đồng thuận)",
+          "percent": 100,
+          "status": "KHONG_AP_DUNG",
+          "note": "Ưu tiên vận động, tuyên truyền, không cần cưỡng chế."
         }
       ]
     },
-    "unresolvedIssues": "Vướng 85 ngôi mộ và 115 hộ dân tại Xã Kim Động chưa di dời; chậm tiến độ nghĩa trang tập trung."
+    "constructionStage": {
+      "constructionProgress": 45,
+      "constructionPlanNotes": "Đang thi công tuyến đường trục chính rộng 42m kết nối ra đường liên tỉnh và lắp đặt cống hộp thoát nước.",
+      "constructionStatus": "DUNG_TIEN_DO",
+      "items": [
+        {
+          "id": "c28-1",
+          "name": "Gói thầu HT-01: San nền và hệ thống giao thông trục chính rộng 42m KCN",
+          "contractor": "Công ty Cổ phần Tập đoàn Geleximco",
+          "plannedProgress": 60,
+          "actualProgress": 60,
+          "status": "DUNG_TIEN_DO",
+          "allocatedCapital": 1850,
+          "disbursedCapital": 1110,
+          "disbursementRate": 60,
+          "note": "Đã thảm bê tông nhựa hạt trung 4.5km tuyến chính."
+        },
+        {
+          "id": "c28-2",
+          "name": "Gói thầu XLNT-02: Nhà máy xử lý nước thải tập trung KCN công suất 10.000 m3/ngày đêm",
+          "contractor": "Công ty Cổ phần Nước và Môi trường Việt Nam (Viwaseen)",
+          "plannedProgress": 40,
+          "actualProgress": 40,
+          "status": "DUNG_TIEN_DO",
+          "allocatedCapital": 680,
+          "disbursedCapital": 272,
+          "disbursementRate": 40,
+          "note": "Đang đổ bê tông bể hiếu khí và bể lắng hóa lý."
+        },
+        {
+          "id": "c28-3",
+          "name": "Gói thầu ĐL-03: Trạm biến áp 110/22kV KCN Lương Dụng Văn Giang công suất 2x63MVA",
+          "contractor": "Công ty CP Xây lắp Điện 1 (PC1)",
+          "plannedProgress": 35,
+          "actualProgress": 35,
+          "status": "DUNG_TIEN_DO",
+          "allocatedCapital": 520,
+          "disbursedCapital": 182,
+          "disbursementRate": 35,
+          "note": "Đang thi công móng máy biến áp T1."
+        }
+      ]
+    },
+    "expediteInfo": {
+      "isDelayedOrRisk": false,
+      "riskLevel": "BINH_THUONG",
+      "delayedStage": "KHONG_CHAM",
+      "delayedStageLabel": "Đúng tiến độ",
+      "bottleneckLocation": "Xã Lương Bằng, Xã Văn Giang",
+      "leadDepartment": "Ban Quản lý các KCN tỉnh Hưng Yên",
+      "cooperatingDepartments": [
+        "Sở Nông nghiệp và Môi trường",
+        "Sở Xây dựng",
+        "UBND Xã Văn Giang"
+      ],
+      "detailedDifficulties": "Nhà đầu tư tập trung nguồn lực tài chính lớn, phối hợp chặt chẽ với chính quyền địa phương giải tỏa mặt bằng.",
+      "proposalsAndRecommendations": "Đề nghị UBND Xã Lương Bằng và Xã Văn Giang sớm hoàn thành thủ tục giao đất tái định cư và nghĩa trang nhân dân trong tháng 11/2026.",
+      "expediteHistory": []
+    },
+    "evaluation": {
+      "generalAssessment": "Khu công nghiệp Lương Dụng Văn Giang là động lực thu hút vốn FDI công nghệ cao sạch mới của tỉnh. Dự án triển khai đồng bộ, chuyên nghiệp.",
+      "strengths": "Nhà đầu tư tiềm lực tài chính vững mạnh; cam kết thu hút các tập đoàn bán dẫn và điện tử thế hệ mới.",
+      "drawbacks": "Tiến độ di dời mồ mả còn phụ thuộc vào phong tục tập quán cuối năm của nhân dân.",
+      "direction": "Tập trung hoàn thành 100% GPMB giai đoạn 1 trong quý IV/2026 để bàn giao đất cho các nhà đầu tư thứ cấp vào quý I/2027.",
+      "evaluatedBy": "Ban Quản lý các Khu công nghiệp tỉnh Hưng Yên",
+      "evaluationDate": "15/10/2026"
+    },
+    "settlementStage": {
+      "settlementProgress": 36,
+      "totalContractValue": 4462,
+      "totalAcceptedValue": 1861.1,
+      "totalSettledValue": 0,
+      "settlementStatus": "DANG_THUC_HIEN",
+      "items": [
+        {
+          "id": "cnt-proj-28-1",
+          "contractNo": "HĐ-XL-01/DA-DN-08",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Công ty Cổ phần Tập đoàn Geleximco",
+          "contractValue": 3152.5,
+          "acceptedValue": 1418.6,
+          "settledValue": 0,
+          "settlementStatus": "DANG_NGHIEM_THU",
+          "notes": "Đang nghiệm thu thanh toán theo từng đợt khối lượng hoàn thành."
+        },
+        {
+          "id": "cnt-proj-28-2",
+          "contractNo": "HĐ-TB-02/DA-DN-08",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 1067,
+          "acceptedValue": 333.4,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-28-3",
+          "contractNo": "HĐ-TV-03/DA-DN-08",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 242.5,
+          "acceptedValue": 109.1,
+          "settledValue": 0,
+          "settlementStatus": "DANG_THUC_HIEN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Đang kiểm tra hồ sơ hoàn công từng đợt để chuẩn bị quyết toán tổng thể dự án."
+    }
   },
   {
     "id": "proj-29",
@@ -3659,7 +6729,46 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         "resettlementArrangement": "Hoàn tất."
       },
       "clearanceStatus": "HOAN_THANH",
-      "clearanceNotes": "Hoàn tất."
+      "clearanceNotes": "Hoàn tất.",
+      "landTypes": {
+        "agriculturalLand": 331.2,
+        "residentialLand": 82.8,
+        "publicLand": 46
+      },
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "460/460 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "460/460 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã niêm yết công khai lấy ý kiến nhân dân."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "2900/2900 hộ (460 ha)",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã chi trả 3800 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Không phát sinh cưỡng chế (vận động đồng thuận)",
+          "percent": 100,
+          "status": "KHONG_AP_DUNG",
+          "note": "Ưu tiên vận động, tuyên truyền, không cần cưỡng chế."
+        }
+      ]
     },
     "constructionStage": {
       "constructionProgress": 92,
@@ -3671,7 +6780,10 @@ export const PROJECTS_MOCK: ProjectItem[] = [
           "contractor": "Coteccons & Ricons",
           "plannedProgress": 92,
           "actualProgress": 92,
-          "status": "DUNG_TIEN_DO"
+          "status": "DUNG_TIEN_DO",
+          "allocatedCapital": 38000,
+          "disbursedCapital": 34960,
+          "disbursementRate": 92
         }
       ],
       "constructionStatus": "DUNG_TIEN_DO"
@@ -3691,7 +6803,64 @@ export const PROJECTS_MOCK: ProjectItem[] = [
       "proposalsAndRecommendations": "Hỗ trợ kết nối giao thông với cao tốc Hà Nội - Hải Phòng.",
       "expediteHistory": []
     },
-    "unresolvedIssues": "Thi công thần tốc; cư dân về ở đông đúc"
+    "unresolvedIssues": "Thi công thần tốc; cư dân về ở đông đúc",
+    "capitalBreakdown": {
+      "centralBudget": 0,
+      "localBudget": 1900,
+      "odaBudget": 0,
+      "socialBudget": 36100
+    },
+    "settlementStage": {
+      "settlementProgress": 74,
+      "totalContractValue": 34960,
+      "totalAcceptedValue": 31996,
+      "totalSettledValue": 0,
+      "settlementStatus": "DANG_THUC_HIEN",
+      "items": [
+        {
+          "id": "cnt-proj-29-1",
+          "contractNo": "HĐ-XL-01/DA-DN-09",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Coteccons & Ricons",
+          "contractValue": 24700,
+          "acceptedValue": 22724,
+          "settledValue": 0,
+          "settlementStatus": "DANG_NGHIEM_THU",
+          "notes": "Đang nghiệm thu thanh toán theo từng đợt khối lượng hoàn thành."
+        },
+        {
+          "id": "cnt-proj-29-2",
+          "contractNo": "HĐ-TB-02/DA-DN-09",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 8360,
+          "acceptedValue": 7524,
+          "settledValue": 0,
+          "settlementStatus": "DANG_NGHIEM_THU",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-29-3",
+          "contractNo": "HĐ-TV-03/DA-DN-09",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 1900,
+          "acceptedValue": 1748,
+          "settledValue": 0,
+          "settlementStatus": "DANG_THUC_HIEN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Đang kiểm tra hồ sơ hoàn công từng đợt để chuẩn bị quyết toán tổng thể dự án."
+    },
+    "evaluation": {
+      "generalAssessment": "Dự án được triển khai cơ bản bám sát kế hoạch tiến độ; công tác phối hợp giữa Chủ đầu tư và chính quyền địa phương diễn ra đồng bộ, hiệu quả.",
+      "strengths": "Mặt bằng sạch bàn giao đúng mốc thời gian cam kết; nhà thầu tập trung tối đa nhân lực, máy móc thi công 3 ca liên tục, đảm bảo an toàn lao động và chất lượng công trình.",
+      "drawbacks": "Thời tiết mưa bão cục bộ làm ảnh hưởng một phần đến công tác đào đắp nền, cần tiếp tục đẩy nhanh giải ngân vốn.",
+      "direction": "Tiếp tục duy trì nhịp độ thi công; thực hiện nghiệm thu cuốn chiếu từng hạng mục để đẩy nhanh tỷ lệ giải ngân vốn năm 2026.",
+      "evaluatedBy": "Tổ công tác đôn đốc, chỉ đạo dự án trọng điểm UBND tỉnh Hưng Yên",
+      "evaluationDate": "16/10/2026"
+    }
   },
   {
     "id": "proj-30",
@@ -3754,7 +6923,46 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         "resettlementArrangement": "Khu tái định cư đang khảo sát."
       },
       "clearanceStatus": "DANG_THUC_HIEN",
-      "clearanceNotes": "Đang kiểm đếm đợt 1."
+      "clearanceNotes": "Đang kiểm đếm đợt 1.",
+      "landTypes": {
+        "agriculturalLand": 108,
+        "residentialLand": 27,
+        "publicLand": 15
+      },
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "150/150 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "150/150 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã niêm yết công khai lấy ý kiến nhân dân."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "138/550 hộ (37.5 ha)",
+          "percent": 25,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đã chi trả 180 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Không phát sinh cưỡng chế (vận động đồng thuận)",
+          "percent": 100,
+          "status": "KHONG_AP_DUNG",
+          "note": "Ưu tiên vận động, tuyên truyền, không cần cưỡng chế."
+        }
+      ]
     },
     "constructionStage": {
       "constructionProgress": 0,
@@ -3777,7 +6985,64 @@ export const PROJECTS_MOCK: ProjectItem[] = [
       "proposalsAndRecommendations": "Đẩy nhanh thẩm định quy hoạch phân khu.",
       "expediteHistory": []
     },
-    "unresolvedIssues": "Đang lập quy hoạch chi tiết 1/2000"
+    "unresolvedIssues": "Đang lập quy hoạch chi tiết 1/2000",
+    "capitalBreakdown": {
+      "centralBudget": 0,
+      "localBudget": 157.5,
+      "odaBudget": 0,
+      "socialBudget": 2992.5
+    },
+    "settlementStage": {
+      "settlementProgress": 10,
+      "totalContractValue": 2898,
+      "totalAcceptedValue": 563.9,
+      "totalSettledValue": 0,
+      "settlementStatus": "CHUA_THUC_HIEN",
+      "items": [
+        {
+          "id": "cnt-proj-30-1",
+          "contractNo": "HĐ-XL-01/DA-DN-10",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Tổng công ty Xây dựng số 1 (CC1)",
+          "contractValue": 2047.5,
+          "acceptedValue": 491.4,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đang nghiệm thu thanh toán theo từng đợt khối lượng hoàn thành."
+        },
+        {
+          "id": "cnt-proj-30-2",
+          "contractNo": "HĐ-TB-02/DA-DN-10",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 693,
+          "acceptedValue": 34.7,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-30-3",
+          "contractNo": "HĐ-TV-03/DA-DN-10",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 157.5,
+          "acceptedValue": 37.8,
+          "settledValue": 0,
+          "settlementStatus": "DANG_THUC_HIEN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Đang kiểm tra hồ sơ hoàn công từng đợt để chuẩn bị quyết toán tổng thể dự án."
+    },
+    "evaluation": {
+      "generalAssessment": "Dự án được triển khai cơ bản bám sát kế hoạch tiến độ; công tác phối hợp giữa Chủ đầu tư và chính quyền địa phương diễn ra đồng bộ, hiệu quả.",
+      "strengths": "Mặt bằng sạch bàn giao đúng mốc thời gian cam kết; nhà thầu tập trung tối đa nhân lực, máy móc thi công 3 ca liên tục, đảm bảo an toàn lao động và chất lượng công trình.",
+      "drawbacks": "Thời tiết mưa bão cục bộ làm ảnh hưởng một phần đến công tác đào đắp nền, cần tiếp tục đẩy nhanh giải ngân vốn.",
+      "direction": "Tiếp tục duy trì nhịp độ thi công; thực hiện nghiệm thu cuốn chiếu từng hạng mục để đẩy nhanh tỷ lệ giải ngân vốn năm 2026.",
+      "evaluatedBy": "Tổ công tác đôn đốc, chỉ đạo dự án trọng điểm UBND tỉnh Hưng Yên",
+      "evaluationDate": "16/10/2026"
+    }
   },
   {
     "id": "proj-31",
@@ -3840,7 +7105,46 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         "resettlementArrangement": "Khu tái định cư Xã Tiền Hải đã hoàn thành hạ tầng."
       },
       "clearanceStatus": "DANG_THUC_HIEN",
-      "clearanceNotes": "Còn 14.4ha đang hoàn tất chi trả đợt cuối."
+      "clearanceNotes": "Còn 14.4ha đang hoàn tất chi trả đợt cuối.",
+      "landTypes": {
+        "agriculturalLand": 86.4,
+        "residentialLand": 21.6,
+        "publicLand": 12
+      },
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "120/120 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "120/120 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã niêm yết công khai lấy ý kiến nhân dân."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "370/420 hộ (105.6 ha)",
+          "percent": 88,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đã chi trả 790 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Không phát sinh cưỡng chế (vận động đồng thuận)",
+          "percent": 100,
+          "status": "KHONG_AP_DUNG",
+          "note": "Ưu tiên vận động, tuyên truyền, không cần cưỡng chế."
+        }
+      ]
     },
     "constructionStage": {
       "constructionProgress": 32,
@@ -3852,7 +7156,10 @@ export const PROJECTS_MOCK: ProjectItem[] = [
           "contractor": "Tổng thầu Hyundai E&C",
           "plannedProgress": 30,
           "actualProgress": 32,
-          "status": "DUNG_TIEN_DO"
+          "status": "DUNG_TIEN_DO",
+          "allocatedCapital": 18500,
+          "disbursedCapital": 5920,
+          "disbursementRate": 32
         }
       ],
       "constructionStatus": "DUNG_TIEN_DO"
@@ -3873,7 +7180,64 @@ export const PROJECTS_MOCK: ProjectItem[] = [
       "proposalsAndRecommendations": "Đẩy nhanh thi công trạm biến áp 110kV chuyên dùng cấp điện cho nhà máy.",
       "expediteHistory": []
     },
-    "unresolvedIssues": "Đang ép cọc nhà xưởng giai đoạn 1; đúng tiến độ cam kết"
+    "unresolvedIssues": "Đang ép cọc nhà xưởng giai đoạn 1; đúng tiến độ cam kết",
+    "capitalBreakdown": {
+      "centralBudget": 0,
+      "localBudget": 925,
+      "odaBudget": 0,
+      "socialBudget": 17575
+    },
+    "settlementStage": {
+      "settlementProgress": 26,
+      "totalContractValue": 17020,
+      "totalAcceptedValue": 4754.5,
+      "totalSettledValue": 0,
+      "settlementStatus": "DANG_THUC_HIEN",
+      "items": [
+        {
+          "id": "cnt-proj-31-1",
+          "contractNo": "HĐ-XL-01/DA-DN-11",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Tổng thầu Hyundai E&C",
+          "contractValue": 12025,
+          "acceptedValue": 3848,
+          "settledValue": 0,
+          "settlementStatus": "DANG_NGHIEM_THU",
+          "notes": "Đang nghiệm thu thanh toán theo từng đợt khối lượng hoàn thành."
+        },
+        {
+          "id": "cnt-proj-31-2",
+          "contractNo": "HĐ-TB-02/DA-DN-11",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 4070,
+          "acceptedValue": 610.5,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-31-3",
+          "contractNo": "HĐ-TV-03/DA-DN-11",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 925,
+          "acceptedValue": 296,
+          "settledValue": 0,
+          "settlementStatus": "DANG_THUC_HIEN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Đang kiểm tra hồ sơ hoàn công từng đợt để chuẩn bị quyết toán tổng thể dự án."
+    },
+    "evaluation": {
+      "generalAssessment": "Dự án được triển khai cơ bản bám sát kế hoạch tiến độ; công tác phối hợp giữa Chủ đầu tư và chính quyền địa phương diễn ra đồng bộ, hiệu quả.",
+      "strengths": "Mặt bằng sạch bàn giao đúng mốc thời gian cam kết; nhà thầu tập trung tối đa nhân lực, máy móc thi công 3 ca liên tục, đảm bảo an toàn lao động và chất lượng công trình.",
+      "drawbacks": "Thời tiết mưa bão cục bộ làm ảnh hưởng một phần đến công tác đào đắp nền, cần tiếp tục đẩy nhanh giải ngân vốn.",
+      "direction": "Tiếp tục duy trì nhịp độ thi công; thực hiện nghiệm thu cuốn chiếu từng hạng mục để đẩy nhanh tỷ lệ giải ngân vốn năm 2026.",
+      "evaluatedBy": "Tổ công tác đôn đốc, chỉ đạo dự án trọng điểm UBND tỉnh Hưng Yên",
+      "evaluationDate": "16/10/2026"
+    }
   },
   {
     "id": "proj-32",
@@ -3936,7 +7300,46 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         "resettlementArrangement": "Hoàn tất."
       },
       "clearanceStatus": "HOAN_THANH",
-      "clearanceNotes": "Hoàn tất."
+      "clearanceNotes": "Hoàn tất.",
+      "landTypes": {
+        "agriculturalLand": 20.2,
+        "residentialLand": 5,
+        "publicLand": 2.8
+      },
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "28/28 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "28/28 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã niêm yết công khai lấy ý kiến nhân dân."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "110/110 hộ (28 ha)",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã chi trả 160 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Không phát sinh cưỡng chế (vận động đồng thuận)",
+          "percent": 100,
+          "status": "KHONG_AP_DUNG",
+          "note": "Ưu tiên vận động, tuyên truyền, không cần cưỡng chế."
+        }
+      ]
     },
     "constructionStage": {
       "constructionProgress": 100,
@@ -3948,7 +7351,10 @@ export const PROJECTS_MOCK: ProjectItem[] = [
           "contractor": "Công ty XD Posco",
           "plannedProgress": 100,
           "actualProgress": 100,
-          "status": "HOAN_THANH"
+          "status": "HOAN_THANH",
+          "allocatedCapital": 2150,
+          "disbursedCapital": 2150,
+          "disbursementRate": 100
         }
       ],
       "constructionStatus": "HOAN_THANH"
@@ -3967,7 +7373,64 @@ export const PROJECTS_MOCK: ProjectItem[] = [
       "proposalsAndRecommendations": "Tiếp tục tạo thuận lợi về kiểm dịch hàng nông sản tươi sống.",
       "expediteHistory": []
     },
-    "unresolvedIssues": "Đã hoàn thành bàn giao; vận hành kho lạnh thông minh xuất sắc"
+    "unresolvedIssues": "Đã hoàn thành bàn giao; vận hành kho lạnh thông minh xuất sắc",
+    "capitalBreakdown": {
+      "centralBudget": 0,
+      "localBudget": 107.5,
+      "odaBudget": 0,
+      "socialBudget": 2042.5
+    },
+    "settlementStage": {
+      "settlementProgress": 100,
+      "totalContractValue": 1978,
+      "totalAcceptedValue": 1978,
+      "totalSettledValue": 1978,
+      "settlementStatus": "HOAN_THANH",
+      "items": [
+        {
+          "id": "cnt-proj-32-1",
+          "contractNo": "HĐ-XL-01/DA-DN-12",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Công ty XD Posco",
+          "contractValue": 1397.5,
+          "acceptedValue": 1397.5,
+          "settledValue": 1397.5,
+          "settlementStatus": "DA_QUYET_TOAN",
+          "notes": "Đã được Sở Tài chính thẩm tra và phê duyệt quyết toán vốn đầu tư."
+        },
+        {
+          "id": "cnt-proj-32-2",
+          "contractNo": "HĐ-TB-02/DA-DN-12",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 473,
+          "acceptedValue": 473,
+          "settledValue": 473,
+          "settlementStatus": "DA_QUYET_TOAN",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-32-3",
+          "contractNo": "HĐ-TV-03/DA-DN-12",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 107.5,
+          "acceptedValue": 107.5,
+          "settledValue": 107.5,
+          "settlementStatus": "DA_QUYET_TOAN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Công trình đã hoàn thành, nghiệm thu đưa vào khai thác sử dụng và quyết toán 100% theo quy định."
+    },
+    "evaluation": {
+      "generalAssessment": "Dự án được triển khai cơ bản bám sát kế hoạch tiến độ; công tác phối hợp giữa Chủ đầu tư và chính quyền địa phương diễn ra đồng bộ, hiệu quả.",
+      "strengths": "Mặt bằng sạch bàn giao đúng mốc thời gian cam kết; nhà thầu tập trung tối đa nhân lực, máy móc thi công 3 ca liên tục, đảm bảo an toàn lao động và chất lượng công trình.",
+      "drawbacks": "Thời tiết mưa bão cục bộ làm ảnh hưởng một phần đến công tác đào đắp nền, cần tiếp tục đẩy nhanh giải ngân vốn.",
+      "direction": "Tiếp tục duy trì nhịp độ thi công; thực hiện nghiệm thu cuốn chiếu từng hạng mục để đẩy nhanh tỷ lệ giải ngân vốn năm 2026.",
+      "evaluatedBy": "Tổ công tác đôn đốc, chỉ đạo dự án trọng điểm UBND tỉnh Hưng Yên",
+      "evaluationDate": "16/10/2026"
+    }
   },
   {
     "id": "proj-33",
@@ -4033,7 +7496,46 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         "resettlementArrangement": "Khu tái định cư Phường Đường Hào đang thi công cống thoát nước."
       },
       "clearanceStatus": "CHAM_TIEN_DO",
-      "clearanceNotes": "48 hộ mặt đường chưa bàn giao mặt bằng."
+      "clearanceNotes": "48 hộ mặt đường chưa bàn giao mặt bằng.",
+      "landTypes": {
+        "agriculturalLand": 49,
+        "residentialLand": 12.2,
+        "publicLand": 6.8
+      },
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "68/68 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "47.6/68 ha",
+          "percent": 70,
+          "status": "VUONG_MAC",
+          "note": "Vướng mắc một số thửa đất chưa đồng thuận đơn giá đất ở."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "186/320 hộ (39.4 ha)",
+          "percent": 58,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đã chi trả 360 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Đã bảo vệ thi công 3/5 vị trí",
+          "percent": 60,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đang hoàn thiện hồ sơ cưỡng chế thu hồi đất theo đúng quy định pháp luật."
+        }
+      ]
     },
     "constructionStage": {
       "constructionProgress": 35,
@@ -4067,7 +7569,64 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         }
       ]
     },
-    "unresolvedIssues": "Vướng 48 hộ dân mặt đường tại Phường Đường Hào chưa bàn giao mặt bằng; chậm hạ tầng tái định cư."
+    "unresolvedIssues": "Vướng 48 hộ dân mặt đường tại Phường Đường Hào chưa bàn giao mặt bằng; chậm hạ tầng tái định cư.",
+    "capitalBreakdown": {
+      "centralBudget": 0,
+      "localBudget": 210,
+      "odaBudget": 0,
+      "socialBudget": 3990
+    },
+    "settlementStage": {
+      "settlementProgress": 10,
+      "totalContractValue": 3864,
+      "totalAcceptedValue": 1407,
+      "totalSettledValue": 0,
+      "settlementStatus": "CHUA_THUC_HIEN",
+      "items": [
+        {
+          "id": "cnt-proj-33-1",
+          "contractNo": "HĐ-XL-01/DA-DN-13",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Tổng công ty Xây dựng số 1 (CC1)",
+          "contractValue": 2730,
+          "acceptedValue": 1092,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đang nghiệm thu thanh toán theo từng đợt khối lượng hoàn thành."
+        },
+        {
+          "id": "cnt-proj-33-2",
+          "contractNo": "HĐ-TB-02/DA-DN-13",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 924,
+          "acceptedValue": 231,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-33-3",
+          "contractNo": "HĐ-TV-03/DA-DN-13",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 210,
+          "acceptedValue": 84,
+          "settledValue": 0,
+          "settlementStatus": "DANG_THUC_HIEN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Đang kiểm tra hồ sơ hoàn công từng đợt để chuẩn bị quyết toán tổng thể dự án."
+    },
+    "evaluation": {
+      "generalAssessment": "Tiến độ thực hiện dự án bị chậm so với kế hoạch ban đầu do vướng mắc kéo dài trong công tác GPMB và hoàn thiện thủ tục. Cần sự vào cuộc quyết liệt của các cấp ngành.",
+      "strengths": "Chủ đầu tư đã chủ động huy động nguồn vốn; đã hoàn thành phê duyệt thiết kế bản vẽ thi công và các thủ tục pháp lý cơ bản.",
+      "drawbacks": "48 hộ dân mặt đường yêu cầu bố trí tái định cư tại chỗ và nâng giá bồi thường đất kinh doanh; tiến độ hạ tầng tái định cư bị chậm 35 ngày.",
+      "direction": "Đề nghị UBND Phường Đường Hào khẩn trương hoàn thành hạ tầng tái định cư trong tháng 11/2026; tổ chức đối thoại trực tiếp công khai chính sách bồi thường.",
+      "evaluatedBy": "Tổ công tác đôn đốc, chỉ đạo dự án trọng điểm UBND tỉnh Hưng Yên",
+      "evaluationDate": "16/10/2026"
+    }
   },
   {
     "id": "proj-34",
@@ -4130,7 +7689,46 @@ export const PROJECTS_MOCK: ProjectItem[] = [
         "resettlementArrangement": "Không có tái định cư."
       },
       "clearanceStatus": "DANG_THUC_HIEN",
-      "clearanceNotes": "Doanh nghiệp tự thỏa thuận nhận chuyển nhượng."
+      "clearanceNotes": "Doanh nghiệp tự thỏa thuận nhận chuyển nhượng.",
+      "landTypes": {
+        "agriculturalLand": 30.2,
+        "residentialLand": 7.6,
+        "publicLand": 4.2
+      },
+      "steps": [
+        {
+          "stepOrder": 1,
+          "name": "Bước 1: Kiểm đếm, xác định nguồn gốc đất",
+          "completedQuantity": "42/42 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã hoàn thành xác định nguồn gốc 100% diện tích đất thu hồi."
+        },
+        {
+          "stepOrder": 2,
+          "name": "Bước 2: Lập phương án bồi thường hỗ trợ",
+          "completedQuantity": "42/42 ha",
+          "percent": 100,
+          "status": "HOAN_THANH",
+          "note": "Đã niêm yết công khai lấy ý kiến nhân dân."
+        },
+        {
+          "stepOrder": 3,
+          "name": "Bước 3: Bước chi trả tiền bồi thường, hỗ trợ",
+          "completedQuantity": "70/220 hộ (13.4 ha)",
+          "percent": 32,
+          "status": "DANG_THUC_HIEN",
+          "note": "Đã chi trả 42 tỷ VNĐ cho các hộ gia đình."
+        },
+        {
+          "stepOrder": 4,
+          "name": "Bước 4: Cưỡng chế thu hồi đất (nếu có)",
+          "completedQuantity": "Không phát sinh cưỡng chế (vận động đồng thuận)",
+          "percent": 100,
+          "status": "KHONG_AP_DUNG",
+          "note": "Ưu tiên vận động, tuyên truyền, không cần cưỡng chế."
+        }
+      ]
     },
     "constructionStage": {
       "constructionProgress": 0,
@@ -4152,6 +7750,63 @@ export const PROJECTS_MOCK: ProjectItem[] = [
       "proposalsAndRecommendations": "Hỗ trợ doanh nghiệp hoàn thiện hồ sơ cấp Giấy chứng nhận quyền sử dụng đất.",
       "expediteHistory": []
     },
-    "unresolvedIssues": "Thủ tục thuê đất nông nghiệp công nghệ cao đang thực hiện đúng tiến độ"
+    "unresolvedIssues": "Thủ tục thuê đất nông nghiệp công nghệ cao đang thực hiện đúng tiến độ",
+    "capitalBreakdown": {
+      "centralBudget": 0,
+      "localBudget": 46,
+      "odaBudget": 0,
+      "socialBudget": 874
+    },
+    "settlementStage": {
+      "settlementProgress": 10,
+      "totalContractValue": 846.4,
+      "totalAcceptedValue": 218.5,
+      "totalSettledValue": 0,
+      "settlementStatus": "CHUA_THUC_HIEN",
+      "items": [
+        {
+          "id": "cnt-proj-34-1",
+          "contractNo": "HĐ-XL-01/DA-DN-14",
+          "packageName": "Gói thầu XL-01: Thi công xây lắp công trình chính và hạ tầng kỹ thuật",
+          "contractor": "Tổng công ty Xây dựng số 1 (CC1)",
+          "contractValue": 598,
+          "acceptedValue": 179.4,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đang nghiệm thu thanh toán theo từng đợt khối lượng hoàn thành."
+        },
+        {
+          "id": "cnt-proj-34-2",
+          "contractNo": "HĐ-TB-02/DA-DN-14",
+          "packageName": "Gói thầu TB-02: Cung cấp, lắp đặt thiết bị công nghệ và hệ thống PCCC",
+          "contractor": "Công ty Cổ phần Cơ điện và Thiết bị Hưng Yên",
+          "contractValue": 202.4,
+          "acceptedValue": 25.3,
+          "settledValue": 0,
+          "settlementStatus": "CHUA_NGHIEM_THU",
+          "notes": "Đạt tiêu chuẩn kiểm định nghiệm thu PCCC và an toàn kỹ thuật."
+        },
+        {
+          "id": "cnt-proj-34-3",
+          "contractNo": "HĐ-TV-03/DA-DN-14",
+          "packageName": "Gói thầu TV-03: Tư vấn giám sát thi công và kiểm định chất lượng công trình",
+          "contractor": "Viện Khoa học Công nghệ Xây dựng (IBST)",
+          "contractValue": 46,
+          "acceptedValue": 13.8,
+          "settledValue": 0,
+          "settlementStatus": "DANG_THUC_HIEN",
+          "notes": "Giám sát nhật ký thi công hiện trường chặt chẽ theo tiêu chuẩn."
+        }
+      ],
+      "settlementNotes": "Đang kiểm tra hồ sơ hoàn công từng đợt để chuẩn bị quyết toán tổng thể dự án."
+    },
+    "evaluation": {
+      "generalAssessment": "Dự án được triển khai cơ bản bám sát kế hoạch tiến độ; công tác phối hợp giữa Chủ đầu tư và chính quyền địa phương diễn ra đồng bộ, hiệu quả.",
+      "strengths": "Mặt bằng sạch bàn giao đúng mốc thời gian cam kết; nhà thầu tập trung tối đa nhân lực, máy móc thi công 3 ca liên tục, đảm bảo an toàn lao động và chất lượng công trình.",
+      "drawbacks": "Thời tiết mưa bão cục bộ làm ảnh hưởng một phần đến công tác đào đắp nền, cần tiếp tục đẩy nhanh giải ngân vốn.",
+      "direction": "Tiếp tục duy trì nhịp độ thi công; thực hiện nghiệm thu cuốn chiếu từng hạng mục để đẩy nhanh tỷ lệ giải ngân vốn năm 2026.",
+      "evaluatedBy": "Tổ công tác đôn đốc, chỉ đạo dự án trọng điểm UBND tỉnh Hưng Yên",
+      "evaluationDate": "16/10/2026"
+    }
   }
 ];
