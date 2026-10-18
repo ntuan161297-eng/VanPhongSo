@@ -108,56 +108,37 @@ export const ExecutiveBanner: React.FC<ExecutiveBannerProps> = ({
           {displayMetrics.map((m, idx) => (
             <div 
               key={idx} 
-              style={{ 
-                display: 'flex', 
-                flexDirection: 'column', 
-                alignItems: 'center', 
-                textAlign: 'center',
-                minWidth: 84
-              }}
+              className="fresh-metric-item"
             >
-              {/* Dòng 1: Con số chính (Cùng một đường đáy ngang chuẩn xác) */}
-              <div style={{ 
-                height: 32, 
-                display: 'flex', 
-                alignItems: 'flex-end', 
-                justifyContent: 'center',
-                fontSize: 27, 
-                fontWeight: 800, 
-                color: m.color || '#0f172a', 
-                lineHeight: 1,
-                letterSpacing: '-0.02em'
-              }}>
-                {m.value}
+              {/* Dòng 1: Con số chính */}
+              <div 
+                className="fresh-metric-value"
+                style={{ 
+                  color: m.color || '#0f172a'
+                }}
+              >
+                {typeof m.value === 'string' && m.value.endsWith(' tỷ') ? (
+                  <span style={{ display: 'inline-flex', alignItems: 'baseline', gap: 3 }}>
+                    <span>{m.value.replace(' tỷ', '')}</span>
+                    <span className="fresh-metric-unit" style={{ fontSize: '0.65em', fontWeight: 600, opacity: 0.85 }}>tỷ</span>
+                  </span>
+                ) : (
+                  m.value
+                )}
               </div>
 
-              {/* Dòng 2: Nhãn mô tả (Khung chiều cao cố định 34px, chứa tối đa 2 dòng không bị đẩy lệch) */}
-              <div style={{ 
-                height: 34, 
-                display: 'flex', 
-                alignItems: 'center', 
-                justifyContent: 'center',
-                fontSize: 12, 
-                fontWeight: 500,
-                color: '#475569', 
-                marginTop: 6,
-                lineHeight: 1.25,
-                textAlign: 'center'
-              }}>
+              {/* Dòng 2: Nhãn mô tả */}
+              <div className="fresh-metric-label">
                 {m.label}
               </div>
 
-              {/* Dòng 3: Tỷ lệ % / Ghi chú phụ (Khung cố định 18px đảm bảo toàn bộ các cột có chiều cao bằng nhau) */}
-              <div style={{ 
-                height: 18, 
-                display: 'flex', 
-                alignItems: 'center', 
-                justifyContent: 'center',
-                fontSize: 11.5, 
-                fontWeight: 700, 
-                color: m.color || '#10b981', 
-                marginTop: 2 
-              }}>
+              {/* Dòng 3: Tỷ lệ % / Ghi chú phụ */}
+              <div 
+                className="fresh-metric-sub"
+                style={{ 
+                  color: m.color || '#10b981'
+                }}
+              >
                 {m.subValue ? m.subValue : <span style={{ visibility: 'hidden' }}>-</span>}
               </div>
             </div>

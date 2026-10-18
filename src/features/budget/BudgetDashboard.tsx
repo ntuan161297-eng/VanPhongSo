@@ -43,9 +43,9 @@ export const BudgetDashboard: React.FC = () => {
 
   const handleExportCSV = () => {
     let csv = "data:text/csv;charset=utf-8,\uFEFF";
-    csv += "THÁNG,DỰ TOÁN THU,THỰC THU,TỶ LỆ THU (%),DỰ TOÁN CHI,THỰC CHI,TỶ LỆ CHI (%),CHÊNH LỆCH THU CHI (TỶ VNĐ)\n";
+    csv += "THÁNG,THỰC THU,DỰ TOÁN THU,TỶ LỆ THU (%),THỰC CHI,DỰ TOÁN CHI,TỶ LỆ CHI (%),CHÊNH LỆCH THU CHI (TỶ VNĐ)\n";
     monthlyData.forEach(m => {
-      csv += `"${m.month}",${m.revenuePlan},${m.revenueActual},${m.revenueRate},${m.expensePlan},${m.expenseActual},${m.expenseRate},${m.netDiff}\n`;
+      csv += `"${m.month}",${m.revenueActual},${m.revenuePlan},${m.revenueRate},${m.expenseActual},${m.expensePlan},${m.expenseRate},${m.netDiff}\n`;
     });
     const encoded = encodeURI(csv);
     const link = document.createElement("a");
@@ -62,8 +62,8 @@ export const BudgetDashboard: React.FC = () => {
 
   const monthlyColumns = [
     { title: 'Kỳ ngân sách', dataIndex: 'month', key: 'month', render: (t: string) => <strong style={{ color: '#0f172a' }}>{t}</strong> },
-    { title: 'Dự toán thu', dataIndex: 'revenuePlan', key: 'revenuePlan', align: 'right' as const, render: (v: number) => `${v.toLocaleString('vi-VN')} tỷ` },
     { title: 'Thực thu', dataIndex: 'revenueActual', key: 'revenueActual', align: 'right' as const, render: (v: number) => <strong style={{ color: '#10b981' }}>{v.toLocaleString('vi-VN')} tỷ</strong> },
+    { title: 'Dự toán thu', dataIndex: 'revenuePlan', key: 'revenuePlan', align: 'right' as const, render: (v: number) => `${v.toLocaleString('vi-VN')} tỷ` },
     { 
       title: 'Tỷ lệ thu', 
       dataIndex: 'revenueRate', 
@@ -82,8 +82,8 @@ export const BudgetDashboard: React.FC = () => {
         </span>
       ) 
     },
-    { title: 'Dự toán chi', dataIndex: 'expensePlan', key: 'expensePlan', align: 'right' as const, render: (v: number) => `${v.toLocaleString('vi-VN')} tỷ` },
     { title: 'Thực chi', dataIndex: 'expenseActual', key: 'expenseActual', align: 'right' as const, render: (v: number) => <strong style={{ color: '#0284c7' }}>{v.toLocaleString('vi-VN')} tỷ</strong> },
+    { title: 'Dự toán chi', dataIndex: 'expensePlan', key: 'expensePlan', align: 'right' as const, render: (v: number) => `${v.toLocaleString('vi-VN')} tỷ` },
     { 
       title: 'Tỷ lệ chi', 
       dataIndex: 'expenseRate', 
@@ -147,28 +147,19 @@ export const BudgetDashboard: React.FC = () => {
       <div style={{ marginBottom: 14 }}>
         <ExecutiveBanner
           title="Tình hình thu - chi ngân sách tỉnh Hưng Yên"
-          summary={`Tổng dự toán thu ngân sách nhà nước năm 2026 là ${stats.totalRevPlan} tỷ VNĐ. Thực hiện thu đạt ${stats.totalRevActual} tỷ VNĐ (đạt ${stats.revRate}% dự toán HĐND giao, tương ứng 54.840.065 triệu đồng theo Tabmis). Tổng chi ngân sách thực hiện là ${stats.totalExpActual} tỷ VNĐ (đạt ${stats.expRate}% dự toán), bảo đảm đáp ứng vốn chi đầu tư phát triển (39.659,254 tỷ VNĐ) và chi thường xuyên (24.630,119 tỷ VNĐ) phục vụ bộ máy.`}
+          summary={`Thực hiện thu ngân sách nhà nước đạt ${stats.totalRevActual} tỷ VNĐ (đạt ${stats.revRate}% so với dự toán HĐND giao là ${stats.totalRevPlan} tỷ VNĐ, tương ứng 54.840.065 triệu đồng theo Tabmis). Thực chi ngân sách đạt ${stats.totalExpActual} tỷ VNĐ (đạt ${stats.expRate}% so với dự toán chi là ${stats.totalExpPlan} tỷ VNĐ), bảo đảm đáp ứng vốn chi đầu tư phát triển (39.659,254 tỷ VNĐ) và chi thường xuyên (24.630,119 tỷ VNĐ) phục vụ bộ máy.`}
           actionText="Xem cơ cấu các khoản thu"
           metrics={[
-            { label: 'Dự toán thu', value: `${stats.totalRevPlan} tỷ`, color: '#0f172a' },
             { label: 'Thực thu', value: `${stats.totalRevActual} tỷ`, subValue: `${stats.revRate}%`, color: '#10b981' },
-            { label: 'Dự toán chi', value: `${stats.totalExpPlan} tỷ`, color: '#0b74e5' },
-            { label: 'Thực chi', value: `${stats.totalExpActual} tỷ`, subValue: `${stats.expRate}%`, color: '#0284c7' }
+            { label: 'Dự toán thu', value: `${stats.totalRevPlan} tỷ`, color: '#0f172a' },
+            { label: 'Thực chi', value: `${stats.totalExpActual} tỷ`, subValue: `${stats.expRate}%`, color: '#0284c7' },
+            { label: 'Dự toán chi', value: `${stats.totalExpPlan} tỷ`, color: '#0b74e5' }
           ]}
         />
       </div>
 
       {/* 6 KPI Cards */}
       <div className="kpi-grid-6">
-        <KPICard
-          title="Dự toán thu ngân sách"
-          value={stats.totalRevPlan}
-          unit="tỷ"
-          icon={<Wallet size={16} />}
-          iconBg="#eff6ff"
-          iconColor="#2563eb"
-          subText="HĐND tỉnh giao"
-        />
         <KPICard
           title="Thu ngân sách thực hiện"
           value={stats.totalRevActual}
@@ -181,6 +172,15 @@ export const BudgetDashboard: React.FC = () => {
           trendColor="#10b981"
         />
         <KPICard
+          title="Dự toán thu ngân sách"
+          value={stats.totalRevPlan}
+          unit="tỷ"
+          icon={<Wallet size={16} />}
+          iconBg="#eff6ff"
+          iconColor="#2563eb"
+          subText="HĐND tỉnh giao"
+        />
+        <KPICard
           title="Tỷ lệ thực hiện thu"
           value={`${stats.revRate}%`}
           icon={<TrendingUp size={16} />}
@@ -191,15 +191,6 @@ export const BudgetDashboard: React.FC = () => {
           trendColor="#10b981"
         />
         <KPICard
-          title="Dự toán chi ngân sách"
-          value={stats.totalExpPlan}
-          unit="tỷ"
-          icon={<Wallet size={16} />}
-          iconBg="#fdf2f8"
-          iconColor="#db2777"
-          subText="Phân bổ đầu năm"
-        />
-        <KPICard
           title="Chi ngân sách thực hiện"
           value={stats.totalExpActual}
           unit="tỷ"
@@ -207,6 +198,15 @@ export const BudgetDashboard: React.FC = () => {
           iconBg="#eff6ff"
           iconColor="#0284c7"
           subText={`Đạt ${stats.expRate}% dự toán`}
+        />
+        <KPICard
+          title="Dự toán chi ngân sách"
+          value={stats.totalExpPlan}
+          unit="tỷ"
+          icon={<Wallet size={16} />}
+          iconBg="#fdf2f8"
+          iconColor="#db2777"
+          subText="Phân bổ đầu năm"
         />
         <KPICard
           title="Chênh lệch Thu - Chi*"

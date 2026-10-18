@@ -348,7 +348,7 @@ body {
     padding: 10px 12px;
   }
   .kpi-value {
-    font-size: 20px;
+    font-size: 19px !important;
   }
 }
 
@@ -359,9 +359,10 @@ body {
   }
   .kpi-card {
     padding: 8px 10px;
+    min-height: 96px;
   }
   .kpi-value {
-    font-size: 18px;
+    font-size: 16px !important;
   }
 }
 
@@ -401,6 +402,49 @@ body {
   align-items: start;
 }
 
+.fresh-metric-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 80px;
+}
+
+.fresh-metric-value {
+  height: 32px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.fresh-metric-label {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  margin-top: 5px;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.fresh-metric-sub {
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
 @media (max-width: 1100px) {
   .fresh-executive-banner-photo {
     display: none;
@@ -427,10 +471,56 @@ body {
     width: 100%;
     grid-template-columns: repeat(2, 1fr);
     gap: 8px;
-    background: rgba(255, 255, 255, 0.7);
-    padding: 10px;
-    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 8px;
+    border-radius: 8px;
     border: 1px solid rgba(191, 219, 254, 0.6);
+  }
+  .fresh-metric-item {
+    min-width: 0 !important;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 8px 6px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  }
+  .fresh-metric-value {
+    height: auto !important;
+    min-height: unset !important;
+    font-size: 17px !important;
+    line-height: 1.15 !important;
+  }
+  .fresh-metric-label {
+    height: auto !important;
+    min-height: unset !important;
+    font-size: 11.5px !important;
+    margin-top: 3px !important;
+    line-height: 1.2 !important;
+  }
+  .fresh-metric-sub {
+    height: auto !important;
+    min-height: unset !important;
+    font-size: 11px !important;
+    margin-top: 2px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .fresh-executive-metrics-grid {
+    gap: 6px;
+    padding: 6px;
+  }
+  .fresh-metric-item {
+    padding: 6px 4px;
+  }
+  .fresh-metric-value {
+    font-size: 15.5px !important;
+  }
+  .fresh-metric-label {
+    font-size: 11px !important;
+  }
+  .fresh-metric-sub {
+    font-size: 10.5px !important;
   }
 }
 

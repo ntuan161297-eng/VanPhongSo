@@ -80,22 +80,26 @@ export const KPICard: React.FC<KPICardProps> = ({
         </div>
       </div>
 
-      {/* Value (28-32px per prompt section 9) */}
-      <div style={{ display: 'flex', alignItems: 'baseline', gap: 4, marginBottom: 6 }}>
-        <div style={{ 
-          fontSize: 28, 
-          fontWeight: 700, 
-          lineHeight: 1.1, 
-          color: valueColor || '#1F2D3D',
-          letterSpacing: '-0.02em'
-        }}>
+      {/* Value */}
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: 4, marginBottom: 6, flexWrap: 'wrap' }}>
+        <div 
+          className="kpi-value"
+          style={{ 
+            fontSize: String(value).length > 8 ? 22 : 28, 
+            fontWeight: 700, 
+            lineHeight: 1.15, 
+            color: valueColor || '#1F2D3D',
+            letterSpacing: '-0.02em',
+            wordBreak: 'break-word'
+          }}
+        >
           {value}
         </div>
-        {unit && <span style={{ fontSize: 12.5, fontWeight: 500, color: '#64748B' }}>{unit}</span>}
+        {unit && <span className="kpi-unit" style={{ fontSize: 12.5, fontWeight: 500, color: '#64748B' }}>{unit}</span>}
       </div>
 
       {/* Subtext and trend */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6, fontSize: 11.5, color: '#64748B' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6, fontSize: 11.5, color: '#64748B', flexWrap: 'wrap' }}>
         <span>{subText}</span>
         {trendText && (
           <span style={{ color: trendColor, fontWeight: 700, display: 'inline-flex', alignItems: 'center' }}>
