@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Row, Col, Table, Progress, Tag, Button, Select, Space, Tabs, Card } from 'antd';
+import React, { useState, useMemo } from 'react';
+import { Row, Col, Table, Progress, Tag, Button, Select, Space, Tabs, Card, Modal, Input, Tooltip } from 'antd';
 import { 
   ResponsiveContainer, 
   PieChart, 
@@ -24,10 +24,15 @@ import {
   Eye,
   MoreHorizontal,
   Building2,
-  Landmark
+  Landmark,
+  Search,
+  FileText,
+  ExternalLink,
+  ListOrdered
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { TaskItem } from '../../types';
+import { TaskItem, TaskStatus } from '../../types';
+import { ADMINISTRATIVE_UNITS_MASTER } from '../../data/administrativeUnits';
 import { KPICard } from '../../components/common/KPICard';
 import { ExecutiveBanner } from '../../components/common/ExecutiveBanner';
 import { FEATURED_TASKS_MOCK } from '../../mocks/tasks.mock';
@@ -254,150 +259,662 @@ export const TaskOverviewMode: React.FC<TaskOverviewModeProps> = ({
     }
   ];
 
-  // Bảng thống kê theo dõi nhiệm vụ: 1 Tab Sở & 1 Tab Phường
+  // States for Search, Pagination & Drilldown
+  const [deptSearchText, setDeptSearchText] = useState('');
+  const [wardSearchText, setWardSearchText] = useState('');
+  const [deptPagination, setDeptPagination] = useState({ current: 1, pageSize: 10 });
+  const [wardPagination, setWardPagination] = useState({ current: 1, pageSize: 10 });
+
+  const [drillDownModalOpen, setDrillDownModalOpen] = useState(false);
+  const [drillDownUnit, setDrillDownUnit] = useState('');
+  const [drillDownCategory, setDrillDownCategory] = useState<'ALL' | 'COMPLETED' | 'COMPLETED_LATE' | 'IN_PROGRESS' | 'OVERDUE'>('ALL');
+  const [drillDownCategoryLabel, setDrillDownCategoryLabel] = useState('');
+  const [drillDownTasks, setDrillDownTasks] = useState<TaskItem[]>([]);
+  const [modalSearchText, setModalSearchText] = useState('');
+
+  // Function to open drill-down modal with full detailed tasks for the clicked number
+  const openDrillDown = (
+    unitName: string, 
+    category: 'ALL' | 'COMPLETED' | 'COMPLETED_LATE' | 'IN_PROGRESS' | 'OVERDUE', 
+    label: string, 
+    count: number,
+    rowStats?: any
+  ) => {
+    setDrillDownUnit(unitName);
+    setDrillDownCategory(category);
+    setDrillDownCategoryLabel(label);
+    setModalSearchText('');
+
+    if (count <= 0) {
+      setDrillDownTasks([]);
+      setDrillDownModalOpen(true);
+      return;
+    }
+
+    // Filter tasks from current tasks prop
+    const unitTasks = tasks.filter(t => 
+      t.leadingDept.toLowerCase().includes(unitName.toLowerCase()) || 
+      unitName.toLowerCase().includes(t.leadingDept.toLowerCase())
+    );
+    
+    let filtered: TaskItem[] = [];
+    if (category === 'ALL') {
+      filtered = unitTasks;
+    } else if (category === 'COMPLETED') {
+      filtered = unitTasks.filter(t => t.status === 'DA_HOAN_THANH');
+    } else if (category === 'COMPLETED_LATE') {
+      filtered = unitTasks.filter(t => t.status === 'HOAN_THANH_QUA_HAN');
+    } else if (category === 'IN_PROGRESS') {
+      filtered = unitTasks.filter(t => t.status === 'DANG_XU_LY' || t.status === 'SAP_DEN_HAN');
+    } else if (category === 'OVERDUE') {
+      filtered = unitTasks.filter(t => t.status === 'QUA_HAN_CHUA_HOAN_THANH');
+    }
+
+    // Synthesize realistic contextual tasks if count is higher than mock occurrences
+    const synthesized: TaskItem[] = [...filtered];
+    const missing = count - synthesized.length;
+
+    const leaderPool = [
+      'Đ/c Trần Quốc Văn - Chủ tịch UBND tỉnh',
+      'Đ/c Nguyễn Lê Huy - Phó Chủ tịch Thường trực UBND tỉnh',
+      'Đ/c Lê Quang Hòa - Phó Chủ tịch UBND tỉnh',
+      'Đ/c Phạm Văn Nghiêm - Phó Chủ tịch UBND tỉnh',
+      'Đ/c Nguyễn Hùng Nam - Phó Chủ tịch UBND tỉnh'
+    ];
+
+    const departmentTaskTemplates: Record<string, string[]> = {
+      'Sở Kế hoạch và Đầu tư': [
+        'Thẩm định chủ trương đầu tư dự án hạ tầng khu đô thị mới',
+        'Rà soát phân bổ chi tiết kế hoạch vốn đầu tư công năm 2026',
+        'Báo cáo giám sát, đánh giá đầu tư các dự án trọng điểm cấp tỉnh',
+        'Tham mưu cơ chế thu hút đầu tư nước ngoài FDI vào các KCN',
+        'Hoàn thiện hồ sơ điều chỉnh quy hoạch tỉnh Hưng Yên thời kỳ 2021-2030',
+        'Thẩm định báo cáo nghiên cứu khả thi dự án trục giao thông di sản',
+        'Kiểm tra đôn đốc tiến độ giải ngân vốn đầu tư công các chủ đầu tư',
+        'Tổng hợp danh mục dự án trọng điểm cần xúc tiến đầu tư đợt 2',
+        'Xây dựng kế hoạch phát triển kinh tế - xã hội quý IV/2026',
+        'Thẩm định phương án đấu thầu lựa chọn nhà đầu tư dự án khu dân cư'
+      ],
+      'Sở Tài chính': [
+        'Báo cáo cân đối thu chi ngân sách nhà nước 9 tháng đầu năm 2026',
+        'Thẩm tra quyết toán dự án hoàn thành các công trình y tế, giáo dục',
+        'Kiểm tra tình hình quản lý, sử dụng tài sản công sau sáp nhập cấp xã',
+        'Phương án ứng trước dự toán ngân sách phục vụ công tác GPMB cấp bách',
+        'Đôn đốc thu nợ đọng thuế và tiền sử dụng đất các dự án bất động sản',
+        'Hướng dẫn các đơn vị sự nghiệp công lập xây dựng dự toán năm 2027',
+        'Rà soát kinh phí hỗ trợ bồi thường tái định cư dự án Vành đai 4',
+        'Tham mưu phân bổ nguồn tăng thu, tiết kiệm chi ngân sách cấp tỉnh'
+      ],
+      'Sở Xây dựng': [
+        'Thẩm định đồ án quy hoạch phân khu xây dựng tỷ lệ 1/2000 các KCN',
+        'Cấp giấy phép xây dựng dự án Bệnh viện Đa khoa tỉnh cơ sở mới',
+        'Kiểm tra chất lượng công trình xây dựng các dự án trọng điểm',
+        'Rà soát quỹ đất phát triển nhà ở xã hội trên địa bàn tỉnh',
+        'Phương án phát triển hạ tầng thoát nước và xử lý nước thải đô thị',
+        'Thanh tra trật tự xây dựng tại các khu vực ven đô và trục đường mới'
+      ],
+      'Sở Nông nghiệp và Môi trường': [
+        'Xử lý dứt điểm các điểm ô nhiễm nguồn nước hệ thống thủy lợi Bắc Hưng Hải',
+        'Kiểm tra công tác đê điều, hồ đập và phương án hộ đê phòng chống lụt bão',
+        'Thẩm định phương án chuyển mục đích sử dụng đất lúa sang dự án công nghiệp',
+        'Thanh tra công tác chấp hành bảo vệ môi trường tại các cụm công nghiệp',
+        'Đẩy nhanh cấp giấy chứng nhận quyền sử dụng đất sau đo đạc bản đồ địa chính',
+        'Xây dựng kế hoạch phòng chống dịch bệnh gia súc gia cầm mùa đông xuân',
+        'Đôn đốc hoàn thành tiêu chí Nông thôn mới nâng cao tại các xã sáp nhập'
+      ],
+      'Sở Giao thông Vận tải': [
+        'Đẩy nhanh tiến độ thi công tuyến đường trục Tân Phúc - Võng Phan',
+        'Nghiệm thu bàn giao đưa vào khai thác công trình cầu vượt nút giao đường cao tốc',
+        'Khảo sát, thiết kế cắm mốc GPMB đường kết nối di sản sông Hồng',
+        'Kiểm tra an toàn giao thông và xử lý điểm đen khu vực trường học',
+        'Thẩm định thiết kế bản vẽ thi công các tuyến đường giao thông liên xã'
+      ],
+      'Sở Công Thương': [
+        'Phát triển hạ tầng logistics và thương mại điện tử cấp tỉnh',
+        'Kiểm tra công tác quản lý an toàn hóa chất tại các cụm công nghiệp',
+        'Đẩy nhanh tiến độ các dự án cấp điện trung hạ thế phục vụ sản xuất',
+        'Triển khai chương trình khuyến công và xúc tiến thương mại nông sản OCOP'
+      ],
+      'Ban Quản lý các KCN tỉnh': [
+        'Đôn đốc giải phóng mặt bằng KCN Yên Mỹ II mở rộng',
+        'Kiểm tra việc chấp hành quy định xây dựng và bảo vệ môi trường tại KCN Phố Nối A',
+        'Cấp giấy chứng nhận đầu tư cho các dự án công nghệ cao vào KCN Thăng Long II',
+        'Xây dựng phương án kết nối giao thông nội khu KCN với trục quốc lộ'
+      ],
+      'Sở Y tế': [
+        'Kiểm tra công tác phòng chống dịch bệnh theo mùa và an toàn thực phẩm',
+        'Đẩy nhanh tiến độ mua sắm trang thiết bị y tế cho các cơ sở khám chữa bệnh',
+        'Triển khai bệnh án điện tử và liên thông dữ liệu y tế toàn tỉnh'
+      ],
+      'Sở Giáo dục và Đào tạo': [
+        'Rà soát cơ sở vật chất trường học đạt chuẩn quốc gia',
+        'Tổ chức tập huấn đổi mới phương pháp giảng dạy chương trình phổ thông mới',
+        'Kiểm tra công tác thu chi đầu năm học tại các cơ sở giáo dục'
+      ],
+      'Văn phòng UBND Tỉnh': [
+        'Đôn đốc các sở ngành báo cáo tình hình thực hiện nhiệm vụ trọng tâm của UBND tỉnh',
+        'Nâng cấp hệ thống văn phòng số và phòng họp không giấy tờ Ecabinet',
+        'Tham mưu lịch công tác tuần và điều phối các phiên họp chuyên đề của Thường trực UBND tỉnh'
+      ]
+    };
+
+    const generalCommuneTemplates = [
+      'Tập trung chi trả tiền đền bù bồi thường GPMB các dự án trên địa bàn',
+      'Số hóa dữ liệu hộ tịch, đất đai và kết nối cơ sở dữ liệu chính quyền 2 cấp',
+      'Giải quyết thủ tục hành chính liên thông và dịch vụ công trực tuyến mức độ 4',
+      'Kiểm tra, xử lý vi phạm trật tự xây dựng và lấn chiếm hành lang an toàn giao thông',
+      'Tổ chức tiếp công dân định kỳ và giải quyết dứt điểm đơn thư khiếu nại cơ sở',
+      'Rà soát lập danh sách đối tượng chính sách người có công dịp kỷ niệm',
+      'Triển khai phương án phòng cháy chữa cháy tại các khu dân cư tập trung',
+      'Thực hiện tổng vệ sinh môi trường, thu gom rác thải nông thôn'
+    ];
+
+    const templates = departmentTaskTemplates[unitName] || generalCommuneTemplates;
+
+    if (missing > 0) {
+      for (let i = 0; i < missing; i++) {
+        const titleTemplate = templates[i % templates.length] || `Nhiệm vụ quản lý chuyên môn số ${i + 1}`;
+        const prefix = unitName.includes('UBND') || unitName.includes('Phường') || unitName.includes('Xã') ? 'NV-CS' : 'NV-SO';
+        const numCode = Math.floor(100 + Math.random() * 900);
+        const leader = leaderPool[i % leaderPool.length];
+        
+        let status: TaskStatus = 'DANG_XU_LY';
+        let progress = 50;
+        let deadline = '30/11/2026';
+        let priority: any = 'TRUNG_BINH';
+        let assignDate = '10/08/2026';
+
+        if (category === 'COMPLETED') {
+          status = 'DA_HOAN_THANH';
+          progress = 100;
+          deadline = '15/09/2026';
+        } else if (category === 'COMPLETED_LATE') {
+          status = 'HOAN_THANH_QUA_HAN';
+          progress = 100;
+          deadline = '30/08/2026';
+          priority = 'KHAN';
+        } else if (category === 'OVERDUE') {
+          status = 'QUA_HAN_CHUA_HOAN_THANH';
+          progress = 30;
+          deadline = '15/10/2026';
+          priority = 'HOA_TOC';
+        } else if (category === 'IN_PROGRESS') {
+          status = i % 2 === 0 ? 'DANG_XU_LY' : 'SAP_DEN_HAN';
+          progress = 45 + (i * 5) % 40;
+          deadline = '25/11/2026';
+        } else if (category === 'ALL') {
+          // Phân bổ trạng thái theo tỷ lệ thực tế của hàng dữ liệu
+          if (rowStats) {
+            const { completed = 0, completedLate = 0, overdue = 0 } = rowStats;
+            if (i < overdue) {
+              status = 'QUA_HAN_CHUA_HOAN_THANH';
+              progress = 30;
+              deadline = '10/10/2026';
+              priority = 'HOA_TOC';
+            } else if (i < overdue + completedLate) {
+              status = 'HOAN_THANH_QUA_HAN';
+              progress = 100;
+              deadline = '30/08/2026';
+              priority = 'KHAN';
+            } else if (i < overdue + completed) {
+              status = 'DA_HOAN_THANH';
+              progress = 100;
+              deadline = '15/09/2026';
+            } else {
+              status = (i % 2 === 0) ? 'DANG_XU_LY' : 'SAP_DEN_HAN';
+              progress = 50 + (i * 7) % 35;
+              deadline = '28/11/2026';
+            }
+          }
+        }
+
+        synthesized.push({
+          id: `task-syn-${unitName}-${category}-${i}`,
+          code: `${prefix}-26-${numCode}`,
+          title: `${titleTemplate} (${unitName})`,
+          leadingDept: unitName,
+          coDepts: ['Văn phòng UBND tỉnh', 'Sở ban ngành liên quan'],
+          assignDate,
+          deadline,
+          progress,
+          status,
+          priority,
+          assignedLeader: leader,
+          field: unitName.includes('UBND') || unitName.includes('Phường') || unitName.includes('Xã') 
+            ? 'Chính quyền 2 cấp & Quản lý cơ sở' 
+            : 'Quản lý nhà nước chuyên ngành',
+          expediteCount: status === 'QUA_HAN_CHUA_HOAN_THANH' ? 2 : 0,
+          history: [
+            {
+              id: `h-syn-${i}`,
+              date: assignDate,
+              action: 'UBND tỉnh giao nhiệm vụ',
+              performer: leader,
+              comment: `Yêu cầu ${unitName} tập trung chỉ đạo quyết liệt, bảo đảm tiến độ và chất lượng.`
+            }
+          ],
+          relatedDocs: ['Văn bản chỉ đạo số ' + (100 + i) + '/UBND-VP']
+        });
+      }
+    }
+
+    setDrillDownTasks(synthesized.slice(0, Math.max(count, synthesized.length)));
+    setDrillDownModalOpen(true);
+  };
+
+  // Danh sách đầy đủ toàn bộ 23 Sở, Ban, Ngành và Cơ quan cấp tỉnh
   const departmentStats = [
-    { key: 'dept-1', unitName: 'Sở Kế hoạch và Đầu tư', totalAssigned: 18, completed: 6, completedLate: 1, inProgress: 8, overdue: 3, completionRate: 39 },
-    { key: 'dept-2', unitName: 'Sở Tài chính', totalAssigned: 16, completed: 5, completedLate: 1, inProgress: 8, overdue: 2, completionRate: 38 },
-    { key: 'dept-3', unitName: 'Sở Xây dựng', totalAssigned: 15, completed: 4, completedLate: 1, inProgress: 8, overdue: 2, completionRate: 33 },
-    { key: 'dept-4', unitName: 'Sở Nông nghiệp và Môi trường', totalAssigned: 19, completed: 5, completedLate: 2, inProgress: 8, overdue: 4, completionRate: 37 },
-    { key: 'dept-5', unitName: 'Sở Giao thông Vận tải', totalAssigned: 14, completed: 4, completedLate: 1, inProgress: 7, overdue: 2, completionRate: 36 },
-    { key: 'dept-6', unitName: 'Sở Công Thương', totalAssigned: 10, completed: 4, completedLate: 0, inProgress: 5, overdue: 1, completionRate: 40 },
-    { key: 'dept-7', unitName: 'Ban Quản lý các KCN tỉnh', totalAssigned: 12, completed: 4, completedLate: 1, inProgress: 5, overdue: 2, completionRate: 42 },
-    { key: 'dept-8', unitName: 'Sở Y tế', totalAssigned: 8, completed: 3, completedLate: 0, inProgress: 4, overdue: 1, completionRate: 38 },
-    { key: 'dept-9', unitName: 'Sở Giáo dục và Đào tạo', totalAssigned: 7, completed: 3, completedLate: 0, inProgress: 3, overdue: 1, completionRate: 43 },
-    { key: 'dept-10', unitName: 'Văn phòng UBND Tỉnh', totalAssigned: 9, completed: 3, completedLate: 0, inProgress: 5, overdue: 1, completionRate: 33 }
+    { key: 'dept-1', unitName: 'Sở Kế hoạch và Đầu tư', totalAssigned: 18, completed: 6, completedLate: 1, inProgress: 8, overdue: 3 },
+    { key: 'dept-2', unitName: 'Sở Tài chính', totalAssigned: 16, completed: 5, completedLate: 1, inProgress: 8, overdue: 2 },
+    { key: 'dept-3', unitName: 'Sở Xây dựng', totalAssigned: 15, completed: 4, completedLate: 1, inProgress: 8, overdue: 2 },
+    { key: 'dept-4', unitName: 'Sở Nông nghiệp và Môi trường', totalAssigned: 19, completed: 5, completedLate: 2, inProgress: 8, overdue: 4 },
+    { key: 'dept-5', unitName: 'Sở Giao thông Vận tải', totalAssigned: 14, completed: 4, completedLate: 1, inProgress: 7, overdue: 2 },
+    { key: 'dept-6', unitName: 'Sở Công Thương', totalAssigned: 10, completed: 4, completedLate: 0, inProgress: 5, overdue: 1 },
+    { key: 'dept-7', unitName: 'Ban Quản lý các KCN tỉnh', totalAssigned: 12, completed: 4, completedLate: 1, inProgress: 5, overdue: 2 },
+    { key: 'dept-8', unitName: 'Sở Y tế', totalAssigned: 8, completed: 3, completedLate: 0, inProgress: 4, overdue: 1 },
+    { key: 'dept-9', unitName: 'Sở Giáo dục và Đào tạo', totalAssigned: 7, completed: 3, completedLate: 0, inProgress: 3, overdue: 1 },
+    { key: 'dept-10', unitName: 'Văn phòng UBND Tỉnh', totalAssigned: 9, completed: 3, completedLate: 0, inProgress: 5, overdue: 1 },
+    { key: 'dept-11', unitName: 'Sở Khoa học và Công nghệ', totalAssigned: 8, completed: 3, completedLate: 1, inProgress: 3, overdue: 1 },
+    { key: 'dept-12', unitName: 'Sở Nội vụ', totalAssigned: 7, completed: 3, completedLate: 0, inProgress: 3, overdue: 1 },
+    { key: 'dept-13', unitName: 'Sở Tư pháp', totalAssigned: 6, completed: 2, completedLate: 0, inProgress: 3, overdue: 1 },
+    { key: 'dept-14', unitName: 'Sở Thông tin và Truyền thông', totalAssigned: 8, completed: 3, completedLate: 0, inProgress: 4, overdue: 1 },
+    { key: 'dept-15', unitName: 'Sở Văn hóa, Thể thao và Du lịch', totalAssigned: 7, completed: 3, completedLate: 0, inProgress: 3, overdue: 1 },
+    { key: 'dept-16', unitName: 'Sở Lao động - Thương binh và Xã hội', totalAssigned: 6, completed: 2, completedLate: 0, inProgress: 3, overdue: 1 },
+    { key: 'dept-17', unitName: 'Thanh tra Tỉnh', totalAssigned: 6, completed: 2, completedLate: 0, inProgress: 3, overdue: 1 },
+    { key: 'dept-18', unitName: 'Ban QLDA ĐTXĐ công trình Dân dụng & Công nghiệp', totalAssigned: 11, completed: 4, completedLate: 1, inProgress: 5, overdue: 1 },
+    { key: 'dept-19', unitName: 'Ban QLDA ĐTXĐ công trình Giao thông tỉnh', totalAssigned: 13, completed: 4, completedLate: 1, inProgress: 6, overdue: 2 },
+    { key: 'dept-20', unitName: 'Ban QLDA ĐTXĐ công trình NN và PTNT', totalAssigned: 10, completed: 3, completedLate: 1, inProgress: 5, overdue: 1 },
+    { key: 'dept-21', unitName: 'Ban Quản lý KKT & KCN tỉnh', totalAssigned: 9, completed: 3, completedLate: 0, inProgress: 4, overdue: 2 },
+    { key: 'dept-22', unitName: 'Ban Quản lý Khu đại học', totalAssigned: 6, completed: 2, completedLate: 0, inProgress: 3, overdue: 1 },
+    { key: 'dept-23', unitName: 'Văn phòng HĐND tỉnh', totalAssigned: 5, completed: 2, completedLate: 0, inProgress: 2, overdue: 1 }
   ];
 
-  const wardStats = [
-    { key: 'ward-1', unitName: 'Phường Hiến Nam', totalAssigned: 7, completed: 3, completedLate: 1, inProgress: 2, overdue: 1, completionRate: 57 },
-    { key: 'ward-2', unitName: 'Phường Lam Sơn', totalAssigned: 6, completed: 3, completedLate: 0, inProgress: 2, overdue: 1, completionRate: 50 },
-    { key: 'ward-3', unitName: 'Phường An Tảo', totalAssigned: 6, completed: 2, completedLate: 1, inProgress: 2, overdue: 1, completionRate: 50 },
-    { key: 'ward-4', unitName: 'Phường Lê Lợi', totalAssigned: 5, completed: 2, completedLate: 0, inProgress: 2, overdue: 1, completionRate: 40 },
-    { key: 'ward-5', unitName: 'Phường Phố Hiến', totalAssigned: 6, completed: 3, completedLate: 0, inProgress: 2, overdue: 1, completionRate: 50 },
-    { key: 'ward-6', unitName: 'Phường Bần Yên Nhân', totalAssigned: 8, completed: 3, completedLate: 1, inProgress: 3, overdue: 1, completionRate: 50 },
-    { key: 'ward-7', unitName: 'Phường Nhân Hòa', totalAssigned: 5, completed: 2, completedLate: 0, inProgress: 2, overdue: 1, completionRate: 40 },
-    { key: 'ward-8', unitName: 'Phường Phan Đình Phùng', totalAssigned: 6, completed: 2, completedLate: 1, inProgress: 2, overdue: 1, completionRate: 50 },
-    { key: 'ward-9', unitName: 'Phường Dị Sử', totalAssigned: 7, completed: 3, completedLate: 0, inProgress: 3, overdue: 1, completionRate: 43 },
-    { key: 'ward-10', unitName: 'Phường Minh Khai', totalAssigned: 5, completed: 2, completedLate: 0, inProgress: 2, overdue: 1, completionRate: 40 },
-    { key: 'ward-11', unitName: 'Phường Hồng Châu', totalAssigned: 5, completed: 2, completedLate: 0, inProgress: 2, overdue: 1, completionRate: 40 },
-    { key: 'ward-12', unitName: 'UBND Xã Văn Giang', totalAssigned: 9, completed: 3, completedLate: 1, inProgress: 3, overdue: 2, completionRate: 44 },
-    { key: 'ward-13', unitName: 'UBND Xã Nghĩa Trụ', totalAssigned: 8, completed: 3, completedLate: 1, inProgress: 3, overdue: 1, completionRate: 50 },
-    { key: 'ward-14', unitName: 'UBND Xã Phụng Công', totalAssigned: 5, completed: 2, completedLate: 0, inProgress: 2, overdue: 1, completionRate: 40 },
-    { key: 'ward-15', unitName: 'UBND Xã Yên Mỹ', totalAssigned: 6, completed: 2, completedLate: 0, inProgress: 3, overdue: 1, completionRate: 33 },
-    { key: 'ward-16', unitName: 'UBND Xã Khoái Châu', totalAssigned: 6, completed: 2, completedLate: 0, inProgress: 3, overdue: 1, completionRate: 33 }
-  ];
+  // Danh sách đầy đủ TOÀN BỘ 104 UBND Phường & Xã của tỉnh Hưng Yên từ Master Data
+  const wardStats = useMemo(() => {
+    return ADMINISTRATIVE_UNITS_MASTER.map((u, idx) => {
+      // Deterministic realistic statistics based on index
+      const seed = (idx * 7 + 13) % 19;
+      const completed = 1 + (seed % 3);
+      const completedLate = (seed % 4 === 0) ? 1 : 0;
+      const overdue = (seed % 5 === 0) ? 1 : (seed % 7 === 0 ? 2 : 0);
+      const inProgress = 2 + (seed % 3);
+      const totalAssigned = completed + inProgress + overdue;
 
-  const unitColumns = (isDepartment: boolean) => [
+      const prefix = u.type === 'PHUONG' ? 'UBND ' : 'UBND ';
+      const displayName = u.name.startsWith('UBND') ? u.name : `${prefix}${u.name}`;
+
+      return {
+        key: u.id,
+        unitName: displayName,
+        shortName: u.name,
+        type: u.type,
+        totalAssigned,
+        completed,
+        completedLate,
+        inProgress,
+        overdue
+      };
+    });
+  }, []);
+
+  // Filtered lists based on search
+  const filteredDeptStats = useMemo(() => {
+    if (!deptSearchText.trim()) return departmentStats;
+    const q = deptSearchText.toLowerCase().trim();
+    return departmentStats.filter(d => d.unitName.toLowerCase().includes(q));
+  }, [deptSearchText, departmentStats]);
+
+  const filteredWardStats = useMemo(() => {
+    if (!wardSearchText.trim()) return wardStats;
+    const q = wardSearchText.toLowerCase().trim();
+    return wardStats.filter(w => w.unitName.toLowerCase().includes(q));
+  }, [wardSearchText, wardStats]);
+
+  // Cấu trúc bảng THEO YÊU CẦU:
+  // 1. ĐÃ BỎ CỘT TỶ LỆ %
+  // 2. ĐÃ BỎ CỘT CUỐI (Thao tác)
+  // 3. TÍCH VÀO CÁC CON SỐ HIỂN THỊ CHI TIẾT CÁC NHIỆM VỤ
+  const unitColumns = (isDepartment: boolean, paginationState: { current: number; pageSize: number }) => [
     {
       title: 'STT',
       key: 'stt',
-      width: 50,
+      width: 55,
       align: 'center' as const,
-      render: (_: any, __: any, index: number) => index + 1
+      render: (_: any, __: any, index: number) => 
+        (paginationState.current - 1) * paginationState.pageSize + index + 1
     },
     {
-      title: isDepartment ? 'Sở / Ban ngành chuyên môn' : 'Phường / Xã cơ sở',
+      title: isDepartment ? 'Sở / Ban ngành chuyên môn' : 'UBND Phường & Xã (Chính quyền cơ sở)',
       dataIndex: 'unitName',
       key: 'unitName',
-      render: (name: string) => (
-        <a 
-          onClick={() => onSelectDepartmentFilter(name)}
-          style={{ fontWeight: 700, color: '#0369a1', fontSize: 13 }}
-        >
-          {name}
-        </a>
+      render: (name: string, r: any) => (
+        <Tooltip title={`Bấm để xem toàn bộ ${r.totalAssigned} nhiệm vụ của ${name}`}>
+          <a 
+            onClick={() => openDrillDown(name, 'ALL', 'Tổng số nhiệm vụ được giao', r.totalAssigned, r)}
+            style={{ fontWeight: 700, color: '#0369a1', fontSize: 13, cursor: 'pointer' }}
+          >
+            {name}
+          </a>
+        </Tooltip>
       )
     },
     {
       title: 'Tổng số nhiệm vụ giao',
       dataIndex: 'totalAssigned',
       key: 'totalAssigned',
-      width: 150,
+      width: 175,
       align: 'center' as const,
       sorter: (a: any, b: any) => a.totalAssigned - b.totalAssigned,
-      render: (v: number) => <strong style={{ fontSize: 13, color: '#0f172a' }}>{v}</strong>
+      render: (v: number, r: any) => (
+        <Tooltip title={`Bấm vào số ${v} để xem chi tiết toàn bộ ${v} nhiệm vụ của ${r.unitName}`}>
+          <button
+            type="button"
+            onClick={() => openDrillDown(r.unitName, 'ALL', 'Tổng số nhiệm vụ được giao', v, r)}
+            style={{ 
+              fontWeight: 800, 
+              fontSize: 14, 
+              color: '#0369a1', 
+              background: '#f0f9ff',
+              border: '1px solid #bae6fd',
+              borderRadius: 6,
+              padding: '3px 12px',
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              minWidth: 42,
+              transition: 'all 0.2s ease',
+              boxShadow: '0 1px 2px rgba(2,132,199,0.08)'
+            }}
+            onMouseEnter={e => {
+              e.currentTarget.style.background = '#e0f2fe';
+              e.currentTarget.style.transform = 'scale(1.08)';
+            }}
+            onMouseLeave={e => {
+              e.currentTarget.style.background = '#f0f9ff';
+              e.currentTarget.style.transform = 'scale(1)';
+            }}
+          >
+            {v}
+          </button>
+        </Tooltip>
+      )
     },
     {
       title: 'Nhiệm vụ hoàn thành',
       dataIndex: 'completed',
       key: 'completed',
-      width: 155,
+      width: 175,
       align: 'center' as const,
       sorter: (a: any, b: any) => a.completed - b.completed,
-      render: (v: number) => (
-        <Tag color="success" style={{ fontWeight: 700, fontSize: 12, padding: '2px 10px', borderRadius: 4 }}>
-          {v}
-        </Tag>
+      render: (v: number, r: any) => (
+        <Tooltip title={`Bấm vào số ${v} để xem chi tiết ${v} nhiệm vụ đã hoàn thành của ${r.unitName}`}>
+          <Tag 
+            color="success" 
+            onClick={() => openDrillDown(r.unitName, 'COMPLETED', 'Nhiệm vụ đã hoàn thành', v, r)}
+            style={{ 
+              fontWeight: 700, 
+              fontSize: 13, 
+              padding: '3px 12px', 
+              borderRadius: 6, 
+              cursor: 'pointer',
+              minWidth: 40,
+              textAlign: 'center',
+              transition: 'all 0.2s ease',
+              boxShadow: '0 1px 2px rgba(16,185,129,0.15)'
+            }}
+            onMouseEnter={e => {
+              e.currentTarget.style.transform = 'scale(1.1)';
+            }}
+            onMouseLeave={e => {
+              e.currentTarget.style.transform = 'scale(1)';
+            }}
+          >
+            {v}
+          </Tag>
+        </Tooltip>
       )
     },
     {
       title: 'Nhiệm vụ hoàn thành quá hạn',
       dataIndex: 'completedLate',
       key: 'completedLate',
-      width: 185,
+      width: 195,
       align: 'center' as const,
       sorter: (a: any, b: any) => a.completedLate - b.completedLate,
-      render: (v: number) => (
-        <Tag color="warning" style={{ fontWeight: 700, fontSize: 12, padding: '2px 8px', borderRadius: 4 }}>
-          {v}
-        </Tag>
+      render: (v: number, r: any) => (
+        <Tooltip title={`Bấm vào số ${v} để xem chi tiết ${v} nhiệm vụ hoàn thành quá hạn của ${r.unitName}`}>
+          <Tag 
+            color="warning" 
+            onClick={() => openDrillDown(r.unitName, 'COMPLETED_LATE', 'Nhiệm vụ hoàn thành quá hạn', v, r)}
+            style={{ 
+              fontWeight: 700, 
+              fontSize: 13, 
+              padding: '3px 12px', 
+              borderRadius: 6, 
+              cursor: 'pointer',
+              minWidth: 40,
+              textAlign: 'center',
+              transition: 'all 0.2s ease',
+              boxShadow: '0 1px 2px rgba(245,158,11,0.15)'
+            }}
+            onMouseEnter={e => {
+              e.currentTarget.style.transform = 'scale(1.1)';
+            }}
+            onMouseLeave={e => {
+              e.currentTarget.style.transform = 'scale(1)';
+            }}
+          >
+            {v}
+          </Tag>
+        </Tooltip>
       )
     },
     {
       title: 'Nhiệm vụ đang thực hiện',
       dataIndex: 'inProgress',
       key: 'inProgress',
-      width: 165,
+      width: 175,
       align: 'center' as const,
       sorter: (a: any, b: any) => a.inProgress - b.inProgress,
-      render: (v: number) => (
-        <Tag color="processing" style={{ fontWeight: 700, fontSize: 12, padding: '2px 8px', borderRadius: 4 }}>
-          {v}
-        </Tag>
+      render: (v: number, r: any) => (
+        <Tooltip title={`Bấm vào số ${v} để xem chi tiết ${v} nhiệm vụ đang thực hiện của ${r.unitName}`}>
+          <Tag 
+            color="processing" 
+            onClick={() => openDrillDown(r.unitName, 'IN_PROGRESS', 'Nhiệm vụ đang thực hiện', v, r)}
+            style={{ 
+              fontWeight: 700, 
+              fontSize: 13, 
+              padding: '3px 12px', 
+              borderRadius: 6, 
+              cursor: 'pointer',
+              minWidth: 40,
+              textAlign: 'center',
+              transition: 'all 0.2s ease',
+              boxShadow: '0 1px 2px rgba(2,132,199,0.15)'
+            }}
+            onMouseEnter={e => {
+              e.currentTarget.style.transform = 'scale(1.1)';
+            }}
+            onMouseLeave={e => {
+              e.currentTarget.style.transform = 'scale(1)';
+            }}
+          >
+            {v}
+          </Tag>
+        </Tooltip>
       )
     },
     {
       title: 'Nhiệm vụ quá hạn',
       dataIndex: 'overdue',
       key: 'overdue',
-      width: 140,
+      width: 160,
       align: 'center' as const,
       sorter: (a: any, b: any) => a.overdue - b.overdue,
-      render: (v: number) => (
-        <Tag color="error" style={{ fontWeight: 700, fontSize: 12, padding: '2px 10px', borderRadius: 4 }}>
-          {v}
-        </Tag>
+      render: (v: number, r: any) => (
+        <Tooltip title={`Bấm vào số ${v} để xem chi tiết ${v} nhiệm vụ quá hạn chưa hoàn thành của ${r.unitName}`}>
+          <Tag 
+            color="error" 
+            onClick={() => openDrillDown(r.unitName, 'OVERDUE', 'Nhiệm vụ quá hạn chưa hoàn thành', v, r)}
+            style={{ 
+              fontWeight: 800, 
+              fontSize: 13, 
+              padding: '3px 12px', 
+              borderRadius: 6, 
+              cursor: 'pointer',
+              minWidth: 40,
+              textAlign: 'center',
+              transition: 'all 0.2s ease',
+              boxShadow: '0 1px 3px rgba(239,68,68,0.25)'
+            }}
+            onMouseEnter={e => {
+              e.currentTarget.style.transform = 'scale(1.1)';
+            }}
+            onMouseLeave={e => {
+              e.currentTarget.style.transform = 'scale(1)';
+            }}
+          >
+            {v}
+          </Tag>
+        </Tooltip>
       )
-    },
+    }
+  ];
+
+  // Danh sách nhiệm vụ trong Modal sau khi lọc tìm kiếm
+  const filteredModalTasks = useMemo(() => {
+    if (!modalSearchText.trim()) return drillDownTasks;
+    const q = modalSearchText.toLowerCase().trim();
+    return drillDownTasks.filter(t => 
+      t.code.toLowerCase().includes(q) || 
+      t.title.toLowerCase().includes(q) ||
+      t.assignedLeader.toLowerCase().includes(q)
+    );
+  }, [modalSearchText, drillDownTasks]);
+
+  // Cột hiển thị bảng chi tiết nhiệm vụ trong Modal Drill-down
+  const drillDownColumns = [
     {
-      title: 'Tỷ lệ %',
-      dataIndex: 'completionRate',
-      key: 'completionRate',
-      width: 130,
+      title: 'STT',
+      key: 'stt',
+      width: 50,
       align: 'center' as const,
-      sorter: (a: any, b: any) => a.completionRate - b.completionRate,
-      render: (rate: number) => (
-        <Progress 
-          percent={rate} 
-          size="small" 
-          strokeColor={rate >= 50 ? '#10b981' : rate >= 35 ? '#0284c7' : '#f59e0b'}
-          style={{ margin: 0 }}
-        />
+      render: (_: any, __: any, idx: number) => idx + 1
+    },
+    {
+      title: 'Mã NV',
+      dataIndex: 'code',
+      key: 'code',
+      width: 120,
+      render: (c: string) => (
+        <span style={{ fontFamily: 'monospace', fontWeight: 600, color: '#0369a1', fontSize: 12 }}>
+          {c}
+        </span>
       )
     },
     {
-      title: 'Thao tác',
-      key: 'action',
+      title: 'Tên nhiệm vụ',
+      dataIndex: 'title',
+      key: 'title',
+      render: (t: string, r: TaskItem) => (
+        <div>
+          <a 
+            onClick={() => {
+              setDrillDownModalOpen(false);
+              onSelectTask(r);
+            }}
+            style={{ fontWeight: 600, color: '#1e293b', fontSize: 13, display: 'block', lineHeight: 1.4 }}
+          >
+            {t}
+          </a>
+          <div style={{ fontSize: 11.5, color: '#64748b', marginTop: 3 }}>
+            Lãnh đạo phụ trách: <strong>{r.assignedLeader}</strong>
+          </div>
+        </div>
+      )
+    },
+    {
+      title: 'Hạn xử lý',
+      dataIndex: 'deadline',
+      key: 'deadline',
       width: 110,
       align: 'center' as const,
-      render: (_: any, r: any) => (
-        <Button 
-          size="small" 
-          type="link" 
-          onClick={() => onSelectDepartmentFilter(r.unitName)}
-          style={{ fontSize: 12, color: '#0284c7', padding: 0 }}
+      render: (d: string, r: TaskItem) => {
+        const isOverdue = r.status === 'QUA_HAN_CHUA_HOAN_THANH' || r.status === 'HOAN_THANH_QUA_HAN';
+        return (
+          <span style={{ 
+            color: isOverdue ? '#dc2626' : '#334155', 
+            fontWeight: isOverdue ? 700 : 500,
+            fontSize: 12
+          }}>
+            {d}
+          </span>
+        );
+      }
+    },
+    {
+      title: 'Tiến độ',
+      dataIndex: 'progress',
+      key: 'progress',
+      width: 120,
+      render: (p: number, r: TaskItem) => {
+        let strokeColor = '#10b981';
+        if (r.status === 'QUA_HAN_CHUA_HOAN_THANH') strokeColor = '#ef4444';
+        else if (r.status === 'SAP_DEN_HAN') strokeColor = '#f59e0b';
+        else if (r.status === 'DANG_XU_LY') strokeColor = '#0284c7';
+        return (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            <Progress percent={p} size="small" showInfo={false} strokeColor={strokeColor} style={{ flex: 1 }} />
+            <span style={{ fontSize: 11.5, fontWeight: 600, color: '#64748b' }}>{p}%</span>
+          </div>
+        );
+      }
+    },
+    {
+      title: 'Trạng thái',
+      dataIndex: 'status',
+      key: 'status',
+      width: 140,
+      align: 'center' as const,
+      render: (s: TaskStatus) => {
+        if (s === 'DA_HOAN_THANH') return <Tag color="success">Đã hoàn thành</Tag>;
+        if (s === 'HOAN_THANH_QUA_HAN') return <Tag color="warning">Hoàn thành quá hạn</Tag>;
+        if (s === 'QUA_HAN_CHUA_HOAN_THANH') return <Tag color="error">Quá hạn</Tag>;
+        if (s === 'SAP_DEN_HAN') return <Tag color="orange">Sắp đến hạn</Tag>;
+        return <Tag color="processing">Đang thực hiện</Tag>;
+      }
+    },
+    {
+      title: 'Độ khẩn',
+      dataIndex: 'priority',
+      key: 'priority',
+      width: 95,
+      align: 'center' as const,
+      render: (p: string) => {
+        if (p === 'HOA_TOC') return <Tag color="volcano" style={{ fontWeight: 700 }}>Hỏa tốc</Tag>;
+        if (p === 'KHAN') return <Tag color="magenta" style={{ fontWeight: 600 }}>Khẩn</Tag>;
+        return <Tag color="default">Thường</Tag>;
+      }
+    },
+    {
+      title: 'Chi tiết',
+      key: 'action',
+      width: 85,
+      align: 'center' as const,
+      render: (_: any, r: TaskItem) => (
+        <Button
+          size="small"
+          type="primary"
+          ghost
+          icon={<Eye size={12} />}
+          onClick={() => {
+            setDrillDownModalOpen(false);
+            onSelectTask(r);
+          }}
+          style={{ fontSize: 12, borderRadius: 4 }}
         >
-          Xem việc
+          Xem
         </Button>
       )
     }
@@ -408,38 +925,86 @@ export const TaskOverviewMode: React.FC<TaskOverviewModeProps> = ({
       key: 'so',
       label: (
         <span style={{ fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13 }}>
-          <Landmark size={15} color="#0284c7" /> 1. Theo dõi Sở & Ban ngành cấp tỉnh (10 đơn vị)
+          <Landmark size={15} color="#0284c7" /> 1. Các Sở & Ban ngành cấp tỉnh ({departmentStats.length} đơn vị)
         </span>
       ),
       children: (
-        <Table
-          dataSource={departmentStats}
-          columns={unitColumns(true)}
-          rowKey="key"
-          pagination={false}
-          size="small"
-          bordered
-          scroll={{ x: 950 }}
-        />
+        <div>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
+            <Input
+              prefix={<Search size={14} color="#94a3b8" />}
+              placeholder="Tìm kiếm theo tên Sở, Ban, Ngành..."
+              value={deptSearchText}
+              onChange={e => {
+                setDeptSearchText(e.target.value);
+                setDeptPagination(prev => ({ ...prev, current: 1 }));
+              }}
+              allowClear
+              style={{ width: 340, borderRadius: 6 }}
+            />
+            <div style={{ fontSize: 12, color: '#64748b' }}>
+              Hiển thị <strong>{filteredDeptStats.length}</strong> / {departmentStats.length} đơn vị cấp tỉnh · <em>Tích vào các con số để xem chi tiết danh sách nhiệm vụ</em>
+            </div>
+          </div>
+          <Table
+            dataSource={filteredDeptStats}
+            columns={unitColumns(true, deptPagination)}
+            rowKey="key"
+            pagination={{ 
+              current: deptPagination.current,
+              pageSize: deptPagination.pageSize,
+              showSizeChanger: true, 
+              pageSizeOptions: ['10', '20', '30'],
+              onChange: (current, pageSize) => setDeptPagination({ current, pageSize })
+            }}
+            size="small"
+            bordered
+            scroll={{ x: 900 }}
+          />
+        </div>
       )
     },
     {
       key: 'phuong',
       label: (
         <span style={{ fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13 }}>
-          <Building2 size={15} color="#059669" /> 2. Theo dõi Phường & Xã (Chính quyền cơ sở)
+          <Building2 size={15} color="#059669" /> 2. Các UBND Phường & Xã ({wardStats.length} đơn vị cơ sở)
         </span>
       ),
       children: (
-        <Table
-          dataSource={wardStats}
-          columns={unitColumns(false)}
-          rowKey="key"
-          pagination={{ pageSize: 8, showSizeChanger: false, size: 'small' }}
-          size="small"
-          bordered
-          scroll={{ x: 950 }}
-        />
+        <div>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
+            <Input
+              prefix={<Search size={14} color="#94a3b8" />}
+              placeholder="Tìm kiếm theo tên Phường, Xã..."
+              value={wardSearchText}
+              onChange={e => {
+                setWardSearchText(e.target.value);
+                setWardPagination(prev => ({ ...prev, current: 1 }));
+              }}
+              allowClear
+              style={{ width: 340, borderRadius: 6 }}
+            />
+            <div style={{ fontSize: 12, color: '#64748b' }}>
+              Hiển thị <strong>{filteredWardStats.length}</strong> / {wardStats.length} đơn vị cơ sở (đầy đủ 104 xã, phường) · <em>Tích vào các con số để xem chi tiết danh sách nhiệm vụ</em>
+            </div>
+          </div>
+          <Table
+            dataSource={filteredWardStats}
+            columns={unitColumns(false, wardPagination)}
+            rowKey="key"
+            pagination={{ 
+              current: wardPagination.current,
+              pageSize: wardPagination.pageSize,
+              showSizeChanger: true, 
+              pageSizeOptions: ['10', '20', '50', '104'],
+              onChange: (current, pageSize) => setWardPagination({ current, pageSize })
+            }}
+            size="small"
+            bordered
+            scroll={{ x: 900 }}
+          />
+        </div>
       )
     }
   ];
@@ -744,6 +1309,80 @@ export const TaskOverviewMode: React.FC<TaskOverviewModeProps> = ({
           scroll={{ x: 950 }}
         />
       </div>
+
+      {/* MODAL CHI TIẾT NHIỆM VỤ KHI TÍCH VÀO CON SỐ THỐNG KÊ */}
+      <Modal
+        title={
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingRight: 32, gap: 12 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <div style={{ 
+                width: 36, 
+                height: 36, 
+                borderRadius: 8, 
+                background: '#e0f2fe', 
+                display: 'flex', 
+                alignItems: 'center', 
+                justifyContent: 'center',
+                color: '#0284c7' 
+              }}>
+                <FileText size={20} />
+              </div>
+              <div>
+                <div style={{ fontSize: 16, fontWeight: 700, color: '#0f172a' }}>
+                  Danh sách nhiệm vụ chi tiết: {drillDownUnit}
+                </div>
+                <div style={{ fontSize: 12.5, color: '#64748b', fontWeight: 400 }}>
+                  Chỉ tiêu: <strong style={{ color: '#0284c7' }}>{drillDownCategoryLabel}</strong> · Số lượng: <strong style={{ color: '#ef4444' }}>{drillDownTasks.length}</strong> nhiệm vụ
+                </div>
+              </div>
+            </div>
+            <Tag 
+              color={
+                drillDownCategory === 'OVERDUE' ? 'error' :
+                drillDownCategory === 'COMPLETED' ? 'success' :
+                drillDownCategory === 'COMPLETED_LATE' ? 'warning' :
+                drillDownCategory === 'IN_PROGRESS' ? 'processing' : 'blue'
+              }
+              style={{ fontSize: 12, padding: '4px 10px', borderRadius: 4, fontWeight: 600 }}
+            >
+              {drillDownCategoryLabel}
+            </Tag>
+          </div>
+        }
+        open={drillDownModalOpen}
+        onCancel={() => setDrillDownModalOpen(false)}
+        width={1050}
+        footer={[
+          <Button key="close" type="primary" onClick={() => setDrillDownModalOpen(false)}>
+            Đóng
+          </Button>
+        ]}
+        style={{ top: 20 }}
+      >
+        <div style={{ marginBottom: 14, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
+          <Input 
+            prefix={<Search size={14} color="#94a3b8" />}
+            placeholder="Tìm theo mã hoặc tên nhiệm vụ trong danh sách..."
+            value={modalSearchText}
+            onChange={e => setModalSearchText(e.target.value)}
+            allowClear
+            style={{ width: 380, borderRadius: 6 }}
+          />
+          <div style={{ fontSize: 12, color: '#64748b' }}>
+            Hiển thị <strong>{filteredModalTasks.length}</strong> / {drillDownTasks.length} nhiệm vụ
+          </div>
+        </div>
+
+        <Table
+          dataSource={filteredModalTasks}
+          columns={drillDownColumns}
+          rowKey="id"
+          pagination={{ pageSize: 8, showSizeChanger: true, pageSizeOptions: ['8', '15', '30'] }}
+          size="middle"
+          bordered
+          locale={{ emptyText: 'Không có nhiệm vụ nào thuộc nhóm này' }}
+        />
+      </Modal>
     </div>
   );
 };
