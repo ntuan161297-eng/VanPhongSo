@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Row, Col, Table, Progress, Tag, Button, Select, Space, Tabs, Card, Modal, Input, Tooltip } from 'antd';
+import { Row, Col, Table, Progress, Tag, Button, Select, Space, Tabs, Card, Modal, Input, Tooltip, Segmented } from 'antd';
 import { 
   ResponsiveContainer, 
   PieChart, 
@@ -33,6 +33,7 @@ import {
 import { useNavigate } from 'react-router-dom';
 import { TaskItem, TaskStatus } from '../../types';
 import { ADMINISTRATIVE_UNITS_MASTER } from '../../data/administrativeUnits';
+import { OrganizationService } from '../../services/organizationService';
 import { KPICard } from '../../components/common/KPICard';
 import { ExecutiveBanner } from '../../components/common/ExecutiveBanner';
 import { FEATURED_TASKS_MOCK } from '../../mocks/tasks.mock';
@@ -262,6 +263,7 @@ export const TaskOverviewMode: React.FC<TaskOverviewModeProps> = ({
   // States for Search, Pagination & Drilldown
   const [deptSearchText, setDeptSearchText] = useState('');
   const [wardSearchText, setWardSearchText] = useState('');
+  const [deptSubFilter, setDeptSubFilter] = useState<'ALL' | '10_DEPTS' | 'AGENCIES'>('ALL');
   const [deptPagination, setDeptPagination] = useState({ current: 1, pageSize: 10 });
   const [wardPagination, setWardPagination] = useState({ current: 1, pageSize: 10 });
 
@@ -291,11 +293,17 @@ export const TaskOverviewMode: React.FC<TaskOverviewModeProps> = ({
       return;
     }
 
-    // Filter tasks from current tasks prop
-    const unitTasks = tasks.filter(t => 
-      t.leadingDept.toLowerCase().includes(unitName.toLowerCase()) || 
-      unitName.toLowerCase().includes(t.leadingDept.toLowerCase())
-    );
+    // Filter tasks from current tasks prop by matching full name, shortName or normalized
+    const cleanUnit = unitName.replace(' tỉnh Hưng Yên', '').toLowerCase();
+    const shortUnit = rowStats?.shortName ? rowStats.shortName.toLowerCase() : '';
+
+    const unitTasks = tasks.filter(t => {
+      const ld = t.leadingDept.toLowerCase();
+      return ld.includes(unitName.toLowerCase()) || 
+        unitName.toLowerCase().includes(ld) ||
+        (cleanUnit && (ld.includes(cleanUnit) || cleanUnit.includes(ld))) ||
+        (shortUnit && (ld.includes(shortUnit) || shortUnit.includes(ld)));
+    });
     
     let filtered: TaskItem[] = [];
     if (category === 'ALL') {
@@ -323,17 +331,33 @@ export const TaskOverviewMode: React.FC<TaskOverviewModeProps> = ({
     ];
 
     const departmentTaskTemplates: Record<string, string[]> = {
-      'Sở Kế hoạch và Đầu tư': [
-        'Thẩm định chủ trương đầu tư dự án hạ tầng khu đô thị mới',
-        'Rà soát phân bổ chi tiết kế hoạch vốn đầu tư công năm 2026',
-        'Báo cáo giám sát, đánh giá đầu tư các dự án trọng điểm cấp tỉnh',
-        'Tham mưu cơ chế thu hút đầu tư nước ngoài FDI vào các KCN',
-        'Hoàn thiện hồ sơ điều chỉnh quy hoạch tỉnh Hưng Yên thời kỳ 2021-2030',
-        'Thẩm định báo cáo nghiên cứu khả thi dự án trục giao thông di sản',
-        'Kiểm tra đôn đốc tiến độ giải ngân vốn đầu tư công các chủ đầu tư',
-        'Tổng hợp danh mục dự án trọng điểm cần xúc tiến đầu tư đợt 2',
-        'Xây dựng kế hoạch phát triển kinh tế - xã hội quý IV/2026',
-        'Thẩm định phương án đấu thầu lựa chọn nhà đầu tư dự án khu dân cư'
+      'Sở Công Thương': [
+        'Phát triển hạ tầng logistics và thương mại điện tử cấp tỉnh',
+        'Kiểm tra công tác quản lý an toàn hóa chất tại các cụm công nghiệp',
+        'Đẩy nhanh tiến độ các dự án cấp điện trung hạ thế phục vụ sản xuất',
+        'Triển khai chương trình khuyến công và xúc tiến thương mại nông sản OCOP'
+      ],
+      'Sở Giáo dục và Đào tạo': [
+        'Rà soát cơ sở vật chất trường học đạt chuẩn quốc gia',
+        'Tổ chức tập huấn đổi mới phương pháp giảng dạy chương trình phổ thông mới',
+        'Kiểm tra công tác thu chi đầu năm học tại các cơ sở giáo dục'
+      ],
+      'Sở Khoa học và Công nghệ': [
+        'Nghiệm thu các đề tài nghiên cứu ứng dụng công nghệ sinh học nông nghiệp',
+        'Hỗ trợ đăng ký bảo hộ sở hữu trí tuệ và nhãn hiệu tập thể đặc sản địa phương',
+        'Triển khai đề án chuyển đổi số và phát triển chính quyền điện tử tỉnh'
+      ],
+      'Sở Nội vụ': [
+        'Sắp xếp tổ chức bộ máy và vị trí việc làm sau sáp nhập chính quyền 2 cấp',
+        'Thực hiện kiểm tra công vụ và kỷ luật kỷ cương hành chính định kỳ',
+        'Đẩy nhanh tinh giản biên chế và tuyển dụng công chức chuyên môn đợt 2'
+      ],
+      'Sở Nông nghiệp và Môi trường': [
+        'Xử lý dứt điểm các điểm ô nhiễm nguồn nước hệ thống thủy lợi Bắc Hưng Hải',
+        'Kiểm tra công tác đê điều, hồ đập và phương án hộ đê phòng chống lụt bão',
+        'Thẩm định phương án chuyển mục đích sử dụng đất lúa sang dự án công nghiệp',
+        'Thanh tra công tác chấp hành bảo vệ môi trường tại các cụm công nghiệp',
+        'Đẩy nhanh cấp giấy chứng nhận quyền sử dụng đất sau đo đạc bản đồ địa chính'
       ],
       'Sở Tài chính': [
         'Báo cáo cân đối thu chi ngân sách nhà nước 9 tháng đầu năm 2026',
@@ -341,60 +365,69 @@ export const TaskOverviewMode: React.FC<TaskOverviewModeProps> = ({
         'Kiểm tra tình hình quản lý, sử dụng tài sản công sau sáp nhập cấp xã',
         'Phương án ứng trước dự toán ngân sách phục vụ công tác GPMB cấp bách',
         'Đôn đốc thu nợ đọng thuế và tiền sử dụng đất các dự án bất động sản',
-        'Hướng dẫn các đơn vị sự nghiệp công lập xây dựng dự toán năm 2027',
-        'Rà soát kinh phí hỗ trợ bồi thường tái định cư dự án Vành đai 4',
-        'Tham mưu phân bổ nguồn tăng thu, tiết kiệm chi ngân sách cấp tỉnh'
+        'Rà soát kinh phí hỗ trợ bồi thường tái định cư dự án Vành đai 4'
+      ],
+      'Sở Tư pháp': [
+        'Thẩm định dự thảo Nghị quyết của HĐND tỉnh và Quyết định của UBND tỉnh',
+        'Kiểm tra, rà soát hệ thống văn bản quy phạm pháp luật định kỳ năm 2026',
+        'Tăng cường quản lý nhà nước về công chứng, chứng thực và trợ giúp pháp lý'
+      ],
+      'Sở Văn hóa, Thể thao và Du lịch': [
+        'Lập hồ sơ khoa học đề nghị xếp hạng di tích quốc gia đặc biệt',
+        'Tổ chức tuần lễ văn hóa du lịch và quảng bá Phố Hiến',
+        'Kiểm tra hoạt động kinh doanh dịch vụ văn hóa, thể thao trên địa bàn'
       ],
       'Sở Xây dựng': [
         'Thẩm định đồ án quy hoạch phân khu xây dựng tỷ lệ 1/2000 các KCN',
         'Cấp giấy phép xây dựng dự án Bệnh viện Đa khoa tỉnh cơ sở mới',
         'Kiểm tra chất lượng công trình xây dựng các dự án trọng điểm',
         'Rà soát quỹ đất phát triển nhà ở xã hội trên địa bàn tỉnh',
-        'Phương án phát triển hạ tầng thoát nước và xử lý nước thải đô thị',
-        'Thanh tra trật tự xây dựng tại các khu vực ven đô và trục đường mới'
-      ],
-      'Sở Nông nghiệp và Môi trường': [
-        'Xử lý dứt điểm các điểm ô nhiễm nguồn nước hệ thống thủy lợi Bắc Hưng Hải',
-        'Kiểm tra công tác đê điều, hồ đập và phương án hộ đê phòng chống lụt bão',
-        'Thẩm định phương án chuyển mục đích sử dụng đất lúa sang dự án công nghiệp',
-        'Thanh tra công tác chấp hành bảo vệ môi trường tại các cụm công nghiệp',
-        'Đẩy nhanh cấp giấy chứng nhận quyền sử dụng đất sau đo đạc bản đồ địa chính',
-        'Xây dựng kế hoạch phòng chống dịch bệnh gia súc gia cầm mùa đông xuân',
-        'Đôn đốc hoàn thành tiêu chí Nông thôn mới nâng cao tại các xã sáp nhập'
-      ],
-      'Sở Giao thông Vận tải': [
-        'Đẩy nhanh tiến độ thi công tuyến đường trục Tân Phúc - Võng Phan',
-        'Nghiệm thu bàn giao đưa vào khai thác công trình cầu vượt nút giao đường cao tốc',
-        'Khảo sát, thiết kế cắm mốc GPMB đường kết nối di sản sông Hồng',
-        'Kiểm tra an toàn giao thông và xử lý điểm đen khu vực trường học',
-        'Thẩm định thiết kế bản vẽ thi công các tuyến đường giao thông liên xã'
-      ],
-      'Sở Công Thương': [
-        'Phát triển hạ tầng logistics và thương mại điện tử cấp tỉnh',
-        'Kiểm tra công tác quản lý an toàn hóa chất tại các cụm công nghiệp',
-        'Đẩy nhanh tiến độ các dự án cấp điện trung hạ thế phục vụ sản xuất',
-        'Triển khai chương trình khuyến công và xúc tiến thương mại nông sản OCOP'
-      ],
-      'Ban Quản lý các KCN tỉnh': [
-        'Đôn đốc giải phóng mặt bằng KCN Yên Mỹ II mở rộng',
-        'Kiểm tra việc chấp hành quy định xây dựng và bảo vệ môi trường tại KCN Phố Nối A',
-        'Cấp giấy chứng nhận đầu tư cho các dự án công nghệ cao vào KCN Thăng Long II',
-        'Xây dựng phương án kết nối giao thông nội khu KCN với trục quốc lộ'
+        'Phương án phát triển hạ tầng thoát nước và xử lý nước thải đô thị'
       ],
       'Sở Y tế': [
         'Kiểm tra công tác phòng chống dịch bệnh theo mùa và an toàn thực phẩm',
         'Đẩy nhanh tiến độ mua sắm trang thiết bị y tế cho các cơ sở khám chữa bệnh',
         'Triển khai bệnh án điện tử và liên thông dữ liệu y tế toàn tỉnh'
       ],
-      'Sở Giáo dục và Đào tạo': [
-        'Rà soát cơ sở vật chất trường học đạt chuẩn quốc gia',
-        'Tổ chức tập huấn đổi mới phương pháp giảng dạy chương trình phổ thông mới',
-        'Kiểm tra công tác thu chi đầu năm học tại các cơ sở giáo dục'
-      ],
-      'Văn phòng UBND Tỉnh': [
+      'Văn phòng UBND tỉnh': [
         'Đôn đốc các sở ngành báo cáo tình hình thực hiện nhiệm vụ trọng tâm của UBND tỉnh',
         'Nâng cấp hệ thống văn phòng số và phòng họp không giấy tờ Ecabinet',
         'Tham mưu lịch công tác tuần và điều phối các phiên họp chuyên đề của Thường trực UBND tỉnh'
+      ],
+      'Văn phòng HĐND tỉnh': [
+        'Chuẩn bị nội dung phục vụ kỳ họp thường lệ cuối năm của HĐND tỉnh',
+        'Giám sát việc giải quyết kiến nghị của cử tri gửi tới HĐND tỉnh'
+      ],
+      'Thanh tra tỉnh': [
+        'Triển khai kế hoạch thanh tra trách nhiệm thực thi công vụ tại các địa phương',
+        'Đôn đốc xử lý kết luận thanh tra kinh tế - xã hội còn tồn đọng',
+        'Giải quyết các vụ việc khiếu nại, tố cáo phức tạp, đông người kéo dài'
+      ],
+      'Ban Quản lý các KCN tỉnh': [
+        'Đôn đốc giải phóng mặt bằng KCN Yên Mỹ II mở rộng',
+        'Kiểm tra việc chấp hành quy định xây dựng và bảo vệ môi trường tại KCN Phố Nối A',
+        'Cấp giấy chứng nhận đầu tư cho các dự án công nghệ cao vào KCN Thăng Long II'
+      ],
+      'Ban Quản lý KKT & KCN tỉnh': [
+        'Rà soát quy hoạch chung xây dựng Khu kinh tế tỉnh Hưng Yên',
+        'Xây dựng chính sách ưu đãi đầu tư hạ tầng kỹ thuật khu công nghiệp'
+      ],
+      'Ban Quản lý Khu đại học': [
+        'Đẩy nhanh tiến độ GPMB phân khu các trường đại học cơ sở 2',
+        'Hoàn thiện hệ thống đường giao thông và thoát nước nội khu đại học'
+      ],
+      'Ban QLDA Giao thông tỉnh': [
+        'Đẩy nhanh tiến độ thi công tuyến đường trục Tân Phúc - Võng Phan',
+        'Nghiệm thu bàn giao đưa vào khai thác công trình cầu vượt nút giao đường cao tốc',
+        'Khảo sát, thiết kế cắm mốc GPMB đường kết nối di sản sông Hồng'
+      ],
+      'Ban QLDA Dân dụng & CN tỉnh': [
+        'Đôn đốc tiến độ thi công Trung tâm Hội nghị và Triển lãm tỉnh',
+        'Hoàn thiện hồ sơ nghiệm thu phòng cháy chữa cháy tòa nhà liên cơ quan'
+      ],
+      'Ban QLDA Nông nghiệp tỉnh': [
+        'Nâng cấp hệ thống trạm bơm tiêu thoát lũ vùng trũng',
+        'Tu bổ, kè kiên cố hóa các đoạn đê xung yếu sông Luộc và sông Hồng'
       ]
     };
 
@@ -409,7 +442,10 @@ export const TaskOverviewMode: React.FC<TaskOverviewModeProps> = ({
       'Thực hiện tổng vệ sinh môi trường, thu gom rác thải nông thôn'
     ];
 
-    const templates = departmentTaskTemplates[unitName] || generalCommuneTemplates;
+    const templates = departmentTaskTemplates[unitName] || 
+      departmentTaskTemplates[cleanUnit] || 
+      (shortUnit && departmentTaskTemplates[shortUnit]) || 
+      generalCommuneTemplates;
 
     if (missing > 0) {
       for (let i = 0; i < missing; i++) {
@@ -502,32 +538,67 @@ export const TaskOverviewMode: React.FC<TaskOverviewModeProps> = ({
     setDrillDownModalOpen(true);
   };
 
-  // Danh sách đầy đủ toàn bộ 23 Sở, Ban, Ngành và Cơ quan cấp tỉnh
-  const departmentStats = [
-    { key: 'dept-1', unitName: 'Sở Kế hoạch và Đầu tư', totalAssigned: 18, completed: 6, completedLate: 1, inProgress: 8, overdue: 3 },
-    { key: 'dept-2', unitName: 'Sở Tài chính', totalAssigned: 16, completed: 5, completedLate: 1, inProgress: 8, overdue: 2 },
-    { key: 'dept-3', unitName: 'Sở Xây dựng', totalAssigned: 15, completed: 4, completedLate: 1, inProgress: 8, overdue: 2 },
-    { key: 'dept-4', unitName: 'Sở Nông nghiệp và Môi trường', totalAssigned: 19, completed: 5, completedLate: 2, inProgress: 8, overdue: 4 },
-    { key: 'dept-5', unitName: 'Sở Giao thông Vận tải', totalAssigned: 14, completed: 4, completedLate: 1, inProgress: 7, overdue: 2 },
-    { key: 'dept-6', unitName: 'Sở Công Thương', totalAssigned: 10, completed: 4, completedLate: 0, inProgress: 5, overdue: 1 },
-    { key: 'dept-7', unitName: 'Ban Quản lý các KCN tỉnh', totalAssigned: 12, completed: 4, completedLate: 1, inProgress: 5, overdue: 2 },
-    { key: 'dept-8', unitName: 'Sở Y tế', totalAssigned: 8, completed: 3, completedLate: 0, inProgress: 4, overdue: 1 },
-    { key: 'dept-9', unitName: 'Sở Giáo dục và Đào tạo', totalAssigned: 7, completed: 3, completedLate: 0, inProgress: 3, overdue: 1 },
-    { key: 'dept-10', unitName: 'Văn phòng UBND Tỉnh', totalAssigned: 9, completed: 3, completedLate: 0, inProgress: 5, overdue: 1 },
-    { key: 'dept-11', unitName: 'Sở Khoa học và Công nghệ', totalAssigned: 8, completed: 3, completedLate: 1, inProgress: 3, overdue: 1 },
-    { key: 'dept-12', unitName: 'Sở Nội vụ', totalAssigned: 7, completed: 3, completedLate: 0, inProgress: 3, overdue: 1 },
-    { key: 'dept-13', unitName: 'Sở Tư pháp', totalAssigned: 6, completed: 2, completedLate: 0, inProgress: 3, overdue: 1 },
-    { key: 'dept-14', unitName: 'Sở Thông tin và Truyền thông', totalAssigned: 8, completed: 3, completedLate: 0, inProgress: 4, overdue: 1 },
-    { key: 'dept-15', unitName: 'Sở Văn hóa, Thể thao và Du lịch', totalAssigned: 7, completed: 3, completedLate: 0, inProgress: 3, overdue: 1 },
-    { key: 'dept-16', unitName: 'Sở Lao động - Thương binh và Xã hội', totalAssigned: 6, completed: 2, completedLate: 0, inProgress: 3, overdue: 1 },
-    { key: 'dept-17', unitName: 'Thanh tra Tỉnh', totalAssigned: 6, completed: 2, completedLate: 0, inProgress: 3, overdue: 1 },
-    { key: 'dept-18', unitName: 'Ban QLDA ĐTXĐ công trình Dân dụng & Công nghiệp', totalAssigned: 11, completed: 4, completedLate: 1, inProgress: 5, overdue: 1 },
-    { key: 'dept-19', unitName: 'Ban QLDA ĐTXĐ công trình Giao thông tỉnh', totalAssigned: 13, completed: 4, completedLate: 1, inProgress: 6, overdue: 2 },
-    { key: 'dept-20', unitName: 'Ban QLDA ĐTXĐ công trình NN và PTNT', totalAssigned: 10, completed: 3, completedLate: 1, inProgress: 5, overdue: 1 },
-    { key: 'dept-21', unitName: 'Ban Quản lý KKT & KCN tỉnh', totalAssigned: 9, completed: 3, completedLate: 0, inProgress: 4, overdue: 2 },
-    { key: 'dept-22', unitName: 'Ban Quản lý Khu đại học', totalAssigned: 6, completed: 2, completedLate: 0, inProgress: 3, overdue: 1 },
-    { key: 'dept-23', unitName: 'Văn phòng HĐND tỉnh', totalAssigned: 5, completed: 2, completedLate: 0, inProgress: 2, overdue: 1 }
-  ];
+  // DANH SÁCH ĐƠN VỊ CẤP TỈNH ĐỒNG BỘ 100% VỚI BỘ LỌC OrganizationService
+  // Gồm đúng 10 Sở chuyên môn và các Ban, Cơ quan thuộc tỉnh
+  const departmentStats = useMemo(() => {
+    const depts = OrganizationService.getProvincialDepartments();
+    const agencies = OrganizationService.getProvincialAgencies().filter(
+      a => a.type === 'PROVINCIAL_AGENCY' || a.type === 'MANAGEMENT_BOARD'
+    );
+
+    const deptStatsMap: Record<string, { totalAssigned: number; completed: number; completedLate: number; inProgress: number; overdue: number }> = {
+      'SCT': { totalAssigned: 10, completed: 4, completedLate: 0, inProgress: 5, overdue: 1 },
+      'SGDDT': { totalAssigned: 7, completed: 3, completedLate: 0, inProgress: 3, overdue: 1 },
+      'SKHCN': { totalAssigned: 8, completed: 3, completedLate: 1, inProgress: 3, overdue: 1 },
+      'SNV': { totalAssigned: 7, completed: 3, completedLate: 0, inProgress: 3, overdue: 1 },
+      'SNNMT': { totalAssigned: 19, completed: 5, completedLate: 2, inProgress: 8, overdue: 4 },
+      'STC': { totalAssigned: 16, completed: 5, completedLate: 1, inProgress: 8, overdue: 2 },
+      'STP': { totalAssigned: 6, completed: 2, completedLate: 0, inProgress: 3, overdue: 1 },
+      'SVHTTDL': { totalAssigned: 7, completed: 3, completedLate: 0, inProgress: 3, overdue: 1 },
+      'SXD': { totalAssigned: 15, completed: 4, completedLate: 1, inProgress: 8, overdue: 2 },
+      'SYT': { totalAssigned: 8, completed: 3, completedLate: 0, inProgress: 4, overdue: 1 }
+    };
+
+    const agencyStatsMap: Record<string, { totalAssigned: number; completed: number; completedLate: number; inProgress: number; overdue: number }> = {
+      'VPUBND': { totalAssigned: 9, completed: 3, completedLate: 0, inProgress: 5, overdue: 1 },
+      'VPHDND': { totalAssigned: 5, completed: 2, completedLate: 0, inProgress: 2, overdue: 1 },
+      'TTT': { totalAssigned: 6, completed: 2, completedLate: 0, inProgress: 3, overdue: 1 },
+      'BQLKCN': { totalAssigned: 12, completed: 4, completedLate: 1, inProgress: 5, overdue: 2 },
+      'BQLKKTKCN': { totalAssigned: 9, completed: 3, completedLate: 0, inProgress: 4, overdue: 2 },
+      'BQLKDH': { totalAssigned: 6, completed: 2, completedLate: 0, inProgress: 3, overdue: 1 },
+      'BQLDAGT': { totalAssigned: 13, completed: 4, completedLate: 1, inProgress: 6, overdue: 2 },
+      'BQLDADD': { totalAssigned: 11, completed: 4, completedLate: 1, inProgress: 5, overdue: 1 },
+      'BQLDANN': { totalAssigned: 10, completed: 3, completedLate: 1, inProgress: 5, overdue: 1 }
+    };
+
+    const list1 = depts.map(d => {
+      const stats = deptStatsMap[d.code] || { totalAssigned: 8, completed: 3, completedLate: 0, inProgress: 4, overdue: 1 };
+      return {
+        key: d.id,
+        code: d.code,
+        unitName: d.name, // "Sở Công Thương tỉnh Hưng Yên", ...
+        shortName: d.shortName, // "Sở Công Thương", ...
+        group: '10 SỞ CHUYÊN MÔN CỦA TỈNH',
+        groupType: '10_DEPTS' as const,
+        ...stats
+      };
+    });
+
+    const list2 = agencies.map(a => {
+      const stats = agencyStatsMap[a.code] || { totalAssigned: 7, completed: 2, completedLate: 0, inProgress: 4, overdue: 1 };
+      return {
+        key: a.id,
+        code: a.code,
+        unitName: a.name, // "Văn phòng UBND tỉnh Hưng Yên", ...
+        shortName: a.shortName, // "Văn phòng UBND tỉnh", ...
+        group: 'BAN VÀ CƠ QUAN THUỘC TỈNH',
+        groupType: 'AGENCIES' as const,
+        ...stats
+      };
+    });
+
+    return [...list1, ...list2];
+  }, []);
 
   // Danh sách đầy đủ TOÀN BỘ 104 UBND Phường & Xã của tỉnh Hưng Yên từ Master Data
   const wardStats = useMemo(() => {
@@ -557,12 +628,22 @@ export const TaskOverviewMode: React.FC<TaskOverviewModeProps> = ({
     });
   }, []);
 
-  // Filtered lists based on search
+  // Filtered lists based on search & sub-filter
   const filteredDeptStats = useMemo(() => {
-    if (!deptSearchText.trim()) return departmentStats;
+    let list = departmentStats;
+    if (deptSubFilter === '10_DEPTS') {
+      list = list.filter(d => d.groupType === '10_DEPTS');
+    } else if (deptSubFilter === 'AGENCIES') {
+      list = list.filter(d => d.groupType === 'AGENCIES');
+    }
+
+    if (!deptSearchText.trim()) return list;
     const q = deptSearchText.toLowerCase().trim();
-    return departmentStats.filter(d => d.unitName.toLowerCase().includes(q));
-  }, [deptSearchText, departmentStats]);
+    return list.filter(d => 
+      d.unitName.toLowerCase().includes(q) || 
+      d.shortName.toLowerCase().includes(q)
+    );
+  }, [deptSearchText, deptSubFilter, departmentStats]);
 
   const filteredWardStats = useMemo(() => {
     if (!wardSearchText.trim()) return wardStats;
@@ -589,12 +670,24 @@ export const TaskOverviewMode: React.FC<TaskOverviewModeProps> = ({
       key: 'unitName',
       render: (name: string, r: any) => (
         <Tooltip title={`Bấm để xem toàn bộ ${r.totalAssigned} nhiệm vụ của ${name}`}>
-          <a 
-            onClick={() => openDrillDown(name, 'ALL', 'Tổng số nhiệm vụ được giao', r.totalAssigned, r)}
-            style={{ fontWeight: 700, color: '#0369a1', fontSize: 13, cursor: 'pointer' }}
-          >
-            {name}
-          </a>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <a 
+              onClick={() => openDrillDown(name, 'ALL', 'Tổng số nhiệm vụ được giao', r.totalAssigned, r)}
+              style={{ fontWeight: 700, color: '#0369a1', fontSize: 13, cursor: 'pointer' }}
+            >
+              {name}
+            </a>
+            {isDepartment && r.groupType === '10_DEPTS' && (
+              <Tag color="blue" style={{ fontSize: 10.5, lineHeight: '18px', padding: '0 6px', margin: 0, borderRadius: 3, fontWeight: 600 }}>
+                10 Sở chuyên môn
+              </Tag>
+            )}
+            {isDepartment && r.groupType === 'AGENCIES' && (
+              <Tag color="default" style={{ fontSize: 10.5, lineHeight: '18px', padding: '0 6px', margin: 0, borderRadius: 3, background: '#f1f5f9', color: '#475569' }}>
+                Ban & Cơ quan tỉnh
+              </Tag>
+            )}
+          </div>
         </Tooltip>
       )
     },
@@ -930,18 +1023,33 @@ export const TaskOverviewMode: React.FC<TaskOverviewModeProps> = ({
       ),
       children: (
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
-            <Input
-              prefix={<Search size={14} color="#94a3b8" />}
-              placeholder="Tìm kiếm theo tên Sở, Ban, Ngành..."
-              value={deptSearchText}
-              onChange={e => {
-                setDeptSearchText(e.target.value);
-                setDeptPagination(prev => ({ ...prev, current: 1 }));
-              }}
-              allowClear
-              style={{ width: 340, borderRadius: 6 }}
-            />
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12, flexWrap: 'wrap', gap: 10 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+              <Segmented
+                value={deptSubFilter}
+                onChange={(val: any) => {
+                  setDeptSubFilter(val);
+                  setDeptPagination(prev => ({ ...prev, current: 1 }));
+                }}
+                options={[
+                  { value: 'ALL', label: `Tất cả (${departmentStats.length})` },
+                  { value: '10_DEPTS', label: `10 Sở chuyên môn của tỉnh (10)` },
+                  { value: 'AGENCIES', label: `Ban và cơ quan thuộc tỉnh (${departmentStats.filter(d => d.groupType === 'AGENCIES').length})` }
+                ]}
+                style={{ background: '#f1f5f9', fontWeight: 600, fontSize: 12.5 }}
+              />
+              <Input
+                prefix={<Search size={14} color="#94a3b8" />}
+                placeholder="Tìm theo tên Sở, Ban, Ngành..."
+                value={deptSearchText}
+                onChange={e => {
+                  setDeptSearchText(e.target.value);
+                  setDeptPagination(prev => ({ ...prev, current: 1 }));
+                }}
+                allowClear
+                style={{ width: 280, borderRadius: 6 }}
+              />
+            </div>
             <div style={{ fontSize: 12, color: '#64748b' }}>
               Hiển thị <strong>{filteredDeptStats.length}</strong> / {departmentStats.length} đơn vị cấp tỉnh · <em>Tích vào các con số để xem chi tiết danh sách nhiệm vụ</em>
             </div>
