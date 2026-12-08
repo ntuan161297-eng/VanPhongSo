@@ -13,9 +13,11 @@ import { HealthBadge, ProjectLoading } from './ProjectRegistryPage';
 import { ProjectGantt } from './ProjectGantt';
 import { ProjectEditDialog } from './ProjectEditDialog';
 import type { ProjectEditor } from './ProjectEditDialog';
+import { ProjectReportSnapshot } from './ProjectReportSnapshot';
 
 const issuePriority: Record<number, string> = { 0: 'Thấp', 1: 'Trung bình', 2: 'Cao', 3: 'Nghiêm trọng' };
 const fieldNumber = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 14 });
+const isReportSnapshot = (field: ProjectField) => field.code === 'Số liệu tại thời điểm báo cáo' || field.label === 'Số liệu tại thời điểm báo cáo';
 
 function FieldList({ fields }: { fields: ProjectField[] }) {
   return <dl className="sn-fields">{fields.map((field, index) => <div key={`${field.code}-${index}`}>
@@ -180,12 +182,18 @@ export function ProjectRegistryDetail() {
     { key: 'cong-viec', label: 'Công việc', children: <TaskList key={`${project.id}-tasks`} project={project} boards={taskBoards} empty="Dự án chưa có công việc phù hợp" onEdit={setEditor} /> },
     { key: 'bao-cao', label: 'Cập nhật theo kỳ', children: <>
       <div className="sn-section-heading"><h3>Đánh giá tiến độ</h3><Button type="primary" icon={<Plus size={16} />} onClick={() => setEditor({ kind: 'checkin' })}>Cập nhật tiến độ</Button></div>
-      {project.checkins.length ? [...project.checkins].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '')).map(checkin => <div key={checkin.id} className="sn-detail-section sn-checkin">
-        <div className="sn-section-heading"><strong>{formatProjectDate(checkin.date)}{checkin.author && ` · ${checkin.author}`}</strong><div className="sn-actions"><HealthBadge health={checkin.label} /><Button size="small" onClick={() => setEditor({ kind: 'checkin', item: checkin })}>Sửa báo cáo</Button></div></div>
-        {checkin.progress != null && <p className="sn-meta">Tiến độ theo báo cáo · {formatProjectNumber(checkin.progress)}%</p>}
-        <p className="sn-multiline">{checkin.note || 'Chưa có nội dung'}</p>
-        <FieldList fields={checkin.details ?? []} />
-      </div>) : <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="Dự án chưa có đánh giá tiến độ" />}
+      {project.checkins.length ? [...project.checkins].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '')).map(checkin => {
+        const details = checkin.details ?? [];
+        const snapshot = details.find(isReportSnapshot);
+        const otherDetails = details.filter(field => !isReportSnapshot(field));
+        return <div key={checkin.id} className="sn-detail-section sn-checkin">
+          <div className="sn-section-heading"><strong>{formatProjectDate(checkin.date)}{checkin.author && ` · ${checkin.author}`}</strong><div className="sn-actions"><HealthBadge health={checkin.label} /><Button size="small" onClick={() => setEditor({ kind: 'checkin', item: checkin })}>Sửa báo cáo</Button></div></div>
+          {checkin.progress != null && <p className="sn-meta">Tiến độ theo báo cáo · {formatProjectNumber(checkin.progress)}%</p>}
+          <p className="sn-multiline">{checkin.note || 'Chưa có nội dung'}</p>
+          {snapshot && <ProjectReportSnapshot value={snapshot.value} />}
+          {otherDetails.length > 0 && <FieldList fields={otherDetails} />}
+        </div>;
+      }) : <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="Dự án chưa có đánh giá tiến độ" />}
       {reports.length > 0 && <div className="sn-report-tasks"><h3>Công việc báo cáo theo kỳ</h3><TaskList key={`${project.id}-reports`} project={project} boards={reports} empty="Không có công việc báo cáo phù hợp" onEdit={setEditor} /></div>}
     </> },
     { key: 'vuong-mac', label: 'Vướng mắc, vấn đề', children: <IssueList key={project.id} project={project} onEdit={setEditor} /> },
