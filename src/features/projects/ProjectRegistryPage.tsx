@@ -9,6 +9,8 @@ import {
   reloadProjectRegistry, useProjectRegistry,
 } from '../../services/projectRegistry';
 import type { RegistryProject } from '../../services/projectRegistry';
+import { isProjectWebHost } from '../../services/projectBrowserStore';
+import { ProjectBrowserImport } from './ProjectBrowserImport';
 import { ProjectPortfolioMap } from './ProjectPortfolioMap';
 import { ProjectPortfolioOverview } from './ProjectPortfolioOverview';
 import './projectRegistry.css';
@@ -123,7 +125,7 @@ export function ProjectRegistryPage({ funding = 'ALL' }: { funding?: Funding }) 
 
   return <section className="sn-page">
     <header className="sn-page-header">
-      <div><h1>Tổng quan các dự án trọng điểm tỉnh Hưng Yên</h1><p>Giám sát tiến độ, vốn đầu tư và các vướng mắc cần xử lý</p></div>
+      <div><h1>Tổng quan các dự án trọng điểm tỉnh Hưng Yên</h1><p>{data && isProjectWebHost() ? 'Dữ liệu lưu trong trình duyệt này' : 'Giám sát tiến độ, vốn đầu tư và các vướng mắc cần xử lý'}</p></div>
       <div className="sn-actions">
         <Button type={pageMode === 'overview' ? 'primary' : 'default'} onClick={() => switchMode('overview')}>Tổng quan &amp; Báo cáo</Button>
         <Button type={pageMode === 'map' ? 'primary' : 'default'} icon={<Map size={15} />} onClick={() => switchMode('map')}>Bản đồ số ({stats.total})</Button>
@@ -131,7 +133,8 @@ export function ProjectRegistryPage({ funding = 'ALL' }: { funding?: Funding }) 
       </div>
     </header>
 
-    {error && <Alert className="sn-status-message" type="warning" showIcon message={error} />}
+    {error && (!data && isProjectWebHost() ? <ProjectBrowserImport error={error} />
+      : <Alert className="sn-status-message" type="warning" showIcon message={error} />)}
     {!data && loading && <ProjectLoading />}
     {data && <>
       <div className="sn-filters sn-portfolio-filters">

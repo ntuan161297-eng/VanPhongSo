@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+const randomUUID = () => globalThis.crypto.randomUUID();
 
 const projectStates = new Set([0, 1, 10, -10]);
 const issueStates = new Set([0, 1, 5, 10, -10]);
@@ -10,6 +10,17 @@ export class ProjectError extends Error {
     super(message);
     this.status = status;
   }
+}
+
+export function prepareRegistryEdit(data, input) {
+  if (data.revision !== input.revision) throw new ProjectError('Hồ sơ đã thay đổi. Hãy tải lại dữ liệu rồi lưu lại.', 409);
+  const project = data.projects.find(row => row.id === input.projectId);
+  if (!project) throw new ProjectError('Không tìm thấy dự án.', 404);
+  const edit = prepareProjectEdit(project, input);
+  if (edit.kind === 'project' && edit.data.code && data.projects.some(row => row.id !== project.id && row.code.toLowerCase() === edit.data.code.toLowerCase())) {
+    throw new ProjectError('Mã dự án đã được sử dụng.');
+  }
+  return { project, edit };
 }
 
 function string(value, label, required = false, limit = 50000) {

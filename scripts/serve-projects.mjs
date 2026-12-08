@@ -1,14 +1,15 @@
 import { createReadStream } from 'node:fs';
 import { mkdir, open, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { setTimeout as delay } from 'node:timers/promises';
-import { applyProjectEdit, prepareProjectEdit, ProjectError } from './project-edits.mjs';
+import { applyProjectEdit, prepareRegistryEdit, ProjectError } from './project-edits.mjs';
+import { serveProjectBrowserTransfer } from './project-browser-transfer.mjs';
 
 const directory = new URL('../data/', import.meta.url);
 const snapshotPath = new URL('projects.local.json', directory);
 const changesPath = new URL('project-changes.local.json', directory);
 const lockPath = new URL('project-changes.lock', directory);
 const jsonHeaders = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };
-const paths = /^\/api\/projects(?:\/changes|\/documents\/([\w-]+)\/([\w-]+))?$/;
+const paths = /^\/api\/projects(?:\/changes|\/browser-transfer|\/documents\/([\w-]+)\/([\w-]+))?$/;
 
 async function readJson(file, fallback) {
   try {
@@ -63,13 +64,7 @@ async function saveEdit(input) {
   const staged = new URL(`project-changes.local.json.${process.pid}.tmp`, directory);
   try {
     const { edits, data } = await loadRegistry();
-    if (data.revision !== input.revision) throw new ProjectError('Hồ sơ đã thay đổi. Hãy tải lại dữ liệu rồi lưu lại.', 409);
-    const project = data.projects.find(row => row.id === input.projectId);
-    if (!project) throw new ProjectError('Không tìm thấy dự án.', 404);
-    const edit = prepareProjectEdit(project, input);
-    if (edit.kind === 'project' && edit.data.code && data.projects.some(row => row.id !== project.id && row.code.toLowerCase() === edit.data.code.toLowerCase())) {
-      throw new ProjectError('Mã dự án đã được sử dụng.');
-    }
+    const { project, edit } = prepareRegistryEdit(data, input);
     applyProjectEdit(project, edit);
     await writeFile(staged, JSON.stringify([...edits, edit]), 'utf8');
     await rename(staged, changesPath);
@@ -86,6 +81,7 @@ function sendJson(response, status, body) {
 }
 
 async function respond(request, response, path, matches) {
+  if (path === '/api/projects/browser-transfer' && request.method === 'GET') return serveProjectBrowserTransfer(response);
   if (path === '/api/projects' && request.method === 'GET') {
     const { data } = await loadRegistry();
     return sendJson(response, 200, data);

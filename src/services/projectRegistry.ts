@@ -1,4 +1,5 @@
 import { useEffect, useSyncExternalStore } from 'react';
+import { isProjectWebHost, readBrowserProjectData, receiveBrowserProjectData, writeBrowserProjectData } from './projectBrowserStore';
 
 export interface ProjectField {
   code: string;
@@ -117,7 +118,7 @@ export interface RegistryProject {
   activity?: { id: string; title: string; date: string | null; author?: string }[];
 }
 
-interface ProjectSnapshot {
+export interface ProjectSnapshot {
   version: 1;
   revision: number;
   importedAt: string;
@@ -153,6 +154,12 @@ export function reloadProjectRegistry() {
   updateState({ ...state, loading: true, error: null });
   pending = (async () => {
     try {
+      if (isProjectWebHost()) {
+        const browserData = await readBrowserProjectData();
+        if (!browserData) throw new Error('Trình duyệt này chưa có danh mục dự án.');
+        updateState({ data: browserData.snapshot, loading: false, error: null });
+        return;
+      }
       const response = await fetch('/api/projects', { cache: 'no-store' });
       const snapshot = await response.json();
       if (!response.ok) throw new Error(snapshot.message || 'Không đọc được dữ liệu dự án.');
@@ -171,11 +178,36 @@ export function reloadProjectRegistry() {
   return pending;
 }
 
+export async function importProjectsFromThisDevice() {
+  const data = await receiveBrowserProjectData();
+  const saved = await writeBrowserProjectData(existing => existing ?? data);
+  updateState({ data: saved.snapshot, loading: false, error: null });
+}
+
 export type ProjectEditKind = 'project' | 'checkin' | 'task' | 'issue' | 'directive' | 'roadmap';
 
-export async function saveProjectEdit(edit: {
+export interface ProjectEditInput {
   projectId: string; revision: number; kind: ProjectEditKind; entityId?: string; boardId?: string; actor?: string; values: Record<string, unknown>;
-}) {
+}
+
+export async function saveProjectEdit(edit: ProjectEditInput) {
+  if (isProjectWebHost()) {
+    const { prepareRegistryEdit, applyProjectEdit, ProjectError } = await import('../../scripts/project-edits.mjs');
+    try {
+      const saved = await writeBrowserProjectData(current => {
+        if (!current) throw new Error('Trình duyệt này chưa có danh mục dự án.');
+        const { project, edit: prepared } = prepareRegistryEdit(current.snapshot, edit);
+        applyProjectEdit(project, prepared);
+        current.snapshot.revision += 1;
+        return current;
+      });
+      updateState({ data: saved.snapshot, loading: false, error: null });
+    } catch (error) {
+      if (error instanceof ProjectError && error.status === 409) void reloadProjectRegistry();
+      throw error;
+    }
+    return;
+  }
   const response = await fetch('/api/projects/changes', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(edit),
   });
@@ -207,6 +239,18 @@ export const formatProjectNumber = (value: number | null | undefined) => value =
 export const normalizeProjectText = (value: string) => value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/đ/g, 'd');
 export const projectDetailUrl = (id: string) => `/du-an/ho-so/${encodeURIComponent(id)}`;
 export const projectDocumentUrl = (project: string, document: string) => `/api/projects/documents/${encodeURIComponent(project)}/${encodeURIComponent(document)}`;
+
+export async function downloadBrowserProjectDocument(document: ProjectDocument) {
+  const current = await readBrowserProjectData();
+  const file = document.storageId && current?.attachments[document.storageId];
+  if (!file) throw new Error('Trình duyệt này chưa có tệp đính kèm.');
+  const url = URL.createObjectURL(file);
+  const link = window.document.createElement('a');
+  link.href = url;
+  link.download = document.fileName || document.name || 'Tai-lieu';
+  link.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 
 export function projectField(project: RegistryProject, label: string) {
   return project.fields.find(field => normalizeProjectText(field.label) === normalizeProjectText(label))?.value ?? null;
