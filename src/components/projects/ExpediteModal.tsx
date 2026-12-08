@@ -3,7 +3,7 @@ import { Modal, Form, Input, Select, DatePicker, Row, Col, Button, message } fro
 import { Megaphone, Send, ShieldAlert } from 'lucide-react';
 import dayjs from 'dayjs';
 import { ProjectItem } from '../../types';
-import { ProjectService } from '../../services/dataService';
+import { ProjectService } from '../../features/projects/projectDemoService';
 
 const { TextArea } = Input;
 

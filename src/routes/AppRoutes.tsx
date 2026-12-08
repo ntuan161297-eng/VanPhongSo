@@ -7,8 +7,8 @@ import { LoginPage } from '../features/auth/LoginPage';
 // Features
 import { TaskDashboard } from '../features/tasks/TaskDashboard';
 import { TaskListPage } from '../features/tasks/TaskListPage';
-import { ProjectDashboard } from '../features/projects/ProjectDashboard';
-import { ProjectCapitalSourcePage } from '../features/projects/ProjectCapitalSourcePage';
+import { ProjectRegistryPage } from '../features/projects/ProjectRegistryPage';
+import { ProjectRegistryDetail } from '../features/projects/ProjectRegistryDetail';
 import { DisbursementDashboard } from '../features/disbursement/DisbursementDashboard';
 import { DisbursementCapitalPage } from '../features/disbursement/DisbursementCapitalPage';
 import { BudgetDashboard } from '../features/budget/BudgetDashboard';
@@ -90,27 +90,11 @@ export const AppRoutes: React.FC = () => {
 
         {/* 2. HỢP PHẦN DỰ ÁN TRỌNG ĐIỂM */}
         <Route path="du-an" element={<Navigate to="/du-an/dashboard" replace />} />
-        <Route path="du-an/dashboard" element={<ProjectDashboard />} />
-        <Route 
-          path="du-an/su-dung-nsnn" 
-          element={
-            <ProjectCapitalSourcePage 
-              capitalSource="NSNN" 
-              title="DỰ ÁN TRỌNG ĐIỂM SỬ DỤNG VỐN NGÂN SÁCH NHÀ NƯỚC (NSNN)" 
-              subtitle="Giám sát 20 dự án hạ tầng giao thông, công trình dân dụng, y tế, giáo dục và thủy lợi sử dụng vốn ngân sách Trung ương và Tỉnh" 
-            />
-          } 
-        />
-        <Route 
-          path="du-an/ngoai-nsnn" 
-          element={
-            <ProjectCapitalSourcePage 
-              capitalSource="NGOAI_NSNN" 
-              title="DỰ ÁN TRỌNG ĐIỂM NGOÀI NGÂN SÁCH NHÀ NƯỚC (VỐN DOANH NGHIỆP / FDI / XÃ HỘI HÓA)" 
-              subtitle="Giám sát 14 dự án khu công nghiệp, đại đô thị sinh thái, logistics và năng lượng do các tập đoàn kinh tế đầu tư" 
-            />
-          } 
-        />
+        <Route path="du-an/dashboard" element={<ProjectRegistryPage />} />
+        <Route path="du-an/su-dung-nsnn" element={<ProjectRegistryPage funding="NSNN" />} />
+        <Route path="du-an/ngoai-nsnn" element={<ProjectRegistryPage funding="NGOAI_NSNN" />} />
+        <Route path="du-an/chua-phan-loai" element={<ProjectRegistryPage funding="UNKNOWN" />} />
+        <Route path="du-an/ho-so/:projectId" element={<ProjectRegistryDetail />} />
         {/* Redirect các route cũ để tương thích ngược */}
         <Route path="du-an/giao-thong" element={<Navigate to="/du-an/su-dung-nsnn" replace />} />
         <Route path="du-an/xay-dung-dan-dung" element={<Navigate to="/du-an/ngoai-nsnn" replace />} />

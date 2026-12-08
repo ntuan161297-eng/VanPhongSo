@@ -297,19 +297,6 @@ const INITIAL_NOTIFICATIONS: NotificationItem[] = [
     read: true,
     actionUrl: '/nhiem-vu/da-hoan-thanh',
     expediteCount: 1
-  },
-  {
-    id: 'notif-10',
-    category: 'GENERAL',
-    taskCode: 'DA-HY-26-002',
-    title: 'Dự án Bệnh viện Sản Nhi đã hoàn thành cất nóc khối nhà chính 9 tầng',
-    deptName: 'Ban QLDA ĐTXD Dân dụng & Công nghiệp',
-    deadline: 'Đạt mốc tiến độ',
-    time: 'Hôm qua',
-    type: 'info',
-    read: true,
-    actionUrl: '/du-an/xay-dung-dan-dung',
-    expediteCount: 0
   }
 ];
 

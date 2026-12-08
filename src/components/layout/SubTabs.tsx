@@ -19,7 +19,7 @@ export const SUB_TABS_CONFIG: Record<string, SubTabConfig[]> = {
     { key: 'dang-giai-quyet-qua-han', label: 'Nhiệm vụ đang giải quyết quá hạn', path: '/nhiem-vu/dang-giai-quyet-qua-han' }
   ],
   'du-an': [
-    { key: 'dashboard', label: 'Dashboard', path: '/du-an/dashboard', isDashboard: true },
+    { key: 'dashboard', label: 'Danh mục dự án', path: '/du-an/dashboard', isDashboard: true },
     { key: 'su-dung-nsnn', label: 'Dự án sử dụng NSNN', path: '/du-an/su-dung-nsnn' },
     { key: 'ngoai-nsnn', label: 'Dự án ngoài NSNN', path: '/du-an/ngoai-nsnn' }
   ],
@@ -55,7 +55,8 @@ export const SubTabs: React.FC = () => {
   return (
     <div className="sub-tabs-bar" role="tablist">
       {subTabs.map(subTab => {
-        const isActive = location.pathname === subTab.path;
+        const isActive = location.pathname === subTab.path || (subTab.path === '/du-an/dashboard'
+          && (location.pathname.startsWith('/du-an/ho-so/') || location.pathname === '/du-an/chua-phan-loai'));
         return (
           <div
             key={subTab.key}

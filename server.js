@@ -3,6 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import os from 'os';
 import { fileURLToPath } from 'url';
+import { serveProjects } from './scripts/serve-projects.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -42,6 +43,7 @@ function getLocalIpAddresses() {
 }
 
 const server = http.createServer((req, res) => {
+  if (serveProjects(req, res)) return;
   const cleanUrl = decodeURI(req.url.split('?')[0]);
   let filePath = path.join(DIST_DIR, cleanUrl === '/' ? 'index.html' : cleanUrl);
 

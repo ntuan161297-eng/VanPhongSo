@@ -44,10 +44,10 @@ export const UserGuideModal: React.FC = () => {
     },
     {
       key: '3',
-      label: '3. Theo dõi Dự án trọng điểm & Bản đồ số',
+      label: '3. Theo dõi Dự án trọng điểm',
       children: (
         <Paragraph>
-          Click vào bất kỳ dự án nào trong bảng để mở <strong>Hồ sơ chi tiết dự án (Drawer)</strong> gồm 7 tab nội bộ: Thông tin chung, Tiến độ mốc việc (Timeline), Kế hoạch vốn, Tình hình GPMB, Vướng mắc kiến nghị, Bản đồ số mô phỏng vị trí địa lý trên địa bàn tỉnh Hưng Yên và Văn bản pháp lý liên quan.
+          Chọn tên dự án để mở hồ sơ. Dùng <strong>Sửa hồ sơ</strong> và <strong>Cập nhật tiến độ</strong> để lưu thay đổi. Thẻ <strong>Tiến độ Gantt</strong> cho phép xem theo tuần, tháng hoặc quý, mở và sửa từng hạng mục. Trong thẻ <strong>Vướng mắc, vấn đề</strong>, chọn một mục để cập nhật người phụ trách, hạn xử lý, kết quả hoặc ghi nội dung đôn đốc.
         </Paragraph>
       )
     },

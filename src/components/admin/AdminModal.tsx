@@ -3,13 +3,15 @@ import { Modal, Tabs, Table, Tag, Descriptions, Alert } from 'antd';
 import { SettingOutlined, DatabaseOutlined, SafetyCertificateOutlined, ApiOutlined, HistoryOutlined } from '@ant-design/icons';
 import { useApp } from '../../context/AppContext';
 import { HISTORICAL_ORGANIZATION_MAPPINGS } from '../../data/organizationMappings';
+import { formatProjectTime, useProjectRegistry } from '../../services/projectRegistry';
 
 export const AdminModal: React.FC = () => {
   const { adminModalOpen, setAdminModalOpen } = useApp();
+  const { data: projectData, loading: projectsLoading } = useProjectRegistry();
 
   const dataSources = [
     { key: '1', name: 'Phần mềm Quản lý & Theo dõi nhiệm vụ UBND tỉnh', type: 'REST API Nội bộ', status: 'Mô phỏng Mock API (124 nhiệm vụ)', color: 'blue', lastSync: '10/10/2026 08:30' },
-    { key: '2', name: 'Hệ thống Quản lý Dự án ĐTXD (Sở Xây dựng tỉnh Hưng Yên)', type: 'Database PostgreSQL', status: 'Mô phỏng Mock API (31 dự án)', color: 'blue', lastSync: '10/10/2026 07:45' },
+    { key: '2', name: 'Dự án trọng điểm', type: 'Sổ theo dõi dự án', status: projectData ? `${projectData.projects.length} dự án` : projectsLoading ? 'Đang tải' : 'Chưa có dữ liệu', color: projectData ? 'green' : 'orange', lastSync: projectData ? formatProjectTime([projectData.importedAt, ...projectData.projects.map(project => project.updatedAt)].filter(Boolean).sort().pop()!) : '—' },
     { key: '3', name: 'Hệ thống Quản lý Kế hoạch vốn (Sở Tài chính tỉnh Hưng Yên)', type: 'Data Warehouse', status: 'Mô phỏng Mock API (Chính quyền 2 cấp)', color: 'blue', lastSync: '10/10/2026 08:00' },
     { key: '4', name: 'Trung tâm Điều hành Đô thị thông minh (IOC Hưng Yên)', type: 'IOC Enterprise Bus', status: 'Demo – Chưa kết nối API chính thức', color: 'orange', lastSync: 'Chờ cấp API Key' }
   ];

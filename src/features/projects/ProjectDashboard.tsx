@@ -53,7 +53,7 @@ import {
 } from 'lucide-react';
 import dayjs from 'dayjs';
 import { useApp } from '../../context/AppContext';
-import { ProjectService } from '../../services/dataService';
+import { ProjectService } from './projectDemoService';
 import { ProjectItem, ProjectStage } from '../../types';
 import { FilterBar } from '../../components/common/FilterBar';
 import { KPICard } from '../../components/common/KPICard';

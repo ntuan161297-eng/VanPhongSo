@@ -20,7 +20,7 @@ import {
   MapPin
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { ProjectService } from '../../services/dataService';
+import { ProjectService } from './projectDemoService';
 import { ProjectItem, ProjectSector } from '../../types';
 import { FilterBar } from '../../components/common/FilterBar';
 import { KPICard } from '../../components/common/KPICard';

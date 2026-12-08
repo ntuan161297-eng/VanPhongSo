@@ -2,14 +2,18 @@ import React, { useState } from 'react';
 import { Modal, Select, Button, Table, Tabs, Tag, message } from 'antd';
 import { PrinterOutlined, DownloadOutlined, FileTextOutlined } from '@ant-design/icons';
 import { useApp } from '../../context/AppContext';
-import { TaskService, ProjectService, DisbursementService, BudgetService } from '../../services/dataService';
+import { TaskService, DisbursementService, BudgetService } from '../../services/dataService';
+import { formatProjectNumber, getProjectRegistryStats, useProjectRegistry } from '../../services/projectRegistry';
 
 export const ReportModal: React.FC = () => {
   const { reportModalOpen, setReportModalOpen } = useApp();
   const [reportPeriod, setReportPeriod] = useState('Năm 2026');
+  const { data: projectData, loading: projectsLoading } = useProjectRegistry();
 
   const taskStats = TaskService.getStats(TaskService.getAll());
-  const projStats = ProjectService.getStats(ProjectService.getAll());
+  const projStats = projectData ? getProjectRegistryStats(projectData.projects) : null;
+  const projectInvestment = projStats?.totalInvestment == null ? 'Chưa có số liệu'
+    : `${formatProjectNumber(projStats.totalInvestment)} tỷ (${projStats.knownInvestments}/${projStats.total} dự án có số liệu)`;
   const disbStats = DisbursementService.getStats(DisbursementService.getAll());
   const budgetStats = BudgetService.getStats();
 
@@ -22,9 +26,9 @@ export const ReportModal: React.FC = () => {
       + `Nhiệm vụ giao,Tổng số nhiệm vụ,${taskStats.total},Nhiệm vụ,Toàn tỉnh\n`
       + `Nhiệm vụ giao,Đã hoàn thành,${taskStats.completedTotal},Nhiệm vụ,Đạt ${taskStats.completionRate}%\n`
       + `Nhiệm vụ giao,Quá hạn chưa xong,${taskStats.overduePending},Nhiệm vụ,Cần đôn đốc khẩn\n`
-      + `Dự án trọng điểm,Tổng số dự án,${projStats.total},Dự án,Tập trung 3 lĩnh vực\n`
-      + `Dự án trọng điểm,Tổng vốn đầu tư,${projStats.totalInvestment},Tỷ VNĐ,Toàn bộ dự án\n`
-      + `Dự án trọng điểm,Dự án chậm tiến độ,${projStats.delayed},Dự án,Vướng mắc GPMB\n`
+      + `Dự án trọng điểm,Tổng số dự án,${projStats?.total ?? ''},Dự án,${projStats ? '' : 'Chưa có dữ liệu'}\n`
+      + `Dự án trọng điểm,Tổng mức đầu tư,${projStats?.totalInvestment ?? ''},Tỷ VNĐ,${projStats?.knownInvestments ?? 0} dự án có số liệu\n`
+      + `Dự án trọng điểm,Dự án lệch tiến độ,${projStats?.offTrack ?? ''},Dự án,Đánh giá tiến độ\n`
       + `Giải ngân đầu tư công,Kế hoạch vốn,${disbStats.totalPlan},Tỷ VNĐ,Năm 2026\n`
       + `Giải ngân đầu tư công,Đã giải ngân,${disbStats.totalDisbursed},Tỷ VNĐ,Tỷ lệ ${disbStats.avgRate}%\n`
       + `Thu chi ngân sách,Tổng thu ngân sách,${budgetStats.totalRevActual},Tỷ VNĐ,Đạt ${budgetStats.revRate}% dự toán\n`
@@ -42,7 +46,7 @@ export const ReportModal: React.FC = () => {
 
   const summaryData = [
     { key: '1', module: '1. Nhiệm vụ giao', kpi: `Tổng ${taskStats.total} nhiệm vụ`, actual: `Hoàn thành ${taskStats.completedTotal} (${taskStats.completionRate}%)`, alert: `${taskStats.overduePending} quá hạn`, status: 'warning' },
-    { key: '2', module: '2. Dự án trọng điểm', kpi: `Tổng ${projStats.total} dự án (Vốn ${projStats.totalInvestment} tỷ)`, actual: `Đang triển khai ${projStats.inProgress} dự án`, alert: `${projStats.delayed} dự án chậm tiến độ`, status: 'error' },
+    { key: '2', module: '2. Dự án trọng điểm', kpi: projStats ? `${projStats.total} dự án · ${projectInvestment}` : 'Chưa có dữ liệu dự án', actual: projStats ? `Đang thực hiện ${projStats.inProgress} dự án` : (projectsLoading ? 'Đang tải' : '—'), alert: projStats ? `${projStats.offTrack} lệch tiến độ · ${projStats.atRisk} có rủi ro` : '—', status: projStats?.offTrack ? 'error' : 'default' },
     { key: '3', module: '3. Giải ngân đầu tư công', kpi: `Kế hoạch: ${disbStats.totalPlan} tỷ VNĐ`, actual: `Đã giải ngân: ${disbStats.totalDisbursed} tỷ (${disbStats.avgRate}%)`, alert: `${disbStats.lowDeptsCount} đơn vị giải ngân thấp`, status: 'error' },
     { key: '4', module: '4. Thu chi ngân sách', kpi: `Dự toán thu: ${budgetStats.totalRevPlan} tỷ VNĐ`, actual: `Thực thu: ${budgetStats.totalRevActual} tỷ (${budgetStats.revRate}%)`, alert: 'Dữ liệu mô phỏng từ IOC', status: 'processing' }
   ];
@@ -106,7 +110,7 @@ export const ReportModal: React.FC = () => {
       />
 
       <div style={{ marginTop: 16, padding: 12, background: '#eff6ff', borderRadius: 6, fontSize: 12.5, color: '#1e40af' }}>
-        <strong>Đánh giá chung của Văn phòng UBND tỉnh:</strong> Công tác chỉ đạo điều hành 10 tháng năm 2024 diễn ra đồng bộ, quyết liệt. Tiến độ giải ngân vốn đầu tư công đạt 75.89% cao hơn mức bình quân chung cả nước. Tuy nhiên cần tập trung tháo gỡ GPMB tại dự án đường Vành đai 4 và tuyến Tân Phúc - Võng Phan, đồng thời đôn đốc các đơn vị có tỷ lệ giải ngân dưới 60%.
+        <strong>Đánh giá chung của Văn phòng UBND tỉnh:</strong> Công tác chỉ đạo điều hành 10 tháng năm 2024 diễn ra đồng bộ, quyết liệt. Tiến độ giải ngân vốn đầu tư công đạt 75.89% cao hơn mức bình quân chung cả nước. Cần đôn đốc các đơn vị có tỷ lệ giải ngân dưới 60%.
       </div>
     </Modal>
   );

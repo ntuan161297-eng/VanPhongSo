@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 *.tsbuildinfo
+/data/*.local.json*
+/data/project-changes.lock
+/data/project-documents/
 
 # Editor directories and files
 .vscode/*

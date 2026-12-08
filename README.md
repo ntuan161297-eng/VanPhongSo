@@ -24,7 +24,7 @@ Hệ thống được thiết kế theo đúng tiêu chuẩn **Modern Government
 
 - **TẦNG 3 – MENU CON (Hàng Tab cấp 2, nằm sát hàng Tab cha 0–2px):**
   - **Nhiệm vụ giao:** *Dashboard* | *Nhiệm vụ cần xử lý* | *Nhiệm vụ đã hoàn thành* | *Nhiệm vụ hoàn thành quá hạn* | *Nhiệm vụ đang giải quyết* | *Nhiệm vụ đang giải quyết quá hạn*
-  - **Dự án trọng điểm:** *Dashboard* | *Giao thông* | *Xây dựng dân dụng* | *Nông nghiệp*
+  - **Dự án trọng điểm:** *Danh mục dự án* | *Dự án sử dụng NSNN* | *Dự án ngoài NSNN*
   - **Giải ngân vốn ĐTC:** *Dashboard* | *Vốn đầu tư* | *Vốn sự nghiệp* | *Giải ngân CNTT*
   - **Thu chi ngân sách:** *Dashboard* | *Thu* | *Chi*
 
@@ -50,18 +50,9 @@ Hệ thống được thiết kế theo đúng tiêu chuẩn **Modern Government
 - **Hơn 120 nhiệm vụ giả lập thực tế:** Gắn với các địa danh và bài toán phát triển kinh tế - xã hội của tỉnh Hưng Yên (Vành đai 4, Tân Phúc - Võng Phan, Bắc Hưng Hải, v.v.).
 
 ### 2. Hợp phần Dự án trọng điểm
-- Giám sát 31 dự án trọng điểm với tổng mức đầu tư hơn 35.000 tỷ VNĐ.
-- **Bộ lọc nguồn vốn:** Phân tách rõ ràng giữa **Vốn NSNN** và **Ngoài NSNN** (Xã hội hóa, doanh nghiệp FDI/trong nước).
-- **Bản đồ không gian dự án tỉnh Hưng Yên (HungYenProjectMap):** Tọa độ thực tế của từng dự án trên bản đồ số tỉnh, phân loại màu theo lĩnh vực và trạng thái chậm tiến độ, tooltip tương tác.
-- **Hồ sơ chi tiết dự án (7 Tab nội bộ):**
-  1. Thông tin chung
-  2. Tiến độ mốc việc (Timeline)
-  3. Kế hoạch vốn
-  4. Giải phóng mặt bằng (Diện tích, tiến độ, vướng mắc dân cư)
-  5. Vướng mắc và kiến nghị
-  6. Bản đồ số GIS
-  7. Văn bản pháp lý liên quan
-- **3 Tab chuyên ngành:** Giao thông, Xây dựng dân dụng, Nông nghiệp & Thủy lợi.
+- Tổng quan và báo cáo hiển thị chỉ số, bản đồ, biểu đồ lĩnh vực và vốn. Danh mục hỗ trợ tìm kiếm, lọc, đổi cách hiển thị và xuất CSV.
+- Hồ sơ gồm thông tin dự án, Gantt theo tuần, tháng hoặc quý, công việc, cập nhật theo kỳ, vướng mắc, tài liệu và nhật ký.
+- Có thể sửa hồ sơ, hạng mục Gantt, công việc và báo cáo tiến độ. Vướng mắc có người phụ trách, hạn xử lý, kết quả và nhật ký đôn đốc.
 
 ### 3. Hợp phần Giải ngân vốn đầu tư công
 - Giám sát 3 nhóm vốn: **Vốn đầu tư phát triển**, **Vốn sự nghiệp**, **Giải ngân ứng dụng CNTT & CĐS**.
@@ -103,6 +94,10 @@ npm run dev -- --host 127.0.0.1 --port 5173
 npm run build
 ```
 
+### Lưu hồ sơ dự án
+
+Ứng dụng trên máy cục bộ lưu danh mục, nhật ký chỉnh sửa và tệp đính kèm trong thư mục `data`. Các tệp nghiệp vụ nằm ngoài Git và gói build. Máy chủ Vite và `server.js` sử dụng chung hồ sơ tại địa chỉ cục bộ. Khi sao lưu cần giữ các tệp dữ liệu cùng thư mục tài liệu.
+
 ---
 
 ## 🔌 IV. SẴN SÀNG TÍCH HỢP HỆ THỐNG THẬT (PHASE 2 ROADMAP)
@@ -110,6 +105,6 @@ npm run build
 Mã nguồn được thiết kế với lớp Service Adapter độc lập (`src/services/dataService.ts`), giúp tách biệt hoàn toàn giữa giao diện và nguồn dữ liệu:
 
 1. **Phần mềm Quản lý & Theo dõi nhiệm vụ UBND tỉnh:** Thay thế `TaskService.getAll()` bằng REST API endpoint `GET /api/v1/tasks`.
-2. **Hệ thống Quản lý Dự án ĐTXD (Sở KH&ĐT):** Thay thế `ProjectService.getAll()` bằng `GET /api/v1/projects`.
+2. **Dự án trọng điểm:** Phân hệ lưu dữ liệu trên máy đang chạy ứng dụng. Truy cập dùng chung cần tích hợp xác thực phía máy chủ.
 3. **Hệ thống Kho bạc & Đầu tư công Tabmis:** Thay thế `DisbursementService.getAll()` bằng `GET /api/v1/disbursement`.
 4. **Hệ sinh thái IOC Hưng Yên:** Tích hợp SSO Gov (OAuth2 / OpenID Connect) và WebSocket streaming dữ liệu ngân sách thời gian thực.
