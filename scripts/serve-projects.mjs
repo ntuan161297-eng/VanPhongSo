@@ -2,14 +2,13 @@ import { createReadStream } from 'node:fs';
 import { mkdir, open, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { setTimeout as delay } from 'node:timers/promises';
 import { applyProjectEdit, prepareRegistryEdit, ProjectError } from './project-edits.mjs';
-import { serveProjectBrowserTransfer } from './project-browser-transfer.mjs';
 
 const directory = new URL('../data/', import.meta.url);
 const snapshotPath = new URL('projects.local.json', directory);
 const changesPath = new URL('project-changes.local.json', directory);
 const lockPath = new URL('project-changes.lock', directory);
 const jsonHeaders = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };
-const paths = /^\/api\/projects(?:\/changes|\/browser-transfer|\/documents\/([\w-]+)\/([\w-]+))?$/;
+const paths = /^\/api\/projects(?:\/changes|\/documents\/([\w-]+)\/([\w-]+))?$/;
 
 async function readJson(file, fallback) {
   try {
@@ -81,7 +80,6 @@ function sendJson(response, status, body) {
 }
 
 async function respond(request, response, path, matches) {
-  if (path === '/api/projects/browser-transfer' && request.method === 'GET') return serveProjectBrowserTransfer(response);
   if (path === '/api/projects' && request.method === 'GET') {
     const { data } = await loadRegistry();
     return sendJson(response, 200, data);

@@ -96,9 +96,9 @@ npm run build
 
 ### Lưu hồ sơ dự án
 
-Ứng dụng trên máy cục bộ lưu danh mục, nhật ký chỉnh sửa và tệp đính kèm trong thư mục `data`. Các tệp nghiệp vụ nằm ngoài Git và gói build. Máy chủ Vite và `server.js` sử dụng chung hồ sơ tại địa chỉ cục bộ. Khi sao lưu cần giữ các tệp dữ liệu cùng thư mục tài liệu.
+Ứng dụng trên máy cục bộ lưu danh mục vận hành, nhật ký chỉnh sửa và tệp đính kèm trong thư mục `data`. Máy chủ Vite và `server.js` cùng đọc hồ sơ cục bộ. Khi sao lưu cần giữ các tệp dữ liệu cùng thư mục tài liệu.
 
-Trên bản web, mở phân hệ Dự án trọng điểm và chọn **Nạp dữ liệu từ máy này** khi ứng dụng cục bộ đang chạy ở cổng `5173`. Danh mục, tệp và các chỉnh sửa trên bản web được lưu theo trình duyệt đang dùng.
+Bản web tự đọc danh mục công khai trong `public/project-data/registry.json` và các tệp công khai trong `public/project-data/documents/`. Khi cập nhật bản dùng chung, đưa danh mục và các tệp đi kèm vào cùng một commit. Các chỉnh sửa trực tiếp trên bản web được giữ theo trình duyệt; danh mục công khai thay đổi khi có bản triển khai mới.
 
 ---
 

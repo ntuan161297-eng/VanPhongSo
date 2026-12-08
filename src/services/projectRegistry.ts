@@ -1,5 +1,6 @@
 import { useEffect, useSyncExternalStore } from 'react';
-import { isProjectWebHost, readBrowserProjectData, receiveBrowserProjectData, writeBrowserProjectData } from './projectBrowserStore';
+import { isProjectWebHost, readBrowserProjectData, writeBrowserProjectData } from './projectBrowserStore';
+import type { BrowserProjectData } from './projectBrowserStore';
 
 export interface ProjectField {
   code: string;
@@ -129,10 +130,12 @@ interface ProjectState {
   data: ProjectSnapshot | null;
   loading: boolean;
   error: string | null;
+  browserDraft?: boolean;
 }
 
 let state: ProjectState = { data: null, loading: true, error: null };
 let pending: Promise<void> | null = null;
+let publishedSnapshot: ProjectSnapshot | null = null;
 const subscribers = new Set<() => void>();
 
 function updateState(next: ProjectState) {
@@ -149,15 +152,37 @@ function getState() {
   return state;
 }
 
+const publicationId = (snapshot: ProjectSnapshot) => `${snapshot.importedAt}:${snapshot.revision}`;
+
+function getBrowserDraft(browser: BrowserProjectData | undefined, published: ProjectSnapshot) {
+  if (!browser || browser.snapshot.revision <= published.revision) return undefined;
+  if (browser.publication === publicationId(published)) return browser.snapshot;
+  if (!browser.publication && published.revision === 0 && browser.snapshot.importedAt === published.importedAt) return browser.snapshot;
+  return undefined;
+}
+
+async function readPublishedProjects(): Promise<ProjectSnapshot> {
+  const response = await fetch('/project-data/registry.json', { cache: 'no-cache' });
+  if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) {
+    throw new Error('Chưa tải được danh mục dự án đã công bố.');
+  }
+  const snapshot = await response.json();
+  if (snapshot.version !== 1 || !Array.isArray(snapshot.projects) || !Number.isInteger(snapshot.revision) || typeof snapshot.importedAt !== 'string') {
+    throw new Error('Danh mục dự án đã công bố không đúng định dạng.');
+  }
+  return snapshot;
+}
+
 export function reloadProjectRegistry() {
   if (pending) return pending;
   updateState({ ...state, loading: true, error: null });
   pending = (async () => {
     try {
       if (isProjectWebHost()) {
-        const browserData = await readBrowserProjectData();
-        if (!browserData) throw new Error('Trình duyệt này chưa có danh mục dự án.');
-        updateState({ data: browserData.snapshot, loading: false, error: null });
+        const [published, browser] = await Promise.all([readPublishedProjects(), readBrowserProjectData().catch(() => undefined)]);
+        publishedSnapshot = published;
+        const draft = getBrowserDraft(browser, published);
+        updateState({ data: draft ?? published, loading: false, error: null, browserDraft: Boolean(draft) });
         return;
       }
       const response = await fetch('/api/projects', { cache: 'no-store' });
@@ -178,12 +203,6 @@ export function reloadProjectRegistry() {
   return pending;
 }
 
-export async function importProjectsFromThisDevice() {
-  const data = await receiveBrowserProjectData();
-  const saved = await writeBrowserProjectData(existing => existing ?? data);
-  updateState({ data: saved.snapshot, loading: false, error: null });
-}
-
 export type ProjectEditKind = 'project' | 'checkin' | 'task' | 'issue' | 'directive' | 'roadmap';
 
 export interface ProjectEditInput {
@@ -193,15 +212,17 @@ export interface ProjectEditInput {
 export async function saveProjectEdit(edit: ProjectEditInput) {
   if (isProjectWebHost()) {
     const { prepareRegistryEdit, applyProjectEdit, ProjectError } = await import('../../scripts/project-edits.mjs');
+    const published = publishedSnapshot;
+    if (!published) throw new Error('Hãy tải lại danh mục dự án đã công bố trước khi chỉnh sửa.');
     try {
       const saved = await writeBrowserProjectData(current => {
-        if (!current) throw new Error('Trình duyệt này chưa có danh mục dự án.');
-        const { project, edit: prepared } = prepareRegistryEdit(current.snapshot, edit);
+        const snapshot = getBrowserDraft(current, published) ?? structuredClone(published);
+        const { project, edit: prepared } = prepareRegistryEdit(snapshot, edit);
         applyProjectEdit(project, prepared);
-        current.snapshot.revision += 1;
-        return current;
+        snapshot.revision += 1;
+        return { snapshot, publication: publicationId(published) };
       });
-      updateState({ data: saved.snapshot, loading: false, error: null });
+      updateState({ data: saved.snapshot, loading: false, error: null, browserDraft: true });
     } catch (error) {
       if (error instanceof ProjectError && error.status === 409) void reloadProjectRegistry();
       throw error;
@@ -240,10 +261,11 @@ export const normalizeProjectText = (value: string) => value.toLowerCase().norma
 export const projectDetailUrl = (id: string) => `/du-an/ho-so/${encodeURIComponent(id)}`;
 export const projectDocumentUrl = (project: string, document: string) => `/api/projects/documents/${encodeURIComponent(project)}/${encodeURIComponent(document)}`;
 
-export async function downloadBrowserProjectDocument(document: ProjectDocument) {
-  const current = await readBrowserProjectData();
-  const file = document.storageId && current?.attachments[document.storageId];
-  if (!file) throw new Error('Trình duyệt này chưa có tệp đính kèm.');
+export async function downloadPublishedProjectDocument(document: ProjectDocument) {
+  if (!/^[a-f0-9]{64}$/.test(document.storageId ?? '')) throw new Error('Không tìm thấy tệp đính kèm.');
+  const response = await fetch(`/project-data/documents/${document.storageId}`);
+  if (!response.ok || response.headers.get('content-type')?.includes('text/html')) throw new Error('Không tải được tệp đã công bố.');
+  const file = await response.blob();
   const url = URL.createObjectURL(file);
   const link = window.document.createElement('a');
   link.href = url;

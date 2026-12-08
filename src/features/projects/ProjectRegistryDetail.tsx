@@ -4,12 +4,11 @@ import type { TableColumnsType } from 'antd';
 import { ArrowLeft, CalendarDays, Download, Pencil, Plus, Search, Send } from 'lucide-react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
-  downloadBrowserProjectDocument, formatProjectDate, formatProjectNumber, formatProjectTime, issueStatus, normalizeProjectText, projectDocumentUrl, projectPriority,
+  downloadPublishedProjectDocument, formatProjectDate, formatProjectNumber, formatProjectTime, issueStatus, normalizeProjectText, projectDocumentUrl, projectPriority,
   projectStatus, taskStatus, useProjectRegistry,
 } from '../../services/projectRegistry';
 import type { ProjectField, RegistryIssue, RegistryProject, RegistryTask } from '../../services/projectRegistry';
 import { isProjectWebHost } from '../../services/projectBrowserStore';
-import { ProjectBrowserImport } from './ProjectBrowserImport';
 import { HealthBadge, ProjectLoading } from './ProjectRegistryPage';
 import { ProjectGantt } from './ProjectGantt';
 import { ProjectEditDialog } from './ProjectEditDialog';
@@ -167,8 +166,7 @@ export function ProjectRegistryDetail() {
   const project = data?.projects.find(item => item.id === projectId);
   const back = <Link className="sn-back" to="/du-an/dashboard"><ArrowLeft size={16} /> Danh mục dự án</Link>;
   if (!project) return <section className="sn-page">{back}{!data && loading ? <ProjectLoading /> :
-    !data && isProjectWebHost() ? <ProjectBrowserImport error={error} />
-      : <Alert className="sn-status-message" type="warning" showIcon message={error || 'Không tìm thấy dự án trong danh mục đã nhập'} />}</section>;
+    <Alert className="sn-status-message" type="warning" showIcon message={error || 'Không tìm thấy dự án trong danh mục đã công bố'} />}</section>;
 
   const reports = project.boards.filter(board => /cap nhat theo ky|bao cao dinh ky/.test(normalizeProjectText(board.name)));
   const taskBoards = project.boards.filter(board => !reports.includes(board));
@@ -198,7 +196,7 @@ export function ProjectRegistryDetail() {
           {document.text && <p className="sn-multiline">{document.text}</p>}<FieldList fields={document.details ?? []} />
         </span>
         <span>{formatProjectDate(document.updatedAt)} {document.storageId && (isProjectWebHost()
-          ? <Button size="small" icon={<Download size={14} />} onClick={() => void downloadBrowserProjectDocument(document).catch(error => message.error(error.message))}>Tải tệp</Button>
+          ? <Button size="small" icon={<Download size={14} />} onClick={() => void downloadPublishedProjectDocument(document).catch(error => message.error(error.message))}>Tải tệp</Button>
           : <Button size="small" href={projectDocumentUrl(project.id, document.id)} icon={<Download size={14} />}>Tải tệp</Button>)}</span>
       </li>)}</ul>
         : <Empty description="Dự án chưa có tài liệu trong danh mục đã nhập" />}
