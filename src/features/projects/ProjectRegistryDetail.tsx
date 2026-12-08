@@ -14,6 +14,7 @@ import { ProjectGantt } from './ProjectGantt';
 import { ProjectEditDialog } from './ProjectEditDialog';
 import type { ProjectEditor } from './ProjectEditDialog';
 import { ProjectReportSnapshot } from './ProjectReportSnapshot';
+import { ProjectActivityLog } from './ProjectActivityLog';
 
 const issuePriority: Record<number, string> = { 0: 'Thấp', 1: 'Trung bình', 2: 'Cao', 3: 'Nghiêm trọng' };
 const fieldNumber = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 14 });
@@ -209,11 +210,7 @@ export function ProjectRegistryDetail() {
       </li>)}</ul>
         : <Empty description="Dự án chưa có tài liệu trong danh mục đã nhập" />}
     </> },
-    { key: 'nhat-ky', label: 'Nhật ký', children: project.activity?.length ? <ul className="sn-timed-list">
-      {[...project.activity].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '')).map(entry => <li key={entry.id}>
-        <span><strong>{entry.title}</strong>{entry.author && <small>{entry.author}</small>}</span><span>{formatProjectDate(entry.date)}</span>
-      </li>)}
-    </ul> : <Empty description="Chưa có nhật ký cập nhật" /> },
+    { key: 'nhat-ky', label: 'Nhật ký', children: <ProjectActivityLog key={project.id} entries={project.activity ?? []} /> },
   ];
   const requested = query.get('phan');
   const active = tabs.some(tab => tab.key === requested) ? requested! : 'tong-quan';

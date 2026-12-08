@@ -133,6 +133,24 @@ button.sn-stat:hover { border-color: #73b6ec; background: #fafdff; }
 .sn-timed-list li:last-child { border-bottom: 0; }
 .sn-timed-list small { display: block; color: var(--sn-muted); margin-top: 3px; }
 .sn-timed-list li > span:last-child { white-space: nowrap; }
+.sn-activity-log { display: grid; gap: 16px; max-width: 70rem; }
+.sn-activity-day h3 { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; }
+.sn-activity-day h3 svg { color: var(--sn-primary); }
+.sn-activity-entries { display: grid; gap: 7px; list-style: none; margin: 0; padding: 0; position: relative; }
+.sn-activity-entries::before { content: ''; position: absolute; inset-block: 16px; inset-inline-start: 14px; width: 1px; background: var(--sn-border); }
+.sn-activity-entry { display: grid; grid-template-columns: 29px minmax(0, 1fr); align-items: start; gap: 9px; }
+.sn-activity-node { z-index: 1; display: grid; place-items: center; width: 29px; height: 29px; margin-top: 8px; border: 1px solid #d3e4f5; border-radius: 50%; color: #27629b; background: #eef6ff; }
+.sn-activity-created .sn-activity-node { color: #25764d; border-color: #cbe8d8; background: #eef8f3; }
+.sn-activity-removed .sn-activity-node { color: #a74449; border-color: #f2d8d9; background: #fff1f1; }
+.sn-activity-status .sn-activity-node { color: #6940a2; border-color: #e3d6f3; background: #f7f0ff; }
+.sn-activity-card { min-width: 0; padding: 8px 12px; border: 1px solid var(--sn-border); border-radius: 8px; background: #fbfdff; overflow-wrap: anywhere; }
+.sn-activity-card-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; }
+.sn-activity-card-heading .ant-tag { margin-inline-end: 0; }
+.sn-activity-card .sn-activity-subject { margin-top: 3px; font-size: 13.5px; }
+.sn-activity-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 13px; margin-top: 5px; color: var(--sn-muted); font-size: 12px; }
+.sn-activity-meta > :is(span, time) { display: inline-flex; align-items: center; gap: 4px; }
+.sn-activity-meta svg { flex-shrink: 0; }
+.sn-activity-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 13px; padding-inline-start: 38px; color: var(--sn-muted); font-size: 12px; }
 .sn-report-tasks { margin-top: 18px; }
 .sn-report-tasks h3 { margin-bottom: 9px; }
 
