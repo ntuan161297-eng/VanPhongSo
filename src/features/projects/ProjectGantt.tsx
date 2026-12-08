@@ -11,7 +11,11 @@ type TimelineRow = RoadmapEntry & { level: number; expandable: boolean };
 
 const DAY_MS = 86_400_000;
 const DAY_OFFSET_MS = 7 * 3_600_000;
-const dayIndex = (value: string | null) => value ? Math.floor((Date.parse(value) + DAY_OFFSET_MS) / DAY_MS) : null;
+const delayLabelSpace = 112;
+const dayIndex = (value: string | null) => {
+  const time = value ? Date.parse(value) : NaN;
+  return Number.isFinite(time) ? Math.floor((time + DAY_OFFSET_MS) / DAY_MS) : null;
+};
 const dayOf = (year: number, month: number, day = 1) => Date.UTC(year, month, day) / DAY_MS;
 const calendarDate = (day: number) => new Date(day * DAY_MS);
 
@@ -67,6 +71,12 @@ function rowDates(entry: RoadmapEntry) {
   return { start, end: Math.max(start, end), point: false };
 }
 
+function overdueDays(entry: RoadmapEntry, today: number) {
+  const deadline = dayIndex(entry.end);
+  return deadline == null || entry.status === 10 ? 0 : Math.max(0, today - deadline);
+}
+
+const delayLabel = (days: number) => `${formatProjectNumber(days)} ngày trễ`;
 const entryLabel = (entry: RoadmapEntry) => ({ phase: 'Giai đoạn', workpackage: 'Gói công việc', milestone: 'Mốc dự án' })[entry.kind] || 'Hạng mục';
 
 export function ProjectGantt({ project, onEdit }: { project: RegistryProject; onEdit: (entry: RoadmapEntry) => void }) {
@@ -84,6 +94,7 @@ export function ProjectGantt({ project, onEdit }: { project: RegistryProject; on
   const rows = useMemo(() => buildRows(entries, collapsed), [entries, collapsed]);
   const dated = entries.flatMap(entry => [dayIndex(entry.start), dayIndex(entry.end)]).filter((day): day is number => day != null);
   const selectedRow = entries.find(entry => entry.id === selected);
+  const selectedDelay = selectedRow ? overdueDays(selectedRow, today) : 0;
 
   if (!entries.length || !dated.length) {
     return <><Empty description={entries.length ? 'Lộ trình chưa có ngày để vẽ biểu đồ Gantt' : 'Dự án chưa có lộ trình'} />
@@ -91,12 +102,15 @@ export function ProjectGantt({ project, onEdit }: { project: RegistryProject; on
   }
 
   const bounds = [...dated, dayIndex(project.start), dayIndex(project.end)].filter((day): day is number => day != null);
+  const showsDelay = rows.some(row => overdueDays(row, today) > 0);
+  if (showsDelay) bounds.push(today);
   const ticks = buildTicks(Math.min(...bounds), Math.max(...bounds), scale);
   const start = ticks[0].start;
   const end = ticks[ticks.length - 1].end;
   const dayWidth = scale === 'week' ? 13 : scale === 'month' ? 3.4 : 1.45;
   const todayWithin = today >= start && today < end;
-  const timelineWidth = (end - start) * dayWidth;
+  const todayPosition = (today - start + 0.5) * dayWidth;
+  const timelineWidth = Math.max((end - start) * dayWidth, showsDelay ? todayPosition + delayLabelSpace : 0);
   const showToday = () => scroll.current?.scrollTo({ left: Math.max(0, (today - start) * dayWidth - 35), behavior: 'smooth' });
 
   function toggle(id: string) {
@@ -123,7 +137,10 @@ export function ProjectGantt({ project, onEdit }: { project: RegistryProject; on
           const dates = rowDates(row);
           const active = row.id === selected;
           const className = row.kind === 'phase' ? 'phase' : row.kind === 'milestone' ? 'milestone' : 'package';
-          const color = row.status === 10 ? 'done' : dates.end != null && dates.end < today ? 'overdue' : 'scheduled';
+          const delay = overdueDays(row, today);
+          const delayText = delay > 0 ? delayLabel(delay) : '';
+          const delayWidth = (delay - (dates.point ? 0 : 0.5)) * dayWidth;
+          const color = row.status === 10 ? 'done' : delay > 0 ? 'overdue' : 'scheduled';
           const range = [formatProjectDate(row.start), formatProjectDate(row.end)].join(' – ');
           return <div key={row.id} className={`sn-gantt-row ${active ? 'is-selected' : ''}`}>
             <div className="sn-gantt-name" style={{ paddingInlineStart: 12 + row.level * 18 }}>
@@ -134,12 +151,16 @@ export function ProjectGantt({ project, onEdit }: { project: RegistryProject; on
             </div>
             <div className="sn-gantt-track">
               {ticks.map(tick => <span className="sn-gantt-gridline" key={tick.start} style={{ left: (tick.start - start) * dayWidth }} />)}
-              {todayWithin && <span className="sn-gantt-today" title="Hôm nay" style={{ left: (today - start + 0.5) * dayWidth }} />}
+              {todayWithin && <span className="sn-gantt-today" title="Hôm nay" style={{ left: todayPosition }} />}
               {dates.start != null && dates.end != null && <button type="button" className={`sn-gantt-bar ${className} ${color} ${dates.point ? 'is-point' : ''}`}
                 style={{ left: (dates.start - start + (dates.point ? 0.5 : 0)) * dayWidth, width: dates.point ? undefined : Math.max(dayWidth, (dates.end - dates.start + 1) * dayWidth) }}
-                title={`${row.name} · ${range}`} aria-label={`${row.name}, ${range}`} onClick={() => setSelected(row.id)}>
+                title={`${row.name} · ${range}${delayText ? ` · ${delayText}` : ''}`} aria-label={`${row.name}, ${range}${delayText ? `, ${delayText}` : ''}`} onClick={() => setSelected(row.id)}>
                 {!dates.point && row.progress != null && <span style={{ width: `${Math.max(0, Math.min(100, row.progress))}%` }} />}
               </button>}
+              {delay > 0 && <>
+                <span className={`sn-gantt-delay ${className}`} style={{ left: todayPosition - delayWidth, width: delayWidth }} aria-hidden="true" />
+                <span className="sn-gantt-delay-label" style={{ left: todayPosition + 7 }} aria-hidden="true">{delayText}</span>
+              </>}
             </div>
           </div>;
         })}
@@ -150,6 +171,7 @@ export function ProjectGantt({ project, onEdit }: { project: RegistryProject; on
       <div><Tag>{entryLabel(selectedRow)}</Tag><strong>{selectedRow.name}</strong></div>
       <span><CalendarDays size={15} /> {formatProjectDate(selectedRow.start)} – {formatProjectDate(selectedRow.end)}</span>
       <span>{taskStatus[selectedRow.status] ?? 'Chưa rõ trạng thái'}{selectedRow.progress != null && ` · ${formatProjectNumber(selectedRow.progress)}%`}</span>
+      {selectedDelay > 0 && <Tag color="error">{delayLabel(selectedDelay)}</Tag>}
       {project.roadmap.some(row => row.id === selectedRow.id) && <Button size="small" icon={<Pencil size={13} />} onClick={() => onEdit(selectedRow)}>Sửa hạng mục</Button>}
       {selectedRow.note && <p className="sn-multiline">{selectedRow.note}</p>}
       {selectedRow.details?.map(field => <span key={field.code}>{field.label} · {field.value ?? '—'}</span>)}

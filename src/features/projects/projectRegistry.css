@@ -178,7 +178,12 @@ button.sn-stat:hover { border-color: #73b6ec; background: #fafdff; }
 .sn-gantt-bar.phase { height: 18px; top: 9px; }
 .sn-gantt-bar span { display: block; height: 100%; background: #1a78bd; border-radius: 3px; }
 .sn-gantt-bar.overdue { background: #ffe0e6; border-color: #db8595; }
-.sn-gantt-bar.overdue span, .sn-gantt-legend .overdue { background: #bd3b55; }
+.sn-gantt-bar.overdue span { background: #bd3b55; }
+.sn-gantt-delay, .sn-gantt-legend .overdue { background: repeating-linear-gradient(135deg, #fae1e6 0 4px, #d98396 4px 6px); }
+.sn-gantt-delay { position: absolute; top: 12px; height: 13px; border-block: 1px solid #db8595; pointer-events: none; }
+.sn-gantt-delay.phase { top: 9px; height: 18px; }
+.sn-gantt-delay.milestone { height: 12px; }
+.sn-gantt-delay-label { position: absolute; top: 50%; transform: translateY(-50%); color: #a92745; font-size: 12px; font-weight: 700; white-space: nowrap; pointer-events: none; }
 .sn-gantt-bar.done, .sn-gantt-legend .done { background: #1f805c; border-color: #1f805c; }
 .sn-gantt-bar.done span { background: #1f805c; }
 .sn-gantt-bar.is-point { width: 12px; height: 12px; top: 12px; transform: translateX(-50%) rotate(45deg); border-radius: 2px; }
