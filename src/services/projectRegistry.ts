@@ -258,6 +258,7 @@ export const formatProjectDate = (value: string | null | undefined) => value ? d
 export const formatProjectTime = (value: string) => timeFormat.format(new Date(value));
 export const formatProjectNumber = (value: number | null | undefined) => value == null ? '—' : numberFormat.format(value);
 export const normalizeProjectText = (value: string) => value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/đ/g, 'd');
+export const isProjectReportBoard = (name: string) => /cap nhat theo ky|bao cao dinh ky/.test(normalizeProjectText(name));
 export const projectDetailUrl = (id: string) => `/du-an/ho-so/${encodeURIComponent(id)}`;
 export const projectDocumentUrl = (project: string, document: string) => `/api/projects/documents/${encodeURIComponent(project)}/${encodeURIComponent(document)}`;
 

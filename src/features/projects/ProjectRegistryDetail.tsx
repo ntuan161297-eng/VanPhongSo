@@ -4,12 +4,13 @@ import type { TableColumnsType } from 'antd';
 import { ArrowLeft, CalendarDays, Download, Pencil, Plus, Search, Send } from 'lucide-react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
-  downloadPublishedProjectDocument, formatProjectDate, formatProjectNumber, formatProjectTime, issueStatus, normalizeProjectText, projectDocumentUrl, projectPriority,
+  downloadPublishedProjectDocument, formatProjectDate, formatProjectNumber, formatProjectTime, isProjectReportBoard, issueStatus, normalizeProjectText, projectDocumentUrl, projectPriority,
   projectStatus, taskStatus, useProjectRegistry,
 } from '../../services/projectRegistry';
 import type { ProjectField, RegistryIssue, RegistryProject, RegistryTask } from '../../services/projectRegistry';
 import { isProjectWebHost } from '../../services/projectBrowserStore';
-import { HealthBadge, ProjectLoading } from './ProjectRegistryPage';
+import { HealthBadge, ProjectLoading } from './ProjectRegistryIndicators';
+import { ProjectAssistant } from './ProjectAssistant';
 import { ProjectGantt } from './ProjectGantt';
 import { ProjectEditDialog } from './ProjectEditDialog';
 import type { ProjectEditor } from './ProjectEditDialog';
@@ -168,10 +169,10 @@ export function ProjectRegistryDetail() {
   const [editor, setEditor] = useState<ProjectEditor | null>(null);
   const project = data?.projects.find(item => item.id === projectId);
   const back = <Link className="sn-back" to="/du-an/dashboard"><ArrowLeft size={16} /> Danh mục dự án</Link>;
-  if (!project) return <section className="sn-page">{back}{!data && loading ? <ProjectLoading /> :
+  if (!data || !project) return <section className="sn-page">{back}{!data && loading ? <ProjectLoading /> :
     <Alert className="sn-status-message" type="warning" showIcon message={error || 'Không tìm thấy dự án trong danh mục đã công bố'} />}</section>;
 
-  const reports = project.boards.filter(board => /cap nhat theo ky|bao cao dinh ky/.test(normalizeProjectText(board.name)));
+  const reports = project.boards.filter(board => isProjectReportBoard(board.name));
   const taskBoards = project.boards.filter(board => !reports.includes(board));
   const editId = query.get('chinh-sua');
   const issueBoard = editId && project.issueBoards.find(board => board.issues.some(issue => issue.id === editId));
@@ -228,6 +229,7 @@ export function ProjectRegistryDetail() {
         <Button icon={<Pencil size={15} />} onClick={() => setEditor({ kind: 'project' })}>Sửa hồ sơ</Button>
         <Button type="primary" icon={<Plus size={16} />} onClick={() => setEditor({ kind: 'checkin' })}>Cập nhật tiến độ</Button>
         <Button icon={<Send size={15} />} onClick={() => setQuery({ phan: 'vuong-mac' })}>Vướng mắc, vấn đề</Button>
+        <ProjectAssistant key={project.id} projects={data.projects} project={project} />
       </div>
     </header>
     {error && <Alert className="sn-status-message" type="warning" showIcon message={error} />}
